@@ -12,23 +12,23 @@ repositories {
 }
 
 kotlin {
-    // Any JDK from 21 compiles it, with no toolchain to download
+    // Compiles for JVM 21.  Any installed JDK 21 or later builds the project, so Gradle doesn't download a toolchain.
     jvm {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_21)
         }
     }
-    // An ES module for both the browser and Node.  main() runs on load in both, so it does nothing outside Node
-    // (see src/jsMain).
+    // JavaScript: one ES module for both browsers and Node.  The command line main() in src/jsMain runs when the
+    // module is loaded, and does nothing outside Node.
     js {
         browser {
-            // Needs Chrome: the tests run under Node
+            // Off, since browser tests need Chrome.  The same tests run under Node.
             testTask { enabled = false }
         }
         nodejs {
             testTask {
                 useMocha {
-                    // Mocha allows two seconds for a test by default
+                    // Up from Mocha's default of two seconds per test, since the tests check thousands of values
                     timeout = "120s"
                 }
             }
@@ -57,7 +57,7 @@ kotlin {
     }
 }
 
-// The command line tool: ./gradlew run --args="types"
+// Runs the command line tool on the JVM, for example: ./gradlew run --args="types"
 tasks.register<JavaExec>("run") {
     group = "application"
     val main = kotlin.jvm().compilations.getByName("main")

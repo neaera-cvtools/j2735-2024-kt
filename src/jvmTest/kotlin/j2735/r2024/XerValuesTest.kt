@@ -8,16 +8,20 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * The XER of made-up values of the types of every module: each line of xer-values.tsv is a type, a tab and the
- * XER of a value, which has to be read and written as the same XER.
+ * Tests XER on made-up values of every type, from xer-values.tsv.  Each line of that file is a type name
+ * (Module.Type), a tab and the XER of one value.  The test decodes each value and encodes it again, and the
+ * result must be the same XER text.
  */
 class XerValuesTest {
 
-    // The companion of the type, or the type itself if it is an object, as one with no components is
+    // Finds the XER codec of a type from its name.  The codec is the type's companion object, or the type itself
+    // when the type is a Kotlin object (a type with no components is one).
     @Suppress("UNCHECKED_CAST")
     private fun xerType(type: String): XerType<Any> = Class.forName("j2735.r2024.$type").declaredFields
         .single { it.name == "Companion" || it.name == "INSTANCE" }.get(null) as XerType<Any>
 
+    // Decodes and encodes one XER value.  Returns a description of the difference or error, or null if the
+    // XER comes back unchanged.
     private fun check(type: XerType<Any>, xer: String): String? = try {
         val value = Xer.decode(type, xer)
         val written = Xer.encode(type, value)

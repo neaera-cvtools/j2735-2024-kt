@@ -1,7 +1,8 @@
 rootProject.name = "j2735-2024-kt"
 
-// The runtime that the generated code calls: asn1kmpRuntimeDir if it is set, or else the nearest folder named
-// asn1kmp-runtime beside this one or beside a folder above it
+// Builds the codec with the runtime library that its code calls, asn1kmp-runtime.  The runtime is the folder
+// given by the Gradle property asn1kmpRuntimeDir, or else the first folder named asn1kmp-runtime found beside
+// this project or beside one of the folders above it.
 includeBuild(
     providers.gradleProperty("asn1kmpRuntimeDir").orNull
         ?: generateSequence(settingsDir.parentFile) { it.parentFile }

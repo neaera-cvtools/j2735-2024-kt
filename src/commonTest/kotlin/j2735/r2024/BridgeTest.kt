@@ -12,11 +12,17 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
-/** The functions of Bridge.kt, which take and return text, on the messages of Vectors.kt. */
+/**
+ * Tests the text interface in Bridge.kt on every message in Vectors.kt.  Its functions (decode, encode, locate
+ * and types) take a type name and encoded text, and return a JSON object: {"ok":true,"value":...} or
+ * {"ok":false,"error":...}.
+ */
 class BridgeTest {
 
+    // Parses a result of Bridge.kt into a JSON object
     private fun result(text: String): JsonObject = Json.parseToJsonElement(text).jsonObject
 
+    // Parses a result of Bridge.kt, and fails the test unless it has "ok": true
     private fun ok(text: String): JsonObject =
         result(text).also { assertTrue(it.getValue("ok").jsonPrimitive.boolean, text) }
 
@@ -43,7 +49,8 @@ class BridgeTest {
         }
     }
 
-    // The span of the whole message has path "", and every other one is in it
+    // locate() returns a span [path, first bit, bit after the last] for each part of a message.  The whole
+    // message has the empty path "" and starts at bit 0, and every other span must lie inside it.
     @Test
     fun locatesThePartsOfEveryMessage() {
         var parts = 0

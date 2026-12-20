@@ -10,13 +10,14 @@ private val USAGE = """
     |  encode TYPE uper|xer JSON|@FILE       JER to UPER in hex, or to XER
     """.trimMargin()
 
-// An argument, or the text of the file it names after an @
+// Returns the argument itself, or, if it starts with @, the contents of the file it names (@message.xml)
 private fun text(argument: String): String =
     if (argument.startsWith("@")) File(argument.substring(1)).readText() else argument
 
 /**
- * The codec from the command line, with the functions of Bridge.kt: each command prints a JSON object,
- * {"ok":true,"value":...} or {"ok":false,"error":...}.
+ * Command line tool: lists the type names, or converts one value between JER and either UPER (in hex) or XER.
+ * Run it with no arguments to see the usage.  It prints one JSON object, {"ok":true,"value":...} or
+ * {"ok":false,"error":...}, and exits with 1 on an error or 2 on bad arguments.
  */
 fun main(args: Array<String>) {
     val result = when {

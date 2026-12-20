@@ -12,17 +12,19 @@ import kotlin.test.assertTrue
 
 private val process: dynamic = js("process")
 
-/** The command line tool under Node. */
+/** Tests the command line tool of src/jsMain under Node, by calling its main() and capturing what it prints. */
 class NodeTest {
 
+    // Parses what the tool printed, and fails the test unless it has "ok": true
     private fun ok(result: String): JsonObject {
         val node = Json.parseToJsonElement(result).jsonObject
         assertTrue(node.getValue("ok").jsonPrimitive.boolean, result)
         return node
     }
 
-    // Runs main() with these arguments: what it printed, and the exit code it set. Kotlin's println writes to
-    // process.stdout, the usage goes to console.error.
+    // Calls main() with these arguments, and returns what it printed and the exit code it set.  To capture the
+    // output, it replaces process.stdout.write (which Kotlin's println uses) and console.error (where the usage
+    // goes) during the call.
     private fun cli(vararg args: String): Pair<String, Int> {
         val console: dynamic = js("console")
         val argv = process.argv

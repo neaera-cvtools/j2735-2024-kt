@@ -9,11 +9,14 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * The types and codecs on the messages of Vectors.kt.  Each is read from its UPER, its JER and its XER, which
- * have to give the same value, and that value is written as the same UPER, JER and XER.
+ * Tests the generated types and codecs directly, without Bridge.kt, on every message in Vectors.kt.  For each
+ * message, checks that its UPER, JER and XER all decode to the same value, that the value encodes back to the
+ * same text in all three, and that the constraint check reports the expected violations.
  */
 class VectorTest {
 
+    // Decodes the message from UPER and checks it in all three encodings.  Returns a description of the first
+    // problem, or null if there is none.
     private fun <T> check(vector: Vector<T>): String? = try {
         val fromUper = Uper.decodeHex(vector.uperType, vector.uper)
         val uper = Uper.encodeHex(vector.uperType, fromUper)
@@ -26,6 +29,8 @@ class VectorTest {
         e.toString()
     }
 
+    // Checks that the value decoded from UPER encodes as the expected JER, and that this JER decodes to the
+    // same value.  Returns a description of the problem, or null if there is none.
     private fun <T> checkJer(vector: Vector<T>, fromUper: T): String? {
         val jer = Jer.encode(vector.jerType, fromUper)
         if (jer != vector.jer) return "JER $jer, not ${vector.jer}"
@@ -37,6 +42,7 @@ class VectorTest {
         }
     }
 
+    // The same as checkJer, for XER
     private fun <T> checkXer(vector: Vector<T>, fromUper: T): String? {
         val xer = Xer.encode(vector.xerType, fromUper)
         if (xer != vector.xer) return "XER $xer, not ${vector.xer}"
@@ -65,7 +71,8 @@ class VectorTest {
         assertEquals(emptyList(), failures, "${failures.size} of ${VECTORS.size}\n" + failures.joinToString("\n"))
     }
 
-    // asn1Valid, which checkConstraints() asks first, has to agree with the messages
+    // Returns the constraint violations of the decoded message.  Also checks that asn1Valid(), the quick yes or
+    // no test that checkConstraints() runs first, agrees with the full check in both lenient and strict mode.
     private fun <T> violations(vector: Vector<T>): List<String> {
         val value = Uper.decodeHex(vector.uperType, vector.uper) as Asn1Checked
         for (strict in listOf(false, true)) {

@@ -4,19 +4,25 @@ import asn1kmp.runtime.JerType
 import asn1kmp.runtime.UperType
 import asn1kmp.runtime.XerType
 
-// Made-up messages, for the tests.
+// Test messages for VectorTest and BridgeTest.  All of their values are made up.  The list is built by the
+// functions vectors0, vectors1 and so on, and long strings are joined from pieces, because the JVM limits
+// the size of a method and of a string constant.
 
-/** A message in JER, UPER and XER, with the violations that its constraint check has to report. */
+/**
+ * One test message: its type name (Module.Type), the codecs of that type, the message encoded as JER, as
+ * UPER in hex and as XER, and the constraint violations that checkConstraints() has to report for it.
+ */
 internal class Vector<T>(val type: String, val uperType: UperType<T>, val jerType: JerType<T>,
                          val xerType: XerType<T>, val jer: String, val uper: String, val xer: String,
                          val violations: List<String>)
 
-// The companion of a type is all three of its codecs
+// Makes a Vector from the companion object of a type, which implements all three codecs of the type
 private fun <T, C> vector(type: String, codec: C, jer: String, uper: String, xer: String,
                           vararg violations: String): Vector<T>
         where C : UperType<T>, C : JerType<T>, C : XerType<T> =
     Vector(type, codec, codec, codec, jer, uper, xer, violations.toList())
 
+// Joins the pieces of a long string
 private fun join(vararg pieces: String): String = pieces.joinToString("")
 
 internal val VECTORS: List<Vector<*>> = listOf(
