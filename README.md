@@ -1,66 +1,82 @@
-# The Kotlin codec of an ASN.1 specification
+# j2735-2024-kt
 
-The types and codecs that asn-gym wrote for the specification, as a Gradle project of its own: Kotlin
-Multiplatform, for the JVM.  The code is common code, and `build.gradle.kts` has the JavaScript and wasm
-targets commented out.  It needs a JDK from 21 and the network for the dependencies:
-`kotlinx-serialization-json`, which the runtime reads and writes JSON with.
+The types and codecs of SAE J2735 2024, in Kotlin Multiplatform.  asn1jvm, [Neaera Consulting](https://neaeraconsulting.com)'s
+in-house ASN.1 compiler, generated them from the standard's ASN.1.
+[`j2735-2024-converter`](https://github.com/neaera-cvtools/j2735-2024-converter) compiles them to JavaScript for its asn1jvm codec.
 
-The runtime that the generated code calls is not in this project.  It comes from the public
-[asn1kmp-runtime](https://github.com/neaera-asn1-compiler/asn1kmp-runtime) repository, as a Gradle included
-build.  `settings.gradle.kts` looks for it in `../asn1kmp-runtime`, the submodule next to this one in
-j2735-2024-converter.  To build against a copy somewhere else, pass `-Pasn1kmpRuntimeDir=<path>`, or set
-`asn1kmpRuntimeDir` in `gradle.properties`.
+## What's in it
 
-```sh
-./gradlew jvmJar                    # the library: build/libs/asn1-codec-jvm-1.0.jar
-./gradlew jvmTest                   # converts the value of src/jvmTest/resources/example.json
-./gradlew run --args="types"
-./gradlew run --args="decode Module.Type uper 0A1B"
-./gradlew run --args="encode Module.Type uper @value.json"
+`src/commonMain/kotlin/j2735/r2024` has a package for each ASN.1 module, including `MessageFrame`, `BasicSafetyMessage`, `MapData`
+and `SPAT`.  Each package has a file for each type, and these:
+
+| File | What it is |
+|---|---|
+| `UperCodec.kt` | UPER, which J2735 uses |
+| `JerCodec.kt` | JER, the JSON encoding |
+| `XerCodec.kt` | XER, the XML encoding |
+
+Each type checks its own constraints.  `Bridge.kt` reaches any type by name, with values as JER text and hex.
+`src/jsMain/kotlin/codec/Main.kt` runs it from the command line.
+
+The codecs need [`asn1kmp-runtime`](https://github.com/neaera-asn1-compiler/asn1kmp-runtime).  Gradle builds it as an included
+build from a folder named `asn1kmp-runtime`, next to this one, as in `j2735-2024-converter`.  To use a copy somewhere else, pass
+`-Pasn1kmpRuntimeDir=PATH`.
+
+## Build
+
+This needs a JDK 21 or later.  On Windows, use `gradlew.bat`.
+
+```
+./gradlew jsNodeTest
+./gradlew jsProductionExecutableCompileSync
 ```
 
-On Windows it is `gradlew.bat`, and on Linux and macOS `sh gradlew` if the zip lost the mode of `gradlew`.
+The build has one target: JavaScript, as ES modules with TypeScript declarations, for both browsers and Node.
+`jsProductionExecutableCompileSync` puts it in `build/compileSync/js/main/productionExecutable/kotlin`.  The tests use Node, so
+run them with `jsNodeTest`: `jsBrowserTest`, and `check`, which runs it, fail.  The JVM target is commented out in
+`build.gradle.kts`, so `src/jvmMain` is not built.
 
-- `src/commonMain/kotlin/j2735/r2024`: the generated types, a package for each module, with an object for the
-  codec of each encoding that was selected, and `Bridge.kt`, the functions that take the name of a type as
-  text.
-- `src/jvmMain/kotlin/codec/Main.kt`: the command line tool, over the bridge.
-- `reports`: the types that weren't written, with the reason, if there are any.
+## Use
 
-In code, a value is read and written with the companion of its type, eg `Uper.decode(Type, bytes)` and
-`Uper.encode(Type, value)`, and `value.checkConstraints()` lists what in it breaks its constraints.
+With Node.js 22.3 or later, this reads a made-up Basic Safety Message:
 
-## Licences
+```
+$ node build/compileSync/js/main/productionExecutable/kotlin/j2735-2024-kt.mjs decode MessageFrame.MessageFrame uper 00142503c04080c100fa2768fa971cb31b5f8832050a00000032005a7e7d07d07f7fffa32a640fa0
+```
 
-The runtime, in the asn1kmp-runtime repository, is Copyright Neaera Consulting LLC, under the Apache
-License 2.0 with the LLVM Exceptions, in the `LICENSE` of that repository, as the header of each of its
-files says.  The first of the exceptions lets you distribute the parts of the runtime that are compiled
-into your program without the copy of the License and the notices that the License asks for otherwise.
+`types` lists the type names.  `encode TYPE uper JSON` does the opposite of `decode`.  With `xer` in place of `uper`, the value
+is XML text instead of hex.
 
-What the tool wrote from your specification, in `generated/` and the generated sources of this project,
-is yours, subject to the rights of whoever owns the specification.  It carries no licence and needs no
-notice: Neaera Consulting LLC claims no copyright in it.
+In Kotlin, the companion object of each type is its codec:
 
-So that nothing stands in your way, to the extent that it, or the other files of this project (its build
-files and the code around the codec), contains material in which Neaera Consulting LLC holds any right:
-- Neaera Consulting LLC licenses that material to you under the MIT No Attribution License (SPDX
-  `MIT-0`), below, which asks nothing of you: you need not keep it, or any notice, with what you make or
-  distribute.
-- Neaera Consulting LLC grants you a perpetual, worldwide, royalty-free, irrevocable licence, with no
-  conditions, under any patent claim that it can license and that the material practises, to make, have
-  made, use, sell, offer to sell, import and otherwise transfer it.
+```kotlin
+import asn1kmp.runtime.Jer
+import asn1kmp.runtime.Uper
+import asn1kmp.runtime.Xer
+import j2735.r2024.MessageFrame.MessageFrame
 
-> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-> associated documentation files (the "Software"), to deal in the Software without restriction, including
-> without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software is furnished to do so.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-> LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
-> NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-> WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-> SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+val frame = Uper.decodeHex(MessageFrame, "00142503c04080c100fa2768fa971cb31b5f8832050a00000032005a7e7d07d07f7fffa32a640fa0")
+val bsm = (frame.value as MessageFrame.Value.BasicSafetyMessage).value
+println(bsm.coreData.lat.value)            // 422382638
+println(Jer.encode(MessageFrame, frame))   // {"messageId":20,"value":{"BasicSafetyMessage":{"coreData":...
+println(Xer.encode(MessageFrame, frame))   // <MessageFrame><messageId>20</messageId>...
+println(Uper.encodeHex(MessageFrame, frame))
+println(frame.checkConstraints())          // [], or a description of each violation
+```
 
-You alone decide whether what the tool wrote is fit for your use, and test it for that, in particular in
-any system whose safety depends on it.  The specification you generated from may have terms of its own,
-which nothing here changes.
+From JavaScript, the bridge's functions take and return text:
+
+```js
+import { decode } from './j2735-2024-kt.mjs';
+
+const result = JSON.parse(decode('MessageFrame.MessageFrame', 'uper', hex, false));
+// {ok: true, value: JER text, violations: [...]}, or {ok: false, error: ...}
+```
+
+In a browser, importing the module has no other effect.  Under Node, it also runs the command line, which prints its usage
+and sets the exit code to 2 when there are no arguments.
+
+## License
+
+Copyright 2026 Neaera Consulting LLC.  Licensed under the [Apache License 2.0](LICENSE).  The runtime, `asn1kmp-runtime`, has its
+own license, the Apache License 2.0 with the LLVM Exceptions.
