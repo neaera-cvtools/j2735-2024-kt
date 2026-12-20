@@ -1,9 +1,15 @@
 # The Kotlin codec of an ASN.1 specification
 
-The types and codecs that asn-gym wrote for the specification, with the runtime they need, as a Gradle
-project of its own: Kotlin Multiplatform, for the JVM.  The code is common code, and `build.gradle.kts`
-has the JavaScript and wasm targets commented out.  It needs a JDK from 21 and the network for the
-dependencies: `kotlinx-serialization-json`, which the runtime reads and writes JSON with.
+The types and codecs that asn-gym wrote for the specification, as a Gradle project of its own: Kotlin
+Multiplatform, for the JVM.  The code is common code, and `build.gradle.kts` has the JavaScript and wasm
+targets commented out.  It needs a JDK from 21 and the network for the dependencies:
+`kotlinx-serialization-json`, which the runtime reads and writes JSON with.
+
+The runtime that the generated code calls is not in this project.  It comes from the public
+[asn1kmp-runtime](https://github.com/neaera-asn1-compiler/asn1kmp-runtime) repository, as a Gradle included
+build.  `settings.gradle.kts` looks for it in `../asn1kmp-runtime`, the submodule next to this one in
+j2735-2024-converter.  To build against a copy somewhere else, pass `-Pasn1kmpRuntimeDir=<path>`, or set
+`asn1kmpRuntimeDir` in `gradle.properties`.
 
 ```sh
 ./gradlew jvmJar                    # the library: build/libs/asn1-codec-jvm-1.0.jar
@@ -18,7 +24,6 @@ On Windows it is `gradlew.bat`, and on Linux and macOS `sh gradlew` if the zip l
 - `src/commonMain/kotlin/j2735/r2024`: the generated types, a package for each module, with an object for the
   codec of each encoding that was selected, and `Bridge.kt`, the functions that take the name of a type as
   text.
-- `src/commonMain/kotlin/asn1kmp/runtime`: the runtime.
 - `src/jvmMain/kotlin/codec/Main.kt`: the command line tool, over the bridge.
 - `reports`: the types that weren't written, with the reason, if there are any.
 
@@ -27,18 +32,17 @@ In code, a value is read and written with the companion of its type, eg `Uper.de
 
 ## Licences
 
-The runtime in `src/commonMain/kotlin/asn1kmp/runtime` is Copyright Neaera Consulting LLC, under the
-Apache License 2.0 with the LLVM Exceptions, in the `LICENSE` there, as the header of each of its files
-says.  The first of the exceptions lets you distribute the parts of the runtime that are compiled into
-your program without the copy of the License and the notices that the License asks for otherwise.
+The runtime, in the asn1kmp-runtime repository, is Copyright Neaera Consulting LLC, under the Apache
+License 2.0 with the LLVM Exceptions, in the `LICENSE` of that repository, as the header of each of its
+files says.  The first of the exceptions lets you distribute the parts of the runtime that are compiled
+into your program without the copy of the License and the notices that the License asks for otherwise.
 
 What the tool wrote from your specification, in `generated/` and the generated sources of this project,
 is yours, subject to the rights of whoever owns the specification.  It carries no licence and needs no
 notice: Neaera Consulting LLC claims no copyright in it.
 
-So that nothing stands in your way, to the extent that it, or the other files of this project outside the
-runtime (its build files and the code around the codec), contains material in which Neaera Consulting LLC
-holds any right:
+So that nothing stands in your way, to the extent that it, or the other files of this project (its build
+files and the code around the codec), contains material in which Neaera Consulting LLC holds any right:
 - Neaera Consulting LLC licenses that material to you under the MIT No Attribution License (SPDX
   `MIT-0`), below, which asks nothing of you: you need not keep it, or any notice, with what you make or
   distribute.
