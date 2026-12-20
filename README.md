@@ -44,7 +44,7 @@ The tests need nothing from outside the project but the runtime:
 
 - `VectorTest` reads and writes 125 messages in UPER, JER and XER, and checks their constraints.
 - `BridgeTest` converts the same messages with the functions of `Bridge.kt`.
-- `XerValuesTest`, on the JVM, reads and writes the XER of 4,261 values of 889 types.
+- `XerValuesTest`, on the JVM, reads and writes the XER of 4,746 values of 893 types.
 - `NodeTest` runs the command line tool under Node.
 
 The messages and values are made up, and most of what is in them is random.
