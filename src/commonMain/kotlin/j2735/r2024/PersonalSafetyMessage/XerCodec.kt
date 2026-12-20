@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.PersonalSafetyMessage
@@ -63,7 +77,7 @@ object XerCodec {
         var useState: PersonalDeviceUsageState? = null
         val useStateXml = members["useState"]
         if (useStateXml != null) {
-            useState = PersonalDeviceUsageState(XerRuntime.bitString(useStateXml, "PersonalDeviceUsageState"))
+            useState = PersonalDeviceUsageState(XerRuntime.bitString(useStateXml, 9, "PersonalDeviceUsageState"))
         }
         var crossRequest: PersonalCrossingRequest? = null
         val crossRequestXml = members["crossRequest"]
@@ -96,23 +110,23 @@ object XerCodec {
         val activityTypeXml = members["activityType"]
         if (activityTypeXml != null) {
             activityType = PublicSafetyAndRoadWorkerActivity(
-                    XerRuntime.bitString(activityTypeXml, "PublicSafetyAndRoadWorkerActivity"))
+                    XerRuntime.bitString(activityTypeXml, 6, "PublicSafetyAndRoadWorkerActivity"))
         }
         var activitySubType: PublicSafetyDirectingTrafficSubType? = null
         val activitySubTypeXml = members["activitySubType"]
         if (activitySubTypeXml != null) {
             activitySubType = PublicSafetyDirectingTrafficSubType(
-                    XerRuntime.bitString(activitySubTypeXml, "PublicSafetyDirectingTrafficSubType"))
+                    XerRuntime.bitString(activitySubTypeXml, 7, "PublicSafetyDirectingTrafficSubType"))
         }
         var assistType: PersonalAssistive? = null
         val assistTypeXml = members["assistType"]
         if (assistTypeXml != null) {
-            assistType = PersonalAssistive(XerRuntime.bitString(assistTypeXml, "PersonalAssistive"))
+            assistType = PersonalAssistive(XerRuntime.bitString(assistTypeXml, 6, "PersonalAssistive"))
         }
         var sizing: UserSizeAndBehaviour? = null
         val sizingXml = members["sizing"]
         if (sizingXml != null) {
-            sizing = UserSizeAndBehaviour(XerRuntime.bitString(sizingXml, "UserSizeAndBehaviour"))
+            sizing = UserSizeAndBehaviour(XerRuntime.bitString(sizingXml, 5, "UserSizeAndBehaviour"))
         }
         var attachment: Attachment? = null
         val attachmentXml = members["attachment"]
@@ -365,7 +379,7 @@ object XerCodec {
     }
 
     fun decodePersonalAssistive(xml: XmlElement): PersonalAssistive {
-        return PersonalAssistive(XerRuntime.bitString(xml, "PersonalAssistive"))
+        return PersonalAssistive(XerRuntime.bitString(xml, 6, "PersonalAssistive"))
     }
 
     fun encodePersonalAssistive(value: PersonalAssistive, name: String): XmlElement {
@@ -397,7 +411,7 @@ object XerCodec {
     }
 
     fun decodePersonalDeviceUsageState(xml: XmlElement): PersonalDeviceUsageState {
-        return PersonalDeviceUsageState(XerRuntime.bitString(xml, "PersonalDeviceUsageState"))
+        return PersonalDeviceUsageState(XerRuntime.bitString(xml, 9, "PersonalDeviceUsageState"))
     }
 
     fun encodePersonalDeviceUsageState(value: PersonalDeviceUsageState, name: String): XmlElement {
@@ -413,7 +427,7 @@ object XerCodec {
     }
 
     fun decodePublicSafetyAndRoadWorkerActivity(xml: XmlElement): PublicSafetyAndRoadWorkerActivity {
-        return PublicSafetyAndRoadWorkerActivity(XerRuntime.bitString(xml, "PublicSafetyAndRoadWorkerActivity"))
+        return PublicSafetyAndRoadWorkerActivity(XerRuntime.bitString(xml, 6, "PublicSafetyAndRoadWorkerActivity"))
     }
 
     fun encodePublicSafetyAndRoadWorkerActivity(value: PublicSafetyAndRoadWorkerActivity, name: String): XmlElement {
@@ -421,7 +435,7 @@ object XerCodec {
     }
 
     fun decodePublicSafetyDirectingTrafficSubType(xml: XmlElement): PublicSafetyDirectingTrafficSubType {
-        return PublicSafetyDirectingTrafficSubType(XerRuntime.bitString(xml, "PublicSafetyDirectingTrafficSubType"))
+        return PublicSafetyDirectingTrafficSubType(XerRuntime.bitString(xml, 7, "PublicSafetyDirectingTrafficSubType"))
     }
 
     fun encodePublicSafetyDirectingTrafficSubType(value: PublicSafetyDirectingTrafficSubType,
@@ -440,7 +454,7 @@ object XerCodec {
     }
 
     fun decodeUserSizeAndBehaviour(xml: XmlElement): UserSizeAndBehaviour {
-        return UserSizeAndBehaviour(XerRuntime.bitString(xml, "UserSizeAndBehaviour"))
+        return UserSizeAndBehaviour(XerRuntime.bitString(xml, 5, "UserSizeAndBehaviour"))
     }
 
     fun encodeUserSizeAndBehaviour(value: UserSizeAndBehaviour, name: String): XmlElement {

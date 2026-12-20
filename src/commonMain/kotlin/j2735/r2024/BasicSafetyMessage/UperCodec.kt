@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.BasicSafetyMessage
@@ -664,7 +678,7 @@ object UperCodec {
         var trailers: j2735.r2024.Common.TrailersJ2945Slash1B? = null
         var schoolBus: j2735.r2024.Common.SchoolBusJ2945Slash1C? = null
         if (extensions) {
-            val count = UperRuntime.consumeNormallySmallWholeNumber(bits).toInt() + 1
+            val count = UperRuntime.consumeNormallySmallLength(bits).toInt()
             val bitmap = bits.consume(count)
             if (0 < count && bitmap.get(0)) {
                 bits.enter("fhwaVehicleClass")
@@ -763,7 +777,7 @@ object UperCodec {
             encodeSupplementalVehicleExtensions_SequenceOfRegional(bits, regional)
         }
         if (fhwaVehicleClassPresent || trailersPresent || schoolBusPresent) {
-            UperRuntime.appendNormallySmallWholeNumber(bits, 2L)
+            UperRuntime.appendNormallySmallLength(bits, 3L)
             bits.append(if (fhwaVehicleClassPresent) 1L else 0L, 1)
             bits.append(if (trailersPresent) 1L else 0L, 1)
             bits.append(if (schoolBusPresent) 1L else 0L, 1)
@@ -1097,7 +1111,7 @@ object UperCodec {
         var axles: j2735.r2024.Common.Axles? = null
         var leanAngle: Long? = null
         if (extensions) {
-            val count = UperRuntime.consumeNormallySmallWholeNumber(bits).toInt() + 1
+            val count = UperRuntime.consumeNormallySmallLength(bits).toInt()
             val bitmap = bits.consume(count)
             if (0 < count && bitmap.get(0)) {
                 bits.enter("trailerPresent")
@@ -1164,7 +1178,7 @@ object UperCodec {
             UperRuntime.appendInteger(bits, doNotUse.value, BOUNDS_23, "TrailerWeight")
         }
         if (trailerPresentPresent || pivotPointPresent || axlesPresent || leanAnglePresent) {
-            UperRuntime.appendNormallySmallWholeNumber(bits, 3L)
+            UperRuntime.appendNormallySmallLength(bits, 4L)
             bits.append(if (trailerPresentPresent) 1L else 0L, 1)
             bits.append(if (pivotPointPresent) 1L else 0L, 1)
             bits.append(if (axlesPresent) 1L else 0L, 1)

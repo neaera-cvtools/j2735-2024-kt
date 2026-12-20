@@ -2,9 +2,9 @@ package codec
 
 private val USAGE = """
     |Usage:
-    |  types                             the names of the types, Module.Type
-    |  decode TYPE ENCODING HEX          hex to JER; ENCODING is uper, oer, ber, der or aper
-    |  encode TYPE ENCODING JSON|@FILE   JER to hex
+    |  types                                 the names of the types, Module.Type
+    |  decode TYPE uper|xer HEX|XML|@FILE    UPER in hex, or XER, to JER
+    |  encode TYPE uper|xer JSON|@FILE       JER to UPER in hex, or to XER
     """.trimMargin()
 
 // Node's process object, or undefined in a browser

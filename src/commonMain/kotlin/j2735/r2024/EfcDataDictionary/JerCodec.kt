@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.EfcDataDictionary
@@ -643,12 +657,9 @@ object JerCodec {
     fun encodeDistance(value: Distance): JsonElement {
         val distanceValue = value.distanceValue
         val distanceUnit = value.distanceUnit
-        val distanceUnitPresent = distanceUnit != DistanceUnit(0L)
         val members = LinkedHashMap<String, JsonElement>()
         members["distanceValue"] = JsonPrimitive(distanceValue.value)
-        if (distanceUnitPresent) {
-            members["distanceUnit"] = JsonPrimitive(distanceUnit.value)
-        }
+        members["distanceUnit"] = JsonPrimitive(distanceUnit.value)
         return JsonObject(members)
     }
 
@@ -667,12 +678,9 @@ object JerCodec {
     fun encodeDuration(value: Duration): JsonElement {
         val durationValue = value.durationValue
         val timeUnit = value.timeUnit
-        val timeUnitPresent = timeUnit != TimeUnit(0L)
         val members = LinkedHashMap<String, JsonElement>()
         members["durationValue"] = JsonPrimitive(durationValue.value)
-        if (timeUnitPresent) {
-            members["timeUnit"] = JsonPrimitive(timeUnit.value)
-        }
+        members["timeUnit"] = JsonPrimitive(timeUnit.value)
         return JsonObject(members)
     }
 
@@ -1878,15 +1886,12 @@ object JerCodec {
         val timeClassId = value.timeClassId
         val locationClassId = value.locationClassId
         val userClassId = value.userClassId
-        val tariffClassIdPresent = tariffClassId != TariffClassId(0L)
         val localVehicleClassIdPresent = localVehicleClassId != null
         val timeClassIdPresent = timeClassId != null
         val locationClassIdPresent = locationClassId != null
         val userClassIdPresent = userClassId != null
         val members = LinkedHashMap<String, JsonElement>()
-        if (tariffClassIdPresent) {
-            members["tariffClassId"] = JsonPrimitive(tariffClassId.value)
-        }
+        members["tariffClassId"] = JsonPrimitive(tariffClassId.value)
         if (localVehicleClassIdPresent) {
             members["localVehicleClassId"] = JsonPrimitive(localVehicleClassId.value)
         }

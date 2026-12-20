@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 @file:OptIn(ExperimentalJsExport::class)
@@ -21,9 +35,11 @@ import asn1kmp.runtime.JerType
 import asn1kmp.runtime.Oer
 import asn1kmp.runtime.OerType
 import asn1kmp.runtime.Trace
+import asn1kmp.runtime.TraceException
 import asn1kmp.runtime.Uper
 import asn1kmp.runtime.UperType
 import asn1kmp.runtime.Xer
+import asn1kmp.runtime.XerRuntime
 import asn1kmp.runtime.XerType
 import asn1kmp.runtime.constraints.Asn1Checked
 import asn1kmp.runtime.hexToBytes
@@ -1317,13 +1333,31 @@ private fun <T> Entry<T>.traced(encoding: String, bytes: ByteArray): Pair<T, Lis
 }
 
 private fun <T> Entry<T>.located(encoding: String, hex: String): JsonObject {
-    val (value, spans) = traced(encoding, hex.filterNot { it.isWhitespace() }.hexToBytes())
+    val (value, spans) = try {
+        traced(encoding, hex.filterNot { it.isWhitespace() }.hexToBytes())
+    } catch (e: TraceException) {
+        return failedAt(e)
+    }
     return buildJsonObject {
         put("ok", true)
         put("value", PRETTY.encodeToString(JsonElement.serializer(), jer.encodeJer(value)))
+        xer?.let { codec -> put("inOrder", XerRuntime.inOrder { Xer.encode(codec, value) }) }
         putJsonArray("spans") {
             spans.forEach { span -> addJsonArray { add(span.path); add(span.from); add(span.to) } }
         }
+    }
+}
+
+private fun failedAt(e: TraceException): JsonObject = buildJsonObject {
+    put("ok", false)
+    put("error", e.message ?: e.reason)
+    put("reason", e.reason)
+    putJsonArray("bits") { add(e.from); add(e.to); add(e.end) }
+    putJsonArray("open") {
+        e.open.forEach { span -> addJsonArray { add(span.path); add(span.from); add(span.to) } }
+    }
+    putJsonArray("spans") {
+        e.spans.forEach { span -> addJsonArray { add(span.path); add(span.from); add(span.to) } }
     }
 }
 
@@ -1331,6 +1365,13 @@ private fun <T> Entry<T>.located(encoding: String, hex: String): JsonObject {
  * Reads a value from hex, with where its parts are.  The value of the result is its JER, and its spans
  * are [path, first bit, bit after the last] of the value, path "", and of each component, alternative
  * and item in it, with a path as in a violation without the name of the type, eg ".fruit[1].apple".
+ * inOrder is the XER of the value with the items of each SET OF in the order of the spans.
+ *
+ * When the decoding fails the result has, besides its error and the reason that the decoder gave,
+ * bits: [first bit being read, bit after the last, where the bits that it could read ended], which is
+ * before the bit after the last when there were too few; open: the spans of the value and of each part
+ * being read, the outermost first, to the bit after the last being read; and the spans of the parts
+ * read before it.
  *
  * @param encoding uper, oer, ber, der or aper
  */

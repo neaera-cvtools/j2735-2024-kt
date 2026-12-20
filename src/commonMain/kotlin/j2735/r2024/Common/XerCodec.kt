@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.Common
@@ -105,7 +119,7 @@ object XerCodec {
     fun decodeBrakeSystemStatus(xml: XmlElement): BrakeSystemStatus {
         val members = XerRuntime.members(xml, "BrakeSystemStatus")
         val wheelBrakesXml = XerRuntime.required(members, "wheelBrakes", xml, "BrakeSystemStatus")
-        val wheelBrakes = BrakeAppliedStatus(XerRuntime.bitString(wheelBrakesXml, "BrakeAppliedStatus"))
+        val wheelBrakes = BrakeAppliedStatus(XerRuntime.bitString(wheelBrakesXml, 5, "BrakeAppliedStatus"))
         val tractionXml = XerRuntime.required(members, "traction", xml, "BrakeSystemStatus")
         val traction = XerRuntime.enumerated(tractionXml, TractionControlStatus_ITEMS, "TractionControlStatus")
         val absXml = XerRuntime.required(members, "abs", xml, "BrakeSystemStatus")
@@ -1282,7 +1296,7 @@ object XerCodec {
         var currGNSSstatus: GNSSstatus? = null
         val currGNSSstatusXml = members["currGNSSstatus"]
         if (currGNSSstatusXml != null) {
-            currGNSSstatus = GNSSstatus(XerRuntime.bitString(currGNSSstatusXml, "GNSSstatus"))
+            currGNSSstatus = GNSSstatus(XerRuntime.bitString(currGNSSstatusXml, 8, "GNSSstatus"))
         }
         val crumbDataXml = XerRuntime.required(members, "crumbData", xml, "PathHistory")
         val crumbData = decodePathHistoryPointList(crumbDataXml)
@@ -1496,7 +1510,7 @@ object XerCodec {
         val doNotUseXml = XerRuntime.required(members, "doNotUse", xml, "PrivilegedEvents")
         val doNotUse = SSPindex(XerRuntime.long(doNotUseXml, "SSPindex"))
         val eventXml = XerRuntime.required(members, "event", xml, "PrivilegedEvents")
-        val event = PrivilegedEventFlags(XerRuntime.bitString(eventXml, "PrivilegedEventFlags"))
+        val event = PrivilegedEventFlags(XerRuntime.bitString(eventXml, 16, "PrivilegedEventFlags"))
         return PrivilegedEvents(doNotUse = doNotUse, event = event)
     }
 
@@ -1619,7 +1633,7 @@ object XerCodec {
     fun decodeRTCMheader(xml: XmlElement): RTCMheader {
         val members = XerRuntime.members(xml, "RTCMheader")
         val statusXml = XerRuntime.required(members, "status", xml, "RTCMheader")
-        val status = GNSSstatus(XerRuntime.bitString(statusXml, "GNSSstatus"))
+        val status = GNSSstatus(XerRuntime.bitString(statusXml, 8, "GNSSstatus"))
         val offsetSetXml = XerRuntime.required(members, "offsetSet", xml, "RTCMheader")
         val offsetSet = decodeAntennaOffsetSet(offsetSetXml)
         return RTCMheader(status = status, offsetSet = offsetSet)
@@ -2122,7 +2136,7 @@ object XerCodec {
         var events: VehicleEventFlags? = null
         val eventsXml = members["events"]
         if (eventsXml != null) {
-            events = VehicleEventFlags(XerRuntime.bitString(eventsXml, "VehicleEventFlags"))
+            events = VehicleEventFlags(XerRuntime.bitString(eventsXml, 13, "VehicleEventFlags"))
         }
         var pathHistory: PathHistory? = null
         val pathHistoryXml = members["pathHistory"]
@@ -2137,7 +2151,7 @@ object XerCodec {
         var lights: ExteriorLights? = null
         val lightsXml = members["lights"]
         if (lightsXml != null) {
-            lights = ExteriorLights(XerRuntime.bitString(lightsXml, "ExteriorLights"))
+            lights = ExteriorLights(XerRuntime.bitString(lightsXml, 9, "ExteriorLights"))
         }
         return VehicleSafetyExtensions(events = events, pathHistory = pathHistory, pathPrediction = pathPrediction,
                 lights = lights)
@@ -2355,7 +2369,7 @@ object XerCodec {
     }
 
     fun decodeBrakeAppliedStatus(xml: XmlElement): BrakeAppliedStatus {
-        return BrakeAppliedStatus(XerRuntime.bitString(xml, "BrakeAppliedStatus"))
+        return BrakeAppliedStatus(XerRuntime.bitString(xml, 5, "BrakeAppliedStatus"))
     }
 
     fun encodeBrakeAppliedStatus(value: BrakeAppliedStatus, name: String): XmlElement {
@@ -2539,7 +2553,7 @@ object XerCodec {
     }
 
     fun decodeExteriorLights(xml: XmlElement): ExteriorLights {
-        return ExteriorLights(XerRuntime.bitString(xml, "ExteriorLights"))
+        return ExteriorLights(XerRuntime.bitString(xml, 9, "ExteriorLights"))
     }
 
     fun encodeExteriorLights(value: ExteriorLights, name: String): XmlElement {
@@ -2905,7 +2919,7 @@ object XerCodec {
     }
 
     fun decodeGNSSstatus(xml: XmlElement): GNSSstatus {
-        return GNSSstatus(XerRuntime.bitString(xml, "GNSSstatus"))
+        return GNSSstatus(XerRuntime.bitString(xml, 8, "GNSSstatus"))
     }
 
     fun encodeGNSSstatus(value: GNSSstatus, name: String): XmlElement {
@@ -2937,7 +2951,7 @@ object XerCodec {
     }
 
     fun decodeHeadingSlice(xml: XmlElement): HeadingSlice {
-        return HeadingSlice(XerRuntime.bitString(xml, "HeadingSlice"))
+        return HeadingSlice(XerRuntime.bitString(xml, 16, "HeadingSlice"))
     }
 
     fun encodeHeadingSlice(value: HeadingSlice, name: String): XmlElement {
@@ -3185,7 +3199,7 @@ object XerCodec {
     }
 
     fun decodePrivilegedEventFlags(xml: XmlElement): PrivilegedEventFlags {
-        return PrivilegedEventFlags(XerRuntime.bitString(xml, "PrivilegedEventFlags"))
+        return PrivilegedEventFlags(XerRuntime.bitString(xml, 16, "PrivilegedEventFlags"))
     }
 
     fun encodePrivilegedEventFlags(value: PrivilegedEventFlags, name: String): XmlElement {
@@ -3488,7 +3502,7 @@ object XerCodec {
     }
 
     fun decodeTransitStatus(xml: XmlElement): TransitStatus {
-        return TransitStatus(XerRuntime.bitString(xml, "TransitStatus"))
+        return TransitStatus(XerRuntime.bitString(xml, 6, "TransitStatus"))
     }
 
     fun encodeTransitStatus(value: TransitStatus, name: String): XmlElement {
@@ -3512,7 +3526,7 @@ object XerCodec {
     }
 
     fun decodeVehicleEventFlags(xml: XmlElement): VehicleEventFlags {
-        return VehicleEventFlags(XerRuntime.bitString(xml, "VehicleEventFlags"))
+        return VehicleEventFlags(XerRuntime.bitString(xml, 13, "VehicleEventFlags"))
     }
 
     fun encodeVehicleEventFlags(value: VehicleEventFlags, name: String): XmlElement {
@@ -3568,7 +3582,7 @@ object XerCodec {
     }
 
     fun decodeVerticalAccelerationThreshold(xml: XmlElement): VerticalAccelerationThreshold {
-        return VerticalAccelerationThreshold(XerRuntime.bitString(xml, "VerticalAccelerationThreshold"))
+        return VerticalAccelerationThreshold(XerRuntime.bitString(xml, 5, "VerticalAccelerationThreshold"))
     }
 
     fun encodeVerticalAccelerationThreshold(value: VerticalAccelerationThreshold, name: String): XmlElement {

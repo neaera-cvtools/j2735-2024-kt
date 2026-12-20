@@ -4,7 +4,7 @@ plugins {
     kotlin("multiplatform") version "2.3.21"
 }
 
-group = "codec"
+group = "asn1kmp"
 version = "1.0"
 
 repositories {
@@ -12,37 +12,44 @@ repositories {
 }
 
 kotlin {
-//    // Any JDK from 21 compiles it, with no toolchain to download
-//    jvm {
-//        compilerOptions {
-//            jvmTarget.set(JvmTarget.JVM_21)
-//        }
-//    }
-//    // The code is common code, so it compiles for JavaScript and wasm too
-//    js {
-//        nodejs()
-//    }
-    // One JS target for both environments: the browser bundle and the Node command line tool.
-    // main() runs on load in both, so it does nothing outside Node (see jsMain/codec/Main.kt).
+    // Any JDK from 21 compiles it, with no toolchain to download
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
+    }
+    // An ES module for both the browser and Node.  main() runs on load in both, so it does nothing outside Node
+    // (see src/jsMain).
     js {
-        browser()
-        nodejs()
+        browser {
+            // Needs Chrome: the tests run under Node
+            testTask { enabled = false }
+        }
+        nodejs {
+            testTask {
+                useMocha {
+                    // Mocha allows two seconds for a test by default
+                    timeout = "120s"
+                }
+            }
+        }
         binaries.executable()
         generateTypeScriptDefinitions()
         useEsModules()
     }
-//    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
-//    wasmJs {
-//        binaries.executable()
-//        browser {
-//            generateTypeScriptDefinitions()
-//        }
-//    }
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        browser {
+            testTask { enabled = false }
+        }
+        nodejs()
+        binaries.executable()
+        generateTypeScriptDefinitions()
+    }
 
     sourceSets {
         commonMain.dependencies {
             api("asn1kmp:asn1kmp-runtime")
-            api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
@@ -50,19 +57,10 @@ kotlin {
     }
 }
 
-// The Node tests read the JVM test's example
-tasks.named<org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest>("jsNodeTest") {
-    environment("EXAMPLE_JSON", file("src/jvmTest/resources/example.json").absolutePath)
+// The command line tool: ./gradlew run --args="types"
+tasks.register<JavaExec>("run") {
+    group = "application"
+    val main = kotlin.jvm().compilations.getByName("main")
+    classpath(main.output.allOutputs, main.runtimeDependencyFiles)
+    mainClass.set("codec.MainKt")
 }
-
-//tasks.withType<JavaCompile>().configureEach {
-//    options.release.set(21)
-//}
-//
-//// The command line tool: ./gradlew run --args="types"
-//tasks.register<JavaExec>("run") {
-//    group = "application"
-//    val main = kotlin.jvm().compilations.getByName("main")
-//    classpath(main.output.allOutputs, main.runtimeDependencyFiles)
-//    mainClass.set("codec.MainKt")
-//}

@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.ProbeDataManagement
@@ -25,7 +39,7 @@ object XerCodec {
         val sampleXml = XerRuntime.required(members, "sample", xml, "ProbeDataManagement")
         val sample = decodeSample(sampleXml)
         val directionsXml = XerRuntime.required(members, "directions", xml, "ProbeDataManagement")
-        val directions = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(directionsXml, "HeadingSlice"))
+        val directions = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(directionsXml, 16, "HeadingSlice"))
         val termXml = XerRuntime.required(members, "term", xml, "ProbeDataManagement")
         val term = decodeProbeDataManagement_ChoiceTerm(termXml)
         val snapshotXml = XerRuntime.required(members, "snapshot", xml, "ProbeDataManagement")

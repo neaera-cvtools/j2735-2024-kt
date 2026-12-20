@@ -1,5 +1,11 @@
 rootProject.name = "j2735-2024-kt"
 
-// The runtime that the generated code calls, from the asn1kmp-runtime repository.  It is a submodule next to this
-// one in j2735-2024-converter.  Set asn1kmpRuntimeDir to build against a copy somewhere else.
-includeBuild(providers.gradleProperty("asn1kmpRuntimeDir").getOrElse("../asn1kmp-runtime"))
+// The runtime that the generated code calls: asn1kmpRuntimeDir if it is set, or else the nearest folder named
+// asn1kmp-runtime beside this one or beside a folder above it
+includeBuild(
+    providers.gradleProperty("asn1kmpRuntimeDir").orNull
+        ?: generateSequence(settingsDir.parentFile) { it.parentFile }
+            .map { it.resolve("asn1kmp-runtime") }
+            .firstOrNull { it.isDirectory }
+        ?: throw GradleException("No asn1kmp-runtime beside $settingsDir: clone it there, or set asn1kmpRuntimeDir")
+)

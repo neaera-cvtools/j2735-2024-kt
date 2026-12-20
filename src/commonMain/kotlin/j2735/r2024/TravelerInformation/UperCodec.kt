@@ -4,6 +4,20 @@
  * Beware manual edits might be overwritten in future releases.
  * asn1jvm v2.0.0
  *
+ *------------------------------------------------------------------------------
+ * Copyright 2026 Neaera Consulting LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License.  You may obtain a copy
+ * of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
  *============================================================================*/
 
 package j2735.r2024.TravelerInformation
@@ -1510,7 +1524,7 @@ object UperCodec {
         }
         var contentNew: TravelerDataFrameNewPartIIIContent? = null
         if (extensions) {
-            val count = UperRuntime.consumeNormallySmallWholeNumber(bits).toInt() + 1
+            val count = UperRuntime.consumeNormallySmallLength(bits).toInt()
             val bitmap = bits.consume(count)
             if (0 < count && bitmap.get(0)) {
                 bits.enter("contentNew")
@@ -1571,7 +1585,7 @@ object UperCodec {
             UperRuntime.appendKnownMultiplier(bits, url.value, BOUNDS_27, 7, ALPHABET, false, "URLShort")
         }
         if (contentNewPresent) {
-            UperRuntime.appendNormallySmallWholeNumber(bits, 0L)
+            UperRuntime.appendNormallySmallLength(bits, 1L)
             bits.append(if (contentNewPresent) 1L else 0L, 1)
             if (contentNewPresent) {
                 val content2 = BitBuffer()

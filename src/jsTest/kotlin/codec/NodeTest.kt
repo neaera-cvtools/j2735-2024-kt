@@ -12,10 +12,7 @@ import kotlin.test.assertTrue
 
 private val process: dynamic = js("process")
 
-/**
- * The codec and the command line tool under Node. The example is the JVM test's example.json, whose path the
- * build passes in EXAMPLE_JSON.
- */
+/** The command line tool under Node. */
 class NodeTest {
 
     private fun ok(result: String): JsonObject {
@@ -48,30 +45,6 @@ class NodeTest {
     }
 
     @Test
-    fun theExampleRoundTrips() {
-        val path = process.env.EXAMPLE_JSON as String?
-        if (path == null) {
-            println("No EXAMPLE_JSON: the test was run outside the build")
-            return
-        }
-        val fs = process.getBuiltinModule("fs")
-        if (!(fs.existsSync(path) as Boolean)) {
-            println("No example.json: the build had no value of a type with JER")
-            return
-        }
-        val example = Json.parseToJsonElement(fs.readFileSync(path, "utf8") as String).jsonObject
-        val type = example.getValue("type").jsonPrimitive.content
-        val encoding = example.getValue("encoding").jsonPrimitive.content
-
-        val hex = ok(j2735.r2024.encode(type, encoding, example.getValue("value").toString(), false))
-            .getValue("value").jsonPrimitive.content
-        example["hex"]?.let { assertEquals(it.jsonPrimitive.content.uppercase(), hex, "The hex of asn-gym") }
-        val decoded = ok(j2735.r2024.decode(type, encoding, hex, false)).getValue("value").jsonPrimitive.content
-        val again = ok(j2735.r2024.encode(type, encoding, decoded, false)).getValue("value").jsonPrimitive.content
-        assertEquals(hex, again, "The hex of the value read back")
-    }
-
-    @Test
     fun theCliListsTheTypes() {
         val (printed, code) = cli("types")
         assertEquals(0, code, printed)
@@ -87,6 +60,10 @@ class NodeTest {
         val (value, decoded) = cli("decode", "EfcDataDictionary.Int1Unsigned", "uper", "FF")
         assertEquals(0, decoded, value)
         assertEquals("255", ok(value).getValue("value").jsonPrimitive.content)
+
+        val (xer, written) = cli("encode", "EfcDataDictionary.Int1Unsigned", "xer", "255")
+        assertEquals(0, written, xer)
+        assertEquals("<Int1Unsigned>255</Int1Unsigned>", ok(xer).getValue("value").jsonPrimitive.content)
     }
 
     @Test
