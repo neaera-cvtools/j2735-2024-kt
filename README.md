@@ -9,8 +9,8 @@ JVM, and in browsers and Node as JavaScript or WebAssembly.  The code was genera
 It handles three encodings:
 
 - **UPER** (Unaligned Packed Encoding Rules), the compact binary encoding that J2735 messages are sent in.
-- **JER** (JSON Encoding Rules), the same values as JSON.
-- **XER** (XML Encoding Rules), the same values as XML.
+- **JER** (JSON Encoding Rules)
+- **XER** (XML Encoding Rules)
 
 ## What's in it
 
