@@ -38,7 +38,10 @@ enum class Driven(
     PERHOUR("perHour", 1),
     PERDAY("perDay", 2),
     PERDISTMILE("perDistMile", 3),
-    PERDISTKILO("perDistKilo", 4);
+    PERDISTKILO("perDistKilo", 4),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "Driven"
     override fun asn1Valid(strict: Boolean): Boolean = true

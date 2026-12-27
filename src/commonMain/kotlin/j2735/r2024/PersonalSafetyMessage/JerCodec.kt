@@ -206,7 +206,7 @@ object JerCodec {
         val animalTypePresent = animalType != null
         val regionalPresent = regional != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["basicType"] = JsonPrimitive(basicType.asn1Name)
+        members["basicType"] = JsonPrimitive(JerRuntime.known(basicType).asn1Name)
         members["secMark"] = JsonPrimitive(secMark.value)
         members["msgCnt"] = JsonPrimitive(msgCnt.value)
         members["id"] = JsonPrimitive(id.value.toHex())
@@ -236,13 +236,13 @@ object JerCodec {
             members["crossState"] = JsonPrimitive(crossState.value)
         }
         if (clusterSizePresent) {
-            members["clusterSize"] = JsonPrimitive(clusterSize.asn1Name)
+            members["clusterSize"] = JsonPrimitive(JerRuntime.known(clusterSize).asn1Name)
         }
         if (clusterRadiusPresent) {
             members["clusterRadius"] = JsonPrimitive(clusterRadius.value)
         }
         if (eventResponderTypePresent) {
-            members["eventResponderType"] = JsonPrimitive(eventResponderType.asn1Name)
+            members["eventResponderType"] = JsonPrimitive(JerRuntime.known(eventResponderType).asn1Name)
         }
         if (activityTypePresent) {
             members["activityType"] = JerRuntime.bitStringOfAnySize(activityType.value)
@@ -257,13 +257,13 @@ object JerCodec {
             members["sizing"] = JerRuntime.bitStringOfAnySize(sizing.value)
         }
         if (attachmentPresent) {
-            members["attachment"] = JsonPrimitive(attachment.asn1Name)
+            members["attachment"] = JsonPrimitive(JerRuntime.known(attachment).asn1Name)
         }
         if (attachmentRadiusPresent) {
             members["attachmentRadius"] = JsonPrimitive(attachmentRadius.value)
         }
         if (animalTypePresent) {
-            members["animalType"] = JsonPrimitive(animalType.asn1Name)
+            members["animalType"] = JsonPrimitive(JerRuntime.known(animalType).asn1Name)
         }
         if (regionalPresent) {
             members["regional"] = encodePersonalSafetyMessage_SequenceOfRegional(regional)
@@ -309,13 +309,13 @@ object JerCodec {
         val json2: JsonElement
         when (value) {
             is PropelledInformation.Human -> {
-                json2 = JsonObject(mapOf("human" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("human" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is PropelledInformation.Animal -> {
-                json2 = JsonObject(mapOf("animal" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("animal" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is PropelledInformation.Motor -> {
-                json2 = JsonObject(mapOf("motor" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("motor" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             PropelledInformation.Unknown ->
                     throw IllegalArgumentException("An unknown alternative of PropelledInformation can't be written")
@@ -328,7 +328,7 @@ object JerCodec {
     }
 
     fun encodeAnimalPropelledType(value: AnimalPropelledType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAnimalType(json: JsonElement): AnimalType {
@@ -336,7 +336,7 @@ object JerCodec {
     }
 
     fun encodeAnimalType(value: AnimalType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAttachment(json: JsonElement): Attachment {
@@ -344,7 +344,7 @@ object JerCodec {
     }
 
     fun encodeAttachment(value: Attachment): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAttachmentRadius(json: JsonElement): AttachmentRadius {
@@ -360,7 +360,7 @@ object JerCodec {
     }
 
     fun encodeMotorizedPropelledType(value: MotorizedPropelledType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNumberOfParticipantsInCluster(json: JsonElement): NumberOfParticipantsInCluster {
@@ -368,7 +368,7 @@ object JerCodec {
     }
 
     fun encodeNumberOfParticipantsInCluster(value: NumberOfParticipantsInCluster): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeHumanPropelledType(json: JsonElement): HumanPropelledType {
@@ -376,7 +376,7 @@ object JerCodec {
     }
 
     fun encodeHumanPropelledType(value: HumanPropelledType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePersonalAssistive(json: JsonElement): PersonalAssistive {
@@ -424,7 +424,7 @@ object JerCodec {
     }
 
     fun encodePersonalDeviceUserType(value: PersonalDeviceUserType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePublicSafetyAndRoadWorkerActivity(json: JsonElement): PublicSafetyAndRoadWorkerActivity {
@@ -451,7 +451,7 @@ object JerCodec {
     }
 
     fun encodePublicSafetyEventResponderWorkerType(value: PublicSafetyEventResponderWorkerType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeUserSizeAndBehaviour(json: JsonElement): UserSizeAndBehaviour {

@@ -84,7 +84,7 @@ object UperCodec {
             j2735.r2024.ITIS.GenericLocations.CROSSOVER, j2735.r2024.ITIS.GenericLocations.CROSS_ROAD,
             j2735.r2024.ITIS.GenericLocations.SIDE_ROAD, j2735.r2024.ITIS.GenericLocations.BUS_STOP,
             j2735.r2024.ITIS.GenericLocations.INTERSECTION, j2735.r2024.ITIS.GenericLocations.ROADSIDE_PARK)
-    private val GenericLocations_ADDITIONS = emptyList<j2735.r2024.ITIS.GenericLocations>()
+    private val GenericLocations_ADDITIONS = listOf(j2735.r2024.ITIS.GenericLocations._UNKNOWN)
     private val BOUNDS_4 = Bounds(523L, 541L, false)
     private val GenericLocations_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 88, 72, 87, 89, 6, 7, 8, 86, 9, 94, 10, 11, 12,
             13, 14, 73, 74, 90, 91, 92, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
@@ -122,7 +122,7 @@ object UperCodec {
             j2735.r2024.ProbeDataReport.RptVehicleClass.FIVEORFEWERAXLEMULTITRAILERTRUCKS,
             j2735.r2024.ProbeDataReport.RptVehicleClass.SIXAXLEMULTITRAILERTRUCKS,
             j2735.r2024.ProbeDataReport.RptVehicleClass.SEVENORMOREAXLEMULTITRAILERTRUCKS)
-    private val RptVehicleClass_ADDITIONS = emptyList<j2735.r2024.ProbeDataReport.RptVehicleClass>()
+    private val RptVehicleClass_ADDITIONS = listOf(j2735.r2024.ProbeDataReport.RptVehicleClass._UNKNOWN)
     private val BOUNDS_14 = Bounds(0L, 255L, false)
     private val RptVehicleClass_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BOUNDS_15 = Bounds(1L, 23L, false)
@@ -271,7 +271,7 @@ object UperCodec {
             if (locationDetails.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        GenericLocations_NUMBERS[locationDetails.ordinal].toLong())
+                        GenericLocations_NUMBERS[UperRuntime.known(locationDetails).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(GenericLocations_NUMBERS[locationDetails.ordinal].toLong(), 7)
@@ -458,7 +458,7 @@ object UperCodec {
             if (locationDetails.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        GenericLocations_NUMBERS[locationDetails.ordinal].toLong())
+                        GenericLocations_NUMBERS[UperRuntime.known(locationDetails).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(GenericLocations_NUMBERS[locationDetails.ordinal].toLong(), 7)
@@ -786,7 +786,7 @@ object UperCodec {
                 if (fhwaVehicleClass.isExtension) {
                     content.append(1L, 1)
                     UperRuntime.appendNormallySmallWholeNumber(content,
-                            RptVehicleClass_NUMBERS[fhwaVehicleClass.ordinal].toLong())
+                            RptVehicleClass_NUMBERS[UperRuntime.known(fhwaVehicleClass).ordinal].toLong())
                 } else {
                     content.append(0L, 1)
                     content.append(RptVehicleClass_NUMBERS[fhwaVehicleClass.ordinal].toLong(), 4)

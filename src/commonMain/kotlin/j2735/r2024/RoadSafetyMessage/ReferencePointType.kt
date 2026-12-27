@@ -35,7 +35,10 @@ enum class ReferencePointType(
     override val asn1Name: String, override val number: Long, override val isExtension: Boolean = false
 ) : Asn1Enumerated, Asn1Checked {
     STARTOFEVENT("startOfEvent", 0),
-    ARBITRARY("arbitrary", 1);
+    ARBITRARY("arbitrary", 1),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ReferencePointType"
     override fun asn1Valid(strict: Boolean): Boolean = true

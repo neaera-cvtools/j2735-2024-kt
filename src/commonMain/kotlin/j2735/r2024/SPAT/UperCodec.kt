@@ -36,7 +36,7 @@ object UperCodec {
     private val BOUNDS_3 = Bounds(1L, 4L, false)
     private val AdvisorySpeedType_ROOT = listOf(AdvisorySpeedType.NONE, AdvisorySpeedType.GREENWAVE,
             AdvisorySpeedType.ECODRIVE, AdvisorySpeedType.TRANSIT)
-    private val AdvisorySpeedType_ADDITIONS = emptyList<AdvisorySpeedType>()
+    private val AdvisorySpeedType_ADDITIONS = listOf(AdvisorySpeedType._UNKNOWN)
     private val SpeedConfidence_ROOT =
             listOf(j2735.r2024.Common.SpeedConfidence.UNAVAILABLE, j2735.r2024.Common.SpeedConfidence.PREC100MS,
             j2735.r2024.Common.SpeedConfidence.PREC10MS, j2735.r2024.Common.SpeedConfidence.PREC5MS,
@@ -200,7 +200,8 @@ object UperCodec {
         bits.append(if (regionalPresent) 1L else 0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, AdvisorySpeedType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    AdvisorySpeedType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(AdvisorySpeedType_NUMBERS[type.ordinal].toLong(), 2)
@@ -828,7 +829,8 @@ object UperCodec {
     fun encodeAdvisorySpeedType(bits: BitBuffer, value: AdvisorySpeedType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, AdvisorySpeedType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    AdvisorySpeedType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(AdvisorySpeedType_NUMBERS[value.ordinal].toLong(), 2)

@@ -105,7 +105,10 @@ enum class IncidentResponseEquipment(
     SNOW_BLOWER("snow-blower", 10110),
     ROTARY_SNOW_BLOWER("rotary-snow-blower", 10111),
     ROAD_GRADER("road-grader", 10112),
-    STEAM_TRUCK("steam-truck", 10113);
+    STEAM_TRUCK("steam-truck", 10113),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "IncidentResponseEquipment"
     override fun asn1Valid(strict: Boolean): Boolean = true

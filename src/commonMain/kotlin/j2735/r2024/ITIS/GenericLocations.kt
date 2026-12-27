@@ -129,7 +129,10 @@ enum class GenericLocations(
     NORTHEAST("northeast", 8002),
     NORTHWEST("northwest", 8003),
     SOUTHEAST("southeast", 8004),
-    SOUTHWEST("southwest", 8005);
+    SOUTHWEST("southwest", 8005),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "GenericLocations"
     override fun asn1Valid(strict: Boolean): Boolean = true

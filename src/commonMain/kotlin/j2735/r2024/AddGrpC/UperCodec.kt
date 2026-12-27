@@ -38,7 +38,7 @@ object UperCodec {
     private val BOUNDS = Bounds(-100000L, 800001L, false)
     private val EmissionType_ROOT =
             listOf(EmissionType.TYPEA, EmissionType.TYPEB, EmissionType.TYPEC, EmissionType.TYPED, EmissionType.TYPEE)
-    private val EmissionType_ADDITIONS = emptyList<EmissionType>()
+    private val EmissionType_ADDITIONS = listOf(EmissionType._UNKNOWN)
     private val EmissionType_NUMBERS = intArrayOf(0, 1, 2, 3, 4)
     private val PrioritizationResponseStatus_ROOT = listOf(j2735.r2024.Common.PrioritizationResponseStatus.UNKNOWN,
             j2735.r2024.Common.PrioritizationResponseStatus.REQUESTED,
@@ -48,7 +48,8 @@ object UperCodec {
             j2735.r2024.Common.PrioritizationResponseStatus.REJECTED,
             j2735.r2024.Common.PrioritizationResponseStatus.MAXPRESENCE,
             j2735.r2024.Common.PrioritizationResponseStatus.RESERVICELOCKED)
-    private val PrioritizationResponseStatus_ADDITIONS = emptyList<j2735.r2024.Common.PrioritizationResponseStatus>()
+    private val PrioritizationResponseStatus_ADDITIONS =
+            listOf(j2735.r2024.Common.PrioritizationResponseStatus._UNKNOWN)
     private val BOUNDS_2 = Bounds(0L, 4294967295L, false)
     private val PrioritizationResponseStatus_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7)
     private val BOUNDS_3 = Bounds(0L, 255L, false)
@@ -81,7 +82,8 @@ object UperCodec {
     fun encodeEmissionType(bits: BitBuffer, value: EmissionType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, EmissionType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EmissionType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(EmissionType_NUMBERS[value.ordinal].toLong(), 3)
@@ -134,7 +136,7 @@ object UperCodec {
         if (priorState.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    PrioritizationResponseStatus_NUMBERS[priorState.ordinal].toLong())
+                    PrioritizationResponseStatus_NUMBERS[UperRuntime.known(priorState).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PrioritizationResponseStatus_NUMBERS[priorState.ordinal].toLong(), 3)
@@ -278,7 +280,8 @@ object UperCodec {
         if (emissionPresent) {
             if (emission.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, EmissionType_NUMBERS[emission.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        EmissionType_NUMBERS[UperRuntime.known(emission).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(EmissionType_NUMBERS[emission.ordinal].toLong(), 3)

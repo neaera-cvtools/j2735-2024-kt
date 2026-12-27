@@ -37,7 +37,7 @@ object UperCodec {
             RequestedItem.ITEMC, RequestedItem.ITEMD, RequestedItem.ITEME, RequestedItem.ITEMF, RequestedItem.ITEMG,
             RequestedItem.ITEMI, RequestedItem.ITEMJ, RequestedItem.ITEMK, RequestedItem.ITEML, RequestedItem.ITEMM,
             RequestedItem.ITEMN, RequestedItem.ITEMO, RequestedItem.ITEMP, RequestedItem.ITEMQ)
-    private val RequestedItem_ADDITIONS = emptyList<RequestedItem>()
+    private val RequestedItem_ADDITIONS = listOf(RequestedItem._UNKNOWN)
     private val BOUNDS_5 = Bounds(1L, 32L, false)
     private val RequestedItem_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16)
     private val BOUNDS_6 = Bounds(0L, 255L, false)
@@ -146,7 +146,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, RequestedItem_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        RequestedItem_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(RequestedItem_NUMBERS[item.ordinal].toLong(), 5)
@@ -163,7 +164,8 @@ object UperCodec {
     fun encodeRequestedItem(bits: BitBuffer, value: RequestedItem) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RequestedItem_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RequestedItem_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RequestedItem_NUMBERS[value.ordinal].toLong(), 5)

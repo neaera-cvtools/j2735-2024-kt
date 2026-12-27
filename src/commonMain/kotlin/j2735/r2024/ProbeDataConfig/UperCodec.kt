@@ -36,7 +36,7 @@ object UperCodec {
     private val BOUNDS_6 = Bounds(1L, 100L, false)
     private val BOUNDS_7 = Bounds(1L, 50L, false)
     private val CfgMsgDictionary_ROOT = listOf(CfgMsgDictionary.SAE, CfgMsgDictionary.ETSI, CfgMsgDictionary.ISO)
-    private val CfgMsgDictionary_ADDITIONS = emptyList<CfgMsgDictionary>()
+    private val CfgMsgDictionary_ADDITIONS = listOf(CfgMsgDictionary._UNKNOWN)
     private val CfgMsgDictionary_NUMBERS = intArrayOf(0, 1, 2)
     private val BOUNDS_8 = Bounds(1L, 8L, true)
     private val BOUNDS_9 = Bounds(0L, 32767L, false)
@@ -1113,7 +1113,7 @@ object UperCodec {
             if (msgDictionary.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        CfgMsgDictionary_NUMBERS[msgDictionary.ordinal].toLong())
+                        CfgMsgDictionary_NUMBERS[UperRuntime.known(msgDictionary).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(CfgMsgDictionary_NUMBERS[msgDictionary.ordinal].toLong(), 2)
@@ -1157,7 +1157,8 @@ object UperCodec {
     fun encodeCfgMsgDictionary(bits: BitBuffer, value: CfgMsgDictionary) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, CfgMsgDictionary_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    CfgMsgDictionary_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(CfgMsgDictionary_NUMBERS[value.ordinal].toLong(), 2)

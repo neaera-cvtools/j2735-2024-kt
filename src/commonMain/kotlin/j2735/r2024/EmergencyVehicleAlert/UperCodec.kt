@@ -33,7 +33,7 @@ object UperCodec {
             j2735.r2024.Common.ResponseType.EMERGENCY, j2735.r2024.Common.ResponseType.NONEMERGENCY,
             j2735.r2024.Common.ResponseType.PURSUIT, j2735.r2024.Common.ResponseType.STATIONARY,
             j2735.r2024.Common.ResponseType.SLOWMOVING, j2735.r2024.Common.ResponseType.STOPANDGOMOVEMENT)
-    private val ResponseType_ADDITIONS = emptyList<j2735.r2024.Common.ResponseType>()
+    private val ResponseType_ADDITIONS = listOf(j2735.r2024.Common.ResponseType._UNKNOWN)
     private val VehicleType_ROOT = listOf(j2735.r2024.Common.VehicleType.NONE, j2735.r2024.Common.VehicleType.UNKNOWN,
             j2735.r2024.Common.VehicleType.SPECIAL, j2735.r2024.Common.VehicleType.MOTO,
             j2735.r2024.Common.VehicleType.CAR, j2735.r2024.Common.VehicleType.CAROTHER,
@@ -42,7 +42,7 @@ object UperCodec {
             j2735.r2024.Common.VehicleType.AXLECNT4TRAILER, j2735.r2024.Common.VehicleType.AXLECNT5TRAILER,
             j2735.r2024.Common.VehicleType.AXLECNT6TRAILER, j2735.r2024.Common.VehicleType.AXLECNT5MULTITRAILER,
             j2735.r2024.Common.VehicleType.AXLECNT6MULTITRAILER, j2735.r2024.Common.VehicleType.AXLECNT7MULTITRAILER)
-    private val VehicleType_ADDITIONS = emptyList<j2735.r2024.Common.VehicleType>()
+    private val VehicleType_ADDITIONS = listOf(j2735.r2024.Common.VehicleType._UNKNOWN)
     private val VehicleGroupAffected_ROOT = listOf(j2735.r2024.ITIS.VehicleGroupAffected.ALL_VEHICLES,
             j2735.r2024.ITIS.VehicleGroupAffected.BICYCLES, j2735.r2024.ITIS.VehicleGroupAffected.MOTORCYCLES,
             j2735.r2024.ITIS.VehicleGroupAffected.CARS, j2735.r2024.ITIS.VehicleGroupAffected.LIGHT_VEHICLES,
@@ -71,7 +71,7 @@ object UperCodec {
             j2735.r2024.ITIS.VehicleGroupAffected.DIESEL_POWERED_VEHICLES,
             j2735.r2024.ITIS.VehicleGroupAffected.LPG_VEHICLES, j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_CONVOYS,
             j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_VEHICLES)
-    private val VehicleGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.VehicleGroupAffected>()
+    private val VehicleGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.VehicleGroupAffected._UNKNOWN)
     private val IncidentResponseEquipment_ROOT =
             listOf(j2735.r2024.ITIS.IncidentResponseEquipment.GROUND_FIRE_SUPPRESSION,
             j2735.r2024.ITIS.IncidentResponseEquipment.HEAVY_GROUND_EQUIPMENT,
@@ -143,7 +143,7 @@ object UperCodec {
             j2735.r2024.ITIS.IncidentResponseEquipment.ROAD_GRADER,
             j2735.r2024.ITIS.IncidentResponseEquipment.STEAM_TRUCK,
             j2735.r2024.ITIS.IncidentResponseEquipment.FLATBED_TOW)
-    private val IncidentResponseEquipment_ADDITIONS = emptyList<j2735.r2024.ITIS.IncidentResponseEquipment>()
+    private val IncidentResponseEquipment_ADDITIONS = listOf(j2735.r2024.ITIS.IncidentResponseEquipment._UNKNOWN)
     private val ResponderGroupAffected_ROOT = listOf(j2735.r2024.ITIS.ResponderGroupAffected.EMERGENCY_VEHICLE_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.FEDERAL_LAW_ENFORCEMENT_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.STATE_POLICE_UNITS,
@@ -157,7 +157,7 @@ object UperCodec {
             j2735.r2024.ITIS.ResponderGroupAffected.FREEWAY_SERVICE_PATROLS,
             j2735.r2024.ITIS.ResponderGroupAffected.TRANSPORTATION_RESPONSE_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.PRIVATE_CONTRACTOR_RESPONSE_UNITS)
-    private val ResponderGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.ResponderGroupAffected>()
+    private val ResponderGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.ResponderGroupAffected._UNKNOWN)
     private val BOUNDS = Bounds(0L, 527040L, false)
     private val BOUNDS_2 = Bounds(4L, 4L, false)
     private val ResponseType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
@@ -301,7 +301,8 @@ object UperCodec {
         if (responseTypePresent) {
             if (responseType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[responseType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        ResponseType_NUMBERS[UperRuntime.known(responseType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponseType_NUMBERS[responseType.ordinal].toLong(), 3)
@@ -316,7 +317,8 @@ object UperCodec {
         if (basicTypePresent) {
             if (basicType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, VehicleType_NUMBERS[basicType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        VehicleType_NUMBERS[UperRuntime.known(basicType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(VehicleType_NUMBERS[basicType.ordinal].toLong(), 4)
@@ -326,7 +328,7 @@ object UperCodec {
             if (vehicleType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        VehicleGroupAffected_NUMBERS[vehicleType.ordinal].toLong())
+                        VehicleGroupAffected_NUMBERS[UperRuntime.known(vehicleType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(VehicleGroupAffected_NUMBERS[vehicleType.ordinal].toLong(), 6)
@@ -336,7 +338,7 @@ object UperCodec {
             if (responseEquip.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        IncidentResponseEquipment_NUMBERS[responseEquip.ordinal].toLong())
+                        IncidentResponseEquipment_NUMBERS[UperRuntime.known(responseEquip).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(IncidentResponseEquipment_NUMBERS[responseEquip.ordinal].toLong(), 7)
@@ -346,7 +348,7 @@ object UperCodec {
             if (responderType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        ResponderGroupAffected_NUMBERS[responderType.ordinal].toLong())
+                        ResponderGroupAffected_NUMBERS[UperRuntime.known(responderType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponderGroupAffected_NUMBERS[responderType.ordinal].toLong(), 4)

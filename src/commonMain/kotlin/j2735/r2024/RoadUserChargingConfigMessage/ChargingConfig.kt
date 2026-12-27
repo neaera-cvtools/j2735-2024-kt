@@ -50,7 +50,10 @@ data class ChargingConfig(
         HOURLY("hourly", 0),
         WEEKLY("weekly", 1),
         MONTHLY("monthly", 2),
-        QUARTERLY("quarterly", 3);
+        QUARTERLY("quarterly", 3),
+
+        /** An item that a later version added.  It can't be written. */
+        _UNKNOWN("", -2147483648L, true);
 
         override val asn1TypeName: String get() = "EnumeratedReportSched"
         override fun asn1Valid(strict: Boolean): Boolean = true

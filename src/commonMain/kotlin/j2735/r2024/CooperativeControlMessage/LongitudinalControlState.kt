@@ -42,7 +42,10 @@ enum class LongitudinalControlState(
     CACCMULTIPLE("caccMultiple", 5),
     SENSORAUTO("sensorAuto", 6),
     FUSEDAUTO("fusedAuto", 7),
-    MANUALOVER("manualOver", 8);
+    MANUALOVER("manualOver", 8),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "LongitudinalControlState"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -71,7 +71,10 @@ enum class SegmentAttributeXY(
     TIMERESTRICTIONSONPARKING("timeRestrictionsOnParking", 34),
     COSTTOPARK("costToPark", 35),
     MIDBLOCKCURBPRESENT("midBlockCurbPresent", 36),
-    UNEVENPAVEMENTPRESENT("unEvenPavementPresent", 37);
+    UNEVENPAVEMENTPRESENT("unEvenPavementPresent", 37),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "SegmentAttributeXY"
     override fun asn1Valid(strict: Boolean): Boolean = true

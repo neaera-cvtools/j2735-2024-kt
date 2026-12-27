@@ -304,7 +304,7 @@ object JerCodec {
             value: IncidentsContainer.SequenceOfResponderType): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -782,7 +782,7 @@ object JerCodec {
     fun encodeEventInfo_SequenceOfAffectedVehicles(value: EventInfo.SequenceOfAffectedVehicles): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -1091,7 +1091,7 @@ object JerCodec {
             members["locationUncertainty"] = encodeRegionUncertainty(locationUncertainty)
         }
         if (referencePointTypePresent) {
-            members["referencePointType"] = JsonPrimitive(referencePointType.asn1Name)
+            members["referencePointType"] = JsonPrimitive(JerRuntime.known(referencePointType).asn1Name)
         }
         if (descriptiveNamePresent) {
             members["descriptiveName"] = JsonPrimitive(descriptiveName.value)
@@ -1238,7 +1238,7 @@ object JerCodec {
     }
 
     fun encodeReferencePointType(value: ReferencePointType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRSMLanePosition(json: JsonElement): RSMLanePosition {

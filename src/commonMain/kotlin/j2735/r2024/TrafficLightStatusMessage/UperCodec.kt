@@ -36,19 +36,19 @@ object UperCodec {
     private val TrafficLightType_ROOT = listOf(TrafficLightType.RESERVED, TrafficLightType.STRAIGHT,
             TrafficLightType.LEFT_TURN, TrafficLightType.PEDESTRIAN, TrafficLightType.BICYCLE,
             TrafficLightType.RIGHT_TURN, TrafficLightType.BUS, TrafficLightType.U_TURN)
-    private val TrafficLightType_ADDITIONS = emptyList<TrafficLightType>()
+    private val TrafficLightType_ADDITIONS = listOf(TrafficLightType._UNKNOWN)
     private val ConsecutiveTrafficLight_ROOT =
             listOf(ConsecutiveTrafficLight.NONE, ConsecutiveTrafficLight.FIRST, ConsecutiveTrafficLight.SECOND)
-    private val ConsecutiveTrafficLight_ADDITIONS = emptyList<ConsecutiveTrafficLight>()
+    private val ConsecutiveTrafficLight_ADDITIONS = listOf(ConsecutiveTrafficLight._UNKNOWN)
     private val TrafficLightIntervalType_ROOT =
             listOf(TrafficLightIntervalType.STATIC, TrafficLightIntervalType.VARIABLE)
-    private val TrafficLightIntervalType_ADDITIONS = emptyList<TrafficLightIntervalType>()
+    private val TrafficLightIntervalType_ADDITIONS = listOf(TrafficLightIntervalType._UNKNOWN)
     private val PermissiveNonProtected_ROOT = listOf(PermissiveNonProtected.NONE, PermissiveNonProtected.PERMISSIVE)
-    private val PermissiveNonProtected_ADDITIONS = emptyList<PermissiveNonProtected>()
+    private val PermissiveNonProtected_ADDITIONS = listOf(PermissiveNonProtected._UNKNOWN)
     private val TrafficLightingStatus_ROOT = listOf(TrafficLightingStatus.OFF, TrafficLightingStatus.RED_ON,
             TrafficLightingStatus.YELLOW_ON, TrafficLightingStatus.GREEN_ON, TrafficLightingStatus.RED_BLINKING,
             TrafficLightingStatus.YELLOW_BLINKING, TrafficLightingStatus.GREEN_BLINKING)
-    private val TrafficLightingStatus_ADDITIONS = emptyList<TrafficLightingStatus>()
+    private val TrafficLightingStatus_ADDITIONS = listOf(TrafficLightingStatus._UNKNOWN)
     private val TrafficLightType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7)
     private val ConsecutiveTrafficLight_NUMBERS = intArrayOf(0, 1, 2)
     private val TrafficLightIntervalType_NUMBERS = intArrayOf(0, 1)
@@ -219,7 +219,7 @@ object UperCodec {
         if (trafficLightType.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TrafficLightType_NUMBERS[trafficLightType.ordinal].toLong())
+                    TrafficLightType_NUMBERS[UperRuntime.known(trafficLightType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightType_NUMBERS[trafficLightType.ordinal].toLong(), 3)
@@ -227,7 +227,7 @@ object UperCodec {
         if (consecutiveTrafficLight.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ConsecutiveTrafficLight_NUMBERS[consecutiveTrafficLight.ordinal].toLong())
+                    ConsecutiveTrafficLight_NUMBERS[UperRuntime.known(consecutiveTrafficLight).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ConsecutiveTrafficLight_NUMBERS[consecutiveTrafficLight.ordinal].toLong(), 2)
@@ -235,7 +235,7 @@ object UperCodec {
         if (trafficLightIntervalType.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TrafficLightIntervalType_NUMBERS[trafficLightIntervalType.ordinal].toLong())
+                    TrafficLightIntervalType_NUMBERS[UperRuntime.known(trafficLightIntervalType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightIntervalType_NUMBERS[trafficLightIntervalType.ordinal].toLong(), 1)
@@ -245,7 +245,7 @@ object UperCodec {
         if (permissiveNonProtected.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TrafficLightIntervalType_NUMBERS[permissiveNonProtected.ordinal].toLong())
+                    TrafficLightIntervalType_NUMBERS[UperRuntime.known(permissiveNonProtected).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightIntervalType_NUMBERS[permissiveNonProtected.ordinal].toLong(), 1)
@@ -253,7 +253,7 @@ object UperCodec {
         if (lightingStatus.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TrafficLightingStatus_NUMBERS[lightingStatus.ordinal].toLong())
+                    TrafficLightingStatus_NUMBERS[UperRuntime.known(lightingStatus).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightingStatus_NUMBERS[lightingStatus.ordinal].toLong(), 3)
@@ -281,7 +281,8 @@ object UperCodec {
     fun encodeConsecutiveTrafficLight(bits: BitBuffer, value: ConsecutiveTrafficLight) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ConsecutiveTrafficLight_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ConsecutiveTrafficLight_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ConsecutiveTrafficLight_NUMBERS[value.ordinal].toLong(), 2)
@@ -305,7 +306,8 @@ object UperCodec {
     fun encodePermissiveNonProtected(bits: BitBuffer, value: PermissiveNonProtected) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightIntervalType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TrafficLightIntervalType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightIntervalType_NUMBERS[value.ordinal].toLong(), 1)
@@ -395,7 +397,8 @@ object UperCodec {
     fun encodeTrafficLightIntervalType(bits: BitBuffer, value: TrafficLightIntervalType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightIntervalType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TrafficLightIntervalType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightIntervalType_NUMBERS[value.ordinal].toLong(), 1)
@@ -419,7 +422,8 @@ object UperCodec {
     fun encodeTrafficLightingStatus(bits: BitBuffer, value: TrafficLightingStatus) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightingStatus_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TrafficLightingStatus_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightingStatus_NUMBERS[value.ordinal].toLong(), 3)
@@ -435,7 +439,8 @@ object UperCodec {
     fun encodeTrafficLightType(bits: BitBuffer, value: TrafficLightType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TrafficLightType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TrafficLightType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TrafficLightType_NUMBERS[value.ordinal].toLong(), 3)

@@ -37,7 +37,10 @@ enum class AdvisorySpeedType(
     NONE("none", 0),
     GREENWAVE("greenwave", 1),
     ECODRIVE("ecoDrive", 2),
-    TRANSIT("transit", 3);
+    TRANSIT("transit", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "AdvisorySpeedType"
     override fun asn1Valid(strict: Boolean): Boolean = true

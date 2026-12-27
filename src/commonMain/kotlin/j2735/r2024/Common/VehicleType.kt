@@ -49,7 +49,10 @@ enum class VehicleType(
     AXLECNT6TRAILER("axleCnt6Trailer", 12),
     AXLECNT5MULTITRAILER("axleCnt5MultiTrailer", 13),
     AXLECNT6MULTITRAILER("axleCnt6MultiTrailer", 14),
-    AXLECNT7MULTITRAILER("axleCnt7MultiTrailer", 15);
+    AXLECNT7MULTITRAILER("axleCnt7MultiTrailer", 15),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "VehicleType"
     override fun asn1Valid(strict: Boolean): Boolean = true

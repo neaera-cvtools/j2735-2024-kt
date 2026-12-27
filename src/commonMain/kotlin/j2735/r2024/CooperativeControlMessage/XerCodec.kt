@@ -28,6 +28,19 @@ import asn1kmp.runtime.XmlElement
 object XerCodec {
 
     private val LongitudinalControlState_ITEMS = LongitudinalControlState.entries
+    private val CCMFaultMode_NAMES = mapOf("unavailable" to 0, "commFault" to 1, "radarFault" to 2, "lidarFault" to 3,
+            "engingBrkCtlFault" to 4, "serviceBrkCtlFault" to 5, "transRetarderFault" to 6, "engineCtlFault" to 7)
+    private val ManeuverID_NAMES = mapOf("unavailable" to 0L, "stayAtRestManCtl" to 1L, "stayAtRestAutoLonCtl" to 2L,
+            "autoSpdCtlFollowRefTrafAccel" to 4L, "transManToAutoSpdCtl" to 5L, "stringForm" to 6L,
+            "autoJoinString" to 7L, "autoCtl" to 8L, "increaseGapAutoCtl" to 9L, "leftLnChgEndString" to 10L,
+            "rightLnChgEndString" to 11L, "virtualGapIncDiffLane" to 12L, "virtualGapRedDiffLane" to 13L,
+            "emgcyIncInterVehDistToStop" to 14L, "vehMrgToStringFrmOnramp" to 15L, "leftLnChgJoinString" to 16L,
+            "rightLnChgJoinString" to 17L, "collisionAvoidLnChgOnly" to 19L, "collisionAvoidLnChgWthSpdRed" to 20L,
+            "collisionAvoidEmgcyStp" to 21L, "autoDecelFollowSpdProfile" to 28L,
+            "stoppingClosedloopVehFollowCtl" to 31L, "stoppngOpenloopDecelCmd" to 32L, "brakeToStopManCtl" to 33L,
+            "incGapContString" to 34L, "incGapRedSpdToStp" to 35L, "cruiseCtl" to 36L, "adapCruiseCtl" to 41L,
+            "coopAdapCruiseCtl" to 42L, "manCtl" to 46L, "coordAutoBrkForStringWthSvcBrkEngBrk" to 47L,
+            "emgcyBrkForStringOnePlusVehWthSvcBrk" to 48L)
 
     fun decodeCooperativeControlMessage(xml: XmlElement): CooperativeControlMessage {
         val members = XerRuntime.members(xml, "CooperativeControlMessage")
@@ -223,12 +236,12 @@ object XerCodec {
         var ccmFaultMode: CCMFaultMode? = null
         val ccmFaultModeXml = members["ccmFaultMode"]
         if (ccmFaultModeXml != null) {
-            ccmFaultMode = CCMFaultMode(XerRuntime.bitString(ccmFaultModeXml, 8, "CCMFaultMode"))
+            ccmFaultMode = CCMFaultMode(XerRuntime.bitString(ccmFaultModeXml, CCMFaultMode_NAMES, 8, "CCMFaultMode"))
         }
         var maneuverID: ManeuverID? = null
         val maneuverIDXml = members["maneuverID"]
         if (maneuverIDXml != null) {
-            maneuverID = ManeuverID(XerRuntime.long(maneuverIDXml, "ManeuverID"))
+            maneuverID = ManeuverID(XerRuntime.long(maneuverIDXml, ManeuverID_NAMES, "ManeuverID"))
         }
         var frontCutIn: FrontCutIn? = null
         val frontCutInXml = members["frontCutIn"]
@@ -558,7 +571,7 @@ object XerCodec {
     }
 
     fun decodeCCMFaultMode(xml: XmlElement): CCMFaultMode {
-        return CCMFaultMode(XerRuntime.bitString(xml, 8, "CCMFaultMode"))
+        return CCMFaultMode(XerRuntime.bitString(xml, CCMFaultMode_NAMES, 8, "CCMFaultMode"))
     }
 
     fun encodeCCMFaultMode(value: CCMFaultMode, name: String): XmlElement {
@@ -566,7 +579,7 @@ object XerCodec {
     }
 
     fun decodeManeuverID(xml: XmlElement): ManeuverID {
-        return ManeuverID(XerRuntime.long(xml, "ManeuverID"))
+        return ManeuverID(XerRuntime.long(xml, ManeuverID_NAMES, "ManeuverID"))
     }
 
     fun encodeManeuverID(value: ManeuverID, name: String): XmlElement {

@@ -140,7 +140,7 @@ object JerCodec {
         val class_Present = class_ != null
         val regionalPresent = regional != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         if (speedPresent) {
             members["speed"] = JsonPrimitive(speed.value)
         }
@@ -665,7 +665,7 @@ object JerCodec {
     }
 
     fun encodeAdvisorySpeedType(value: AdvisorySpeedType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeIntersectionStatusObject(json: JsonElement): IntersectionStatusObject {

@@ -37,7 +37,10 @@ enum class RTCMRevision(
     UNKNOWN("unknown", 0),
     RTCMREV2("rtcmRev2", 1),
     RTCMREV3("rtcmRev3", 2),
-    RESERVED("reserved", 3);
+    RESERVED("reserved", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "RTCMRevision"
     override fun asn1Valid(strict: Boolean): Boolean = true

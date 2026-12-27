@@ -40,10 +40,18 @@ object XerCodec {
     private val VehicleGroupAffected_ITEMS = j2735.r2024.ITIS.VehicleGroupAffected.entries
     private val ResponderGroupAffected_ITEMS = j2735.r2024.ITIS.ResponderGroupAffected.entries
     private val IncidentResponseEquipment_ITEMS = j2735.r2024.ITIS.IncidentResponseEquipment.entries
+    private val ExteriorLights_NAMES = mapOf("lowBeamHeadlightsOn" to 0, "highBeamHeadlightsOn" to 1,
+            "leftTurnSignalOn" to 2, "rightTurnSignalOn" to 3, "hazardSignalOn" to 4, "automaticLightControlOn" to 5,
+            "daytimeRunningLightsOn" to 6, "fogLightOn" to 7, "parkingLightsOn" to 8)
     private val LightbarInUse_ITEMS = j2735.r2024.Common.LightbarInUse.entries
     private val BrakeAppliedPressure_ITEMS = BrakeAppliedPressure.entries
     private val RainSensor_ITEMS = RainSensor.entries
     private val SpeedConfidence_ITEMS = j2735.r2024.Common.SpeedConfidence.entries
+    private val GNSSstatus_NAMES = mapOf("unavailable" to 0, "isHealthy" to 1, "isMonitored" to 2,
+            "baseStationType" to 3, "aPDOPofUnder5" to 4, "inViewOfUnder5" to 5, "localCorrectionsPresent" to 6,
+            "networkCorrectionsPresent" to 7)
+    private val VerticalAccelerationThreshold_NAMES =
+            mapOf("notEquipped" to 0, "leftFront" to 1, "leftRear" to 2, "rightFront" to 3, "rightRear" to 4)
     private val EssPrecipYesNo_ITEMS = j2735.r2024.NTCIP.EssPrecipYesNo.entries
     private val EssPrecipSituation_ITEMS = j2735.r2024.NTCIP.EssPrecipSituation.entries
 
@@ -665,7 +673,8 @@ object XerCodec {
         var lights: j2735.r2024.Common.ExteriorLights? = null
         val lightsXml = members["lights"]
         if (lightsXml != null) {
-            lights = j2735.r2024.Common.ExteriorLights(XerRuntime.bitString(lightsXml, 9, "ExteriorLights"))
+            lights = j2735.r2024.Common.ExteriorLights(
+                    XerRuntime.bitString(lightsXml, ExteriorLights_NAMES, 9, "ExteriorLights"))
         }
         var lightBar: j2735.r2024.Common.LightbarInUse? = null
         val lightBarXml = members["lightBar"]
@@ -771,7 +780,8 @@ object XerCodec {
         var gnssStatus: j2735.r2024.Common.GNSSstatus? = null
         val gnssStatusXml = members["gnssStatus"]
         if (gnssStatusXml != null) {
-            gnssStatus = j2735.r2024.Common.GNSSstatus(XerRuntime.bitString(gnssStatusXml, 8, "GNSSstatus"))
+            gnssStatus = j2735.r2024.Common.GNSSstatus(
+                    XerRuntime.bitString(gnssStatusXml, GNSSstatus_NAMES, 8, "GNSSstatus"))
         }
         return VehicleStatus(lights = lights, lightBar = lightBar, wipers = wipers, brakeStatus = brakeStatus,
                 brakePressure = brakePressure, roadFriction = roadFriction, sunData = sunData, rainData = rainData,
@@ -952,8 +962,8 @@ object XerCodec {
         var vertAccelThres: j2735.r2024.Common.VerticalAccelerationThreshold? = null
         val vertAccelThresXml = members["vertAccelThres"]
         if (vertAccelThresXml != null) {
-            vertAccelThres = j2735.r2024.Common.VerticalAccelerationThreshold(
-                    XerRuntime.bitString(vertAccelThresXml, 5, "VerticalAccelerationThreshold"))
+            vertAccelThres = j2735.r2024.Common.VerticalAccelerationThreshold(XerRuntime.bitString(vertAccelThresXml,
+                    VerticalAccelerationThreshold_NAMES, 5, "VerticalAccelerationThreshold"))
         }
         var yawRateCon: YawRateConfidence? = null
         val yawRateConXml = members["yawRateCon"]

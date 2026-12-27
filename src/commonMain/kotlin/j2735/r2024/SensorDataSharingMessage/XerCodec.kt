@@ -35,6 +35,9 @@ object XerCodec {
     private val HeadingConfidence_ITEMS = j2735.r2024.Common.HeadingConfidence.entries
     private val AccelerationConfidence_ITEMS = j2735.r2024.ProbeVehicleData.AccelerationConfidence.entries
     private val YawRateConfidence_ITEMS = j2735.r2024.ProbeVehicleData.YawRateConfidence.entries
+    private val ExteriorLights_NAMES = mapOf("lowBeamHeadlightsOn" to 0, "highBeamHeadlightsOn" to 1,
+            "leftTurnSignalOn" to 2, "rightTurnSignalOn" to 3, "hazardSignalOn" to 4, "automaticLightControlOn" to 5,
+            "daytimeRunningLightsOn" to 6, "fogLightOn" to 7, "parkingLightsOn" to 8)
     private val PersonalDeviceUserType_ITEMS = j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType.entries
     private val Attachment_ITEMS = j2735.r2024.PersonalSafetyMessage.Attachment.entries
     private val PitchRateConfidence_ITEMS = PitchRateConfidence.entries
@@ -304,7 +307,8 @@ object XerCodec {
         var lights: j2735.r2024.Common.ExteriorLights? = null
         val lightsXml = members["lights"]
         if (lightsXml != null) {
-            lights = j2735.r2024.Common.ExteriorLights(XerRuntime.bitString(lightsXml, 9, "ExteriorLights"))
+            lights = j2735.r2024.Common.ExteriorLights(
+                    XerRuntime.bitString(lightsXml, ExteriorLights_NAMES, 9, "ExteriorLights"))
         }
         var vehAttitude: Attitude? = null
         val vehAttitudeXml = members["vehAttitude"]

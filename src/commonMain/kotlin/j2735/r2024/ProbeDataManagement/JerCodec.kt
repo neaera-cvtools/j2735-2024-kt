@@ -273,7 +273,7 @@ object JerCodec {
         val sendOnMoreThenValuePresent = sendOnMoreThenValue != null
         val sendAllPresent = sendAll != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["dataType"] = JsonPrimitive(dataType.asn1Name)
+        members["dataType"] = JsonPrimitive(JerRuntime.known(dataType).asn1Name)
         if (subTypePresent) {
             members["subType"] = JsonPrimitive(subType)
         }
@@ -342,7 +342,7 @@ object JerCodec {
     }
 
     fun encodeVehicleStatusDeviceTypeTag(value: VehicleStatusDeviceTypeTag): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeProbeDataManagement_RegionalExtension(json: JsonElement): ProbeDataManagement_RegionalExtension {

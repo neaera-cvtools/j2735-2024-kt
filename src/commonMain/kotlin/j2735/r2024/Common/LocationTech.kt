@@ -43,7 +43,10 @@ enum class LocationTech(
     LOC_TECH_DRDGPS("loc-tech-drDGPS", 6),
     LOC_TECH_DR("loc-tech-dr", 7),
     LOC_TECH_NAV("loc-tech-nav", 8),
-    LOC_TECH_FAULT("loc-tech-fault", 9);
+    LOC_TECH_FAULT("loc-tech-fault", 9),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "LocationTech"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -38,10 +38,10 @@ object UperCodec {
             NTCIPEssPaveTreatProductType.ENHANCEDSALTS, NTCIPEssPaveTreatProductType.NACL,
             NTCIPEssPaveTreatProductType.CACL, NTCIPEssPaveTreatProductType.MGCL, NTCIPEssPaveTreatProductType.CMA,
             NTCIPEssPaveTreatProductType.KAC, NTCIPEssPaveTreatProductType.NAFORMATE, NTCIPEssPaveTreatProductType.NAA)
-    private val NTCIPEssPaveTreatProductType_ADDITIONS = emptyList<NTCIPEssPaveTreatProductType>()
+    private val NTCIPEssPaveTreatProductType_ADDITIONS = listOf(NTCIPEssPaveTreatProductType._UNKNOWN)
     private val NTCIPEssPaveTreatProductForm_ROOT = listOf(NTCIPEssPaveTreatProductForm.OTHER,
             NTCIPEssPaveTreatProductForm.DRY, NTCIPEssPaveTreatProductForm.PREWET, NTCIPEssPaveTreatProductForm.LIQUID)
-    private val NTCIPEssPaveTreatProductForm_ADDITIONS = emptyList<NTCIPEssPaveTreatProductForm>()
+    private val NTCIPEssPaveTreatProductForm_ADDITIONS = listOf(NTCIPEssPaveTreatProductForm._UNKNOWN)
     private val BOUNDS_3 = Bounds(-90000000L, 90000001L, false)
     private val BOUNDS_4 = Bounds(-180000000L, 180000001L, false)
     private val BOUNDS_5 = Bounds(1L, 255L, false)
@@ -54,7 +54,7 @@ object UperCodec {
     private val BOUNDS_10 = Bounds(0L, 65535L, false)
     private val BOUNDS_11 = Bounds(0L, 361L, false)
     private val DataSourceInfo_ROOT = listOf(DataSourceInfo.MEASURED, DataSourceInfo.DERIVED)
-    private val DataSourceInfo_ADDITIONS = emptyList<DataSourceInfo>()
+    private val DataSourceInfo_ADDITIONS = listOf(DataSourceInfo._UNKNOWN)
     private val BOUNDS_12 = Bounds(0L, 101L, false)
     private val DataSourceInfo_NUMBERS = intArrayOf(0, 1)
     private val NTCIPPavementSensorSurfaceCondition_ROOT = listOf(NTCIPPavementSensorSurfaceCondition.OTHER,
@@ -64,7 +64,7 @@ object UperCodec {
             NTCIPPavementSensorSurfaceCondition.STANDINGWATER, NTCIPPavementSensorSurfaceCondition.FROST,
             NTCIPPavementSensorSurfaceCondition.SLUSH, NTCIPPavementSensorSurfaceCondition.SNOW,
             NTCIPPavementSensorSurfaceCondition.ICE, NTCIPPavementSensorSurfaceCondition.NOREPORT)
-    private val NTCIPPavementSensorSurfaceCondition_ADDITIONS = emptyList<NTCIPPavementSensorSurfaceCondition>()
+    private val NTCIPPavementSensorSurfaceCondition_ADDITIONS = listOf(NTCIPPavementSensorSurfaceCondition._UNKNOWN)
     private val NTCIPPavementSensorSurfaceCondition_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BOUNDS_13 = Bounds(0L, 1000001L, false)
     private val NTCIPEssVisibilitySituation_ROOT =
@@ -74,7 +74,7 @@ object UperCodec {
             NTCIPEssVisibilitySituation.SMOKE, NTCIPEssVisibilitySituation.SEASPRAY,
             NTCIPEssVisibilitySituation.VEHICLESPRAY, NTCIPEssVisibilitySituation.BLOWINGDUSTORSAND,
             NTCIPEssVisibilitySituation.SUNGLARE, NTCIPEssVisibilitySituation.SWARMSOFINSECTS)
-    private val NTCIPEssVisibilitySituation_ADDITIONS = emptyList<NTCIPEssVisibilitySituation>()
+    private val NTCIPEssVisibilitySituation_ADDITIONS = listOf(NTCIPEssVisibilitySituation._UNKNOWN)
     private val NTCIPEssVisibilitySituation_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
     private val BOUNDS_14 = Bounds(0L, 8L, false)
     private val NTCIPPrecipitationSensorPrecipSituation_ROOT = listOf(NTCIPPrecipitationSensorPrecipSituation.OTHER,
@@ -88,7 +88,8 @@ object UperCodec {
             NTCIPPrecipitationSensorPrecipSituation.FROZENPRECIPITATIONSLIGHT,
             NTCIPPrecipitationSensorPrecipSituation.FROZENPRECIPITATIONMODERATE,
             NTCIPPrecipitationSensorPrecipSituation.FROZENPRECIPITATIONHEAVY)
-    private val NTCIPPrecipitationSensorPrecipSituation_ADDITIONS = emptyList<NTCIPPrecipitationSensorPrecipSituation>()
+    private val NTCIPPrecipitationSensorPrecipSituation_ADDITIONS =
+            listOf(NTCIPPrecipitationSensorPrecipSituation._UNKNOWN)
     private val NTCIPPrecipitationSensorPrecipSituation_NUMBERS =
             intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14)
     private val BOUNDS_15 = Bounds(-2048L, 2049L, false)
@@ -383,7 +384,7 @@ object UperCodec {
             if (productType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        NTCIPEssPaveTreatProductType_NUMBERS[productType.ordinal].toLong())
+                        NTCIPEssPaveTreatProductType_NUMBERS[UperRuntime.known(productType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NTCIPEssPaveTreatProductType_NUMBERS[productType.ordinal].toLong(), 4)
@@ -393,7 +394,7 @@ object UperCodec {
             if (form.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        NTCIPEssPaveTreatProductForm_NUMBERS[form.ordinal].toLong())
+                        NTCIPEssPaveTreatProductForm_NUMBERS[UperRuntime.known(form).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NTCIPEssPaveTreatProductForm_NUMBERS[form.ordinal].toLong(), 2)
@@ -447,7 +448,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPEssPaveTreatProductType_NUMBERS[value.ordinal].toLong())
+                    NTCIPEssPaveTreatProductType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPEssPaveTreatProductType_NUMBERS[value.ordinal].toLong(), 4)
@@ -465,7 +466,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPEssPaveTreatProductForm_NUMBERS[value.ordinal].toLong())
+                    NTCIPEssPaveTreatProductForm_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPEssPaveTreatProductForm_NUMBERS[value.ordinal].toLong(), 2)
@@ -967,7 +968,8 @@ object UperCodec {
         if (sourcePresent) {
             if (source.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[source.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        DataSourceInfo_NUMBERS[UperRuntime.known(source).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(DataSourceInfo_NUMBERS[source.ordinal].toLong(), 1)
@@ -1022,7 +1024,8 @@ object UperCodec {
         if (sourcePresent) {
             if (source.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[source.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        DataSourceInfo_NUMBERS[UperRuntime.known(source).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(DataSourceInfo_NUMBERS[source.ordinal].toLong(), 1)
@@ -1111,7 +1114,7 @@ object UperCodec {
             if (condition.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        NTCIPPavementSensorSurfaceCondition_NUMBERS[condition.ordinal].toLong())
+                        NTCIPPavementSensorSurfaceCondition_NUMBERS[UperRuntime.known(condition).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NTCIPPavementSensorSurfaceCondition_NUMBERS[condition.ordinal].toLong(), 4)
@@ -1144,7 +1147,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPPavementSensorSurfaceCondition_NUMBERS[value.ordinal].toLong())
+                    NTCIPPavementSensorSurfaceCondition_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPPavementSensorSurfaceCondition_NUMBERS[value.ordinal].toLong(), 4)
@@ -1204,7 +1207,7 @@ object UperCodec {
         if (situation.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPEssVisibilitySituation_NUMBERS[situation.ordinal].toLong())
+                    NTCIPEssVisibilitySituation_NUMBERS[UperRuntime.known(situation).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPEssVisibilitySituation_NUMBERS[situation.ordinal].toLong(), 4)
@@ -1222,7 +1225,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPEssVisibilitySituation_NUMBERS[value.ordinal].toLong())
+                    NTCIPEssVisibilitySituation_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPEssVisibilitySituation_NUMBERS[value.ordinal].toLong(), 4)
@@ -1274,7 +1277,7 @@ object UperCodec {
         if (precipitation.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPPrecipitationSensorPrecipSituation_NUMBERS[precipitation.ordinal].toLong())
+                    NTCIPPrecipitationSensorPrecipSituation_NUMBERS[UperRuntime.known(precipitation).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPPrecipitationSensorPrecipSituation_NUMBERS[precipitation.ordinal].toLong(), 4)
@@ -1292,7 +1295,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NTCIPPrecipitationSensorPrecipSituation_NUMBERS[value.ordinal].toLong())
+                    NTCIPPrecipitationSensorPrecipSituation_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NTCIPPrecipitationSensorPrecipSituation_NUMBERS[value.ordinal].toLong(), 4)
@@ -1378,7 +1381,8 @@ object UperCodec {
     fun encodeDataSourceInfo(bits: BitBuffer, value: DataSourceInfo) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, DataSourceInfo_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    DataSourceInfo_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(DataSourceInfo_NUMBERS[value.ordinal].toLong(), 1)

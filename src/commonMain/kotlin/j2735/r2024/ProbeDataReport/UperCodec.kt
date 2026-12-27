@@ -38,7 +38,7 @@ object UperCodec {
             RptVehicleClass.FIVEAXLESINGLETRAILERTRUCKS, RptVehicleClass.SIXORMOREAXLESINGLETRAILERTRUCKS,
             RptVehicleClass.FIVEORFEWERAXLEMULTITRAILERTRUCKS, RptVehicleClass.SIXAXLEMULTITRAILERTRUCKS,
             RptVehicleClass.SEVENORMOREAXLEMULTITRAILERTRUCKS)
-    private val RptVehicleClass_ADDITIONS = emptyList<RptVehicleClass>()
+    private val RptVehicleClass_ADDITIONS = listOf(RptVehicleClass._UNKNOWN)
     private val RptVehicleClass_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BOUNDS_2 = Bounds(0L, 255L, false)
     private val BOUNDS_3 = Bounds(1L, 255L, true)
@@ -47,7 +47,7 @@ object UperCodec {
     private val BOUNDS_6 = Bounds(0L, 28800L, false)
     private val RptWiperStatus_ROOT =
             listOf(RptWiperStatus.OFF, RptWiperStatus.LOW, RptWiperStatus.MEDIUM, RptWiperStatus.HIGH)
-    private val RptWiperStatus_ADDITIONS = emptyList<RptWiperStatus>()
+    private val RptWiperStatus_ADDITIONS = listOf(RptWiperStatus._UNKNOWN)
     private val RptWiperStatus_NUMBERS = intArrayOf(0, 1, 2, 3)
     private val BOUNDS_7 = Bounds(1L, 32L, false)
     private val BOUNDS_8 = Bounds(-200L, 55L, false)
@@ -203,7 +203,8 @@ object UperCodec {
         if (vehicleClassPresent) {
             if (vehicleClass.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, RptVehicleClass_NUMBERS[vehicleClass.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        RptVehicleClass_NUMBERS[UperRuntime.known(vehicleClass).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(RptVehicleClass_NUMBERS[vehicleClass.ordinal].toLong(), 4)
@@ -232,7 +233,8 @@ object UperCodec {
     fun encodeRptVehicleClass(bits: BitBuffer, value: RptVehicleClass) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RptVehicleClass_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RptVehicleClass_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RptVehicleClass_NUMBERS[value.ordinal].toLong(), 4)
@@ -604,7 +606,8 @@ object UperCodec {
         if (wiperStatusPresent) {
             if (wiperStatus.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, RptWiperStatus_NUMBERS[wiperStatus.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        RptWiperStatus_NUMBERS[UperRuntime.known(wiperStatus).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(RptWiperStatus_NUMBERS[wiperStatus.ordinal].toLong(), 2)
@@ -1614,7 +1617,8 @@ object UperCodec {
     fun encodeRptWiperStatus(bits: BitBuffer, value: RptWiperStatus) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RptWiperStatus_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RptWiperStatus_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RptWiperStatus_NUMBERS[value.ordinal].toLong(), 2)

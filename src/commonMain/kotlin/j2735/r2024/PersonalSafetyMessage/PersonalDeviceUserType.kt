@@ -38,7 +38,10 @@ enum class PersonalDeviceUserType(
     APEDESTRIAN("aPEDESTRIAN", 1),
     APEDALCYCLIST("aPEDALCYCLIST", 2),
     APUBLICSAFETYWORKER("aPUBLICSAFETYWORKER", 3),
-    ANANIMAL("anANIMAL", 4);
+    ANANIMAL("anANIMAL", 4),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "PersonalDeviceUserType"
     override fun asn1Valid(strict: Boolean): Boolean = true

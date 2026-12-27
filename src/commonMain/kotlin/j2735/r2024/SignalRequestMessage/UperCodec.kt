@@ -49,7 +49,7 @@ object UperCodec {
     private val PriorityRequestType_ROOT =
             listOf(PriorityRequestType.PRIORITYREQUESTTYPERESERVED, PriorityRequestType.PRIORITYREQUEST,
             PriorityRequestType.PRIORITYREQUESTUPDATE, PriorityRequestType.PRIORITYCANCELLATION)
-    private val PriorityRequestType_ADDITIONS = emptyList<PriorityRequestType>()
+    private val PriorityRequestType_ADDITIONS = listOf(PriorityRequestType._UNKNOWN)
     private val BOUNDS_10 = Bounds(0L, 255L, false)
     private val PriorityRequestType_NUMBERS = intArrayOf(0, 1, 2, 3)
 
@@ -477,7 +477,8 @@ object UperCodec {
         UperRuntime.appendInteger(bits, requestID.value, BOUNDS_10, "RequestID")
         if (requestType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, PriorityRequestType_NUMBERS[requestType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PriorityRequestType_NUMBERS[UperRuntime.known(requestType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PriorityRequestType_NUMBERS[requestType.ordinal].toLong(), 2)
@@ -526,7 +527,8 @@ object UperCodec {
     fun encodePriorityRequestType(bits: BitBuffer, value: PriorityRequestType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, PriorityRequestType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PriorityRequestType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PriorityRequestType_NUMBERS[value.ordinal].toLong(), 2)

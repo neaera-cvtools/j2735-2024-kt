@@ -36,7 +36,10 @@ enum class Parked(
 ) : Asn1Enumerated, Asn1Checked {
     PERMIN("perMin", 0),
     PERHOUR("perHour", 1),
-    PERDAY("perDay", 2);
+    PERDAY("perDay", 2),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "Parked"
     override fun asn1Valid(strict: Boolean): Boolean = true

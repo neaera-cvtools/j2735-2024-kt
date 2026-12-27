@@ -51,7 +51,7 @@ object UperCodec {
             VehicleStatusDeviceTypeTag.FULLPOS, VehicleStatusDeviceTypeTag.POSITION2D,
             VehicleStatusDeviceTypeTag.POSITION3D, VehicleStatusDeviceTypeTag.VEHICLE,
             VehicleStatusDeviceTypeTag.SPEEDHEADC, VehicleStatusDeviceTypeTag.SPEEDC)
-    private val VehicleStatusDeviceTypeTag_ADDITIONS = emptyList<VehicleStatusDeviceTypeTag>()
+    private val VehicleStatusDeviceTypeTag_ADDITIONS = listOf(VehicleStatusDeviceTypeTag._UNKNOWN)
     private val VehicleStatusDeviceTypeTag_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
             16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28)
     private val BOUNDS_10 = Bounds(1L, 15L, false)
@@ -348,7 +348,7 @@ object UperCodec {
         if (dataType.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    VehicleStatusDeviceTypeTag_NUMBERS[dataType.ordinal].toLong())
+                    VehicleStatusDeviceTypeTag_NUMBERS[UperRuntime.known(dataType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleStatusDeviceTypeTag_NUMBERS[dataType.ordinal].toLong(), 5)
@@ -429,7 +429,8 @@ object UperCodec {
     fun encodeVehicleStatusDeviceTypeTag(bits: BitBuffer, value: VehicleStatusDeviceTypeTag) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleStatusDeviceTypeTag_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleStatusDeviceTypeTag_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleStatusDeviceTypeTag_NUMBERS[value.ordinal].toLong(), 5)

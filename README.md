@@ -26,6 +26,10 @@ files that hold the codecs of all its types:
 
 Every type can check its own constraints, such as the range of a number or the size of a list.
 
+An ENUMERATED type with an extension marker has one more constant, `_UNKNOWN`.  An item that a later version of the standard
+added is read as this constant, so the rest of the message can still be read.  It can't be encoded.  A `when` that lists every item
+of such a type needs a branch for it.
+
 `Bridge.kt` is a text interface for code that doesn't know the types in advance.  Its functions take the name of a type
 (`Module.Type`, for example `MessageFrame.MessageFrame`) and a value as text: JER, XER, or UPER in hex.  They return a JSON
 object.  The command line tool in `src/jvmMain` and `src/jsMain` calls these functions.

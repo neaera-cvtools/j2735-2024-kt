@@ -46,7 +46,10 @@ enum class NTCIPPavementSensorSurfaceCondition(
     SLUSH("slush", 10),
     SNOW("snow", 11),
     ICE("ice", 12),
-    NOREPORT("noReport", 13);
+    NOREPORT("noReport", 13),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NTCIPPavementSensorSurfaceCondition"
     override fun asn1Valid(strict: Boolean): Boolean = true

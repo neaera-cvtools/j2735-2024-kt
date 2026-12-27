@@ -40,7 +40,10 @@ enum class TrafficLightingStatus(
     GREEN_ON("green-on", 3),
     RED_BLINKING("red-blinking", 4),
     YELLOW_BLINKING("yellow-blinking", 5),
-    GREEN_BLINKING("green-blinking", 6);
+    GREEN_BLINKING("green-blinking", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "TrafficLightingStatus"
     override fun asn1Valid(strict: Boolean): Boolean = true

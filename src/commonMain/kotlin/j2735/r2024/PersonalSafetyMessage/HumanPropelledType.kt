@@ -39,7 +39,10 @@ enum class HumanPropelledType(
     ONFOOT("onFoot", 2),
     SKATEBOARD("skateboard", 3),
     PUSHORKICKSCOOTER("pushOrKickScooter", 4),
-    WHEELCHAIR("wheelchair", 5);
+    WHEELCHAIR("wheelchair", 5),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "HumanPropelledType"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -37,7 +37,10 @@ enum class NTCIPEssPaveTreatProductForm(
     OTHER("other", 1),
     DRY("dry", 2),
     PREWET("prewet", 3),
-    LIQUID("liquid", 4);
+    LIQUID("liquid", 4),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NTCIPEssPaveTreatProductForm"
     override fun asn1Valid(strict: Boolean): Boolean = true

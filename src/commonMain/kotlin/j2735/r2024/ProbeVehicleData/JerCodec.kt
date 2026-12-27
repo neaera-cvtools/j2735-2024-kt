@@ -618,7 +618,7 @@ object JerCodec {
             members["id"] = j2735.r2024.Common.JerCodec.encodeVehicleID(id)
         }
         if (vehicleTypePresent) {
-            members["vehicleType"] = JsonPrimitive(vehicleType.asn1Name)
+            members["vehicleType"] = JsonPrimitive(JerRuntime.known(vehicleType).asn1Name)
         }
         if (vehicleClassPresent) {
             members["vehicleClass"] = encodeVehicleIdent_ChoiceVehicleClass(vehicleClass)
@@ -648,13 +648,13 @@ object JerCodec {
         val json2: JsonElement
         when (value) {
             is VehicleIdent.ChoiceVehicleClass.VGroup -> {
-                json2 = JsonObject(mapOf("vGroup" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("vGroup" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is VehicleIdent.ChoiceVehicleClass.RGroup -> {
-                json2 = JsonObject(mapOf("rGroup" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("rGroup" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is VehicleIdent.ChoiceVehicleClass.REquip -> {
-                json2 = JsonObject(mapOf("rEquip" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("rEquip" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
         }
         return json2
@@ -1052,7 +1052,7 @@ object JerCodec {
         members["bumpers"] = j2735.r2024.Common.JerCodec.encodeBumperHeights(bumpers)
         members["mass"] = JsonPrimitive(mass.value)
         members["trailerWeight"] = JsonPrimitive(trailerWeight.value)
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 

@@ -46,7 +46,10 @@ enum class SpeedLimitType(
     TRUCKNIGHTMAXSPEED("truckNightMaxSpeed", 9),
     VEHICLESWITHTRAILERSMINSPEED("vehiclesWithTrailersMinSpeed", 10),
     VEHICLESWITHTRAILERSMAXSPEED("vehiclesWithTrailersMaxSpeed", 11),
-    VEHICLESWITHTRAILERSNIGHTMAXSPEED("vehiclesWithTrailersNightMaxSpeed", 12);
+    VEHICLESWITHTRAILERSNIGHTMAXSPEED("vehiclesWithTrailersNightMaxSpeed", 12),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "SpeedLimitType"
     override fun asn1Valid(strict: Boolean): Boolean = true

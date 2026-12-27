@@ -79,7 +79,7 @@ object UperCodec {
     private val ResponseType_ROOT =
             listOf(ResponseType.NOTINUSEORNOTEQUIPPED, ResponseType.EMERGENCY, ResponseType.NONEMERGENCY,
             ResponseType.PURSUIT, ResponseType.STATIONARY, ResponseType.SLOWMOVING, ResponseType.STOPANDGOMOVEMENT)
-    private val ResponseType_ADDITIONS = emptyList<ResponseType>()
+    private val ResponseType_ADDITIONS = listOf(ResponseType._UNKNOWN)
     private val ResponseType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
     private val TimeConfidence_ROOT = listOf(TimeConfidence.UNAVAILABLE, TimeConfidence.TIME_100_000,
             TimeConfidence.TIME_050_000, TimeConfidence.TIME_020_000, TimeConfidence.TIME_010_000,
@@ -113,7 +113,7 @@ object UperCodec {
             NodeAttributeXY.ROUNDEDCAPSTYLEB, NodeAttributeXY.MERGEPOINT, NodeAttributeXY.DIVERGEPOINT,
             NodeAttributeXY.DOWNSTREAMSTOPLINE, NodeAttributeXY.DOWNSTREAMSTARTNODE, NodeAttributeXY.CLOSEDTOTRAFFIC,
             NodeAttributeXY.SAFEISLAND, NodeAttributeXY.CURBPRESENTATSTEPOFF, NodeAttributeXY.HYDRANTPRESENT)
-    private val NodeAttributeXY_ADDITIONS = emptyList<NodeAttributeXY>()
+    private val NodeAttributeXY_ADDITIONS = listOf(NodeAttributeXY._UNKNOWN)
     private val NodeAttributeXY_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
     private val BOUNDS_35 = Bounds(2L, 63L, false)
     private val BOUNDS_36 = Bounds(8L, 8L, false)
@@ -141,7 +141,7 @@ object UperCodec {
             SpeedLimitType.TRUCKMINSPEED, SpeedLimitType.TRUCKMAXSPEED, SpeedLimitType.TRUCKNIGHTMAXSPEED,
             SpeedLimitType.VEHICLESWITHTRAILERSMINSPEED, SpeedLimitType.VEHICLESWITHTRAILERSMAXSPEED,
             SpeedLimitType.VEHICLESWITHTRAILERSNIGHTMAXSPEED)
-    private val SpeedLimitType_ADDITIONS = emptyList<SpeedLimitType>()
+    private val SpeedLimitType_ADDITIONS = listOf(SpeedLimitType._UNKNOWN)
     private val SpeedLimitType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BasicVehicleRole_ROOT =
             listOf(BasicVehicleRole.BASICVEHICLE, BasicVehicleRole.PUBLICTRANSPORT, BasicVehicleRole.SPECIALTRANSPORT,
@@ -151,7 +151,7 @@ object UperCodec {
             BasicVehicleRole.POLICE, BasicVehicleRole.FIRE, BasicVehicleRole.AMBULANCE, BasicVehicleRole.DOT,
             BasicVehicleRole.TRANSIT, BasicVehicleRole.SLOWMOVING, BasicVehicleRole.STOPNGO, BasicVehicleRole.CYCLIST,
             BasicVehicleRole.PEDESTRIAN, BasicVehicleRole.NONMOTORIZED, BasicVehicleRole.MILITARY)
-    private val BasicVehicleRole_ADDITIONS = emptyList<BasicVehicleRole>()
+    private val BasicVehicleRole_ADDITIONS = listOf(BasicVehicleRole._UNKNOWN)
     private val RequestSubRole_ROOT = listOf(RequestSubRole.REQUESTSUBROLEUNKNOWN, RequestSubRole.REQUESTSUBROLE1,
             RequestSubRole.REQUESTSUBROLE2, RequestSubRole.REQUESTSUBROLE3, RequestSubRole.REQUESTSUBROLE4,
             RequestSubRole.REQUESTSUBROLE5, RequestSubRole.REQUESTSUBROLE6, RequestSubRole.REQUESTSUBROLE7,
@@ -171,7 +171,7 @@ object UperCodec {
             VehicleType.CAR, VehicleType.CAROTHER, VehicleType.BUS, VehicleType.AXLECNT2, VehicleType.AXLECNT3,
             VehicleType.AXLECNT4, VehicleType.AXLECNT4TRAILER, VehicleType.AXLECNT5TRAILER, VehicleType.AXLECNT6TRAILER,
             VehicleType.AXLECNT5MULTITRAILER, VehicleType.AXLECNT6MULTITRAILER, VehicleType.AXLECNT7MULTITRAILER)
-    private val VehicleType_ADDITIONS = emptyList<VehicleType>()
+    private val VehicleType_ADDITIONS = listOf(VehicleType._UNKNOWN)
     private val BasicVehicleRole_NUMBERS =
             intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22)
     private val BOUNDS_43 = Bounds(0L, 100L, false)
@@ -194,7 +194,7 @@ object UperCodec {
             SegmentAttributeXY.PARALLELPARKING, SegmentAttributeXY.HEADINPARKING, SegmentAttributeXY.FREEPARKING,
             SegmentAttributeXY.TIMERESTRICTIONSONPARKING, SegmentAttributeXY.COSTTOPARK,
             SegmentAttributeXY.MIDBLOCKCURBPRESENT, SegmentAttributeXY.UNEVENPAVEMENTPRESENT)
-    private val SegmentAttributeXY_ADDITIONS = emptyList<SegmentAttributeXY>()
+    private val SegmentAttributeXY_ADDITIONS = listOf(SegmentAttributeXY._UNKNOWN)
     private val SegmentAttributeXY_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37)
     private val HeadingConfidence_ROOT = listOf(HeadingConfidence.UNAVAILABLE, HeadingConfidence.PREC10DEG,
@@ -239,7 +239,7 @@ object UperCodec {
             j2735.r2024.ITIS.VehicleGroupAffected.DIESEL_POWERED_VEHICLES,
             j2735.r2024.ITIS.VehicleGroupAffected.LPG_VEHICLES, j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_CONVOYS,
             j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_VEHICLES)
-    private val VehicleGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.VehicleGroupAffected>()
+    private val VehicleGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.VehicleGroupAffected._UNKNOWN)
     private val IncidentResponseEquipment_ROOT =
             listOf(j2735.r2024.ITIS.IncidentResponseEquipment.GROUND_FIRE_SUPPRESSION,
             j2735.r2024.ITIS.IncidentResponseEquipment.HEAVY_GROUND_EQUIPMENT,
@@ -311,7 +311,7 @@ object UperCodec {
             j2735.r2024.ITIS.IncidentResponseEquipment.ROAD_GRADER,
             j2735.r2024.ITIS.IncidentResponseEquipment.STEAM_TRUCK,
             j2735.r2024.ITIS.IncidentResponseEquipment.FLATBED_TOW)
-    private val IncidentResponseEquipment_ADDITIONS = emptyList<j2735.r2024.ITIS.IncidentResponseEquipment>()
+    private val IncidentResponseEquipment_ADDITIONS = listOf(j2735.r2024.ITIS.IncidentResponseEquipment._UNKNOWN)
     private val ResponderGroupAffected_ROOT = listOf(j2735.r2024.ITIS.ResponderGroupAffected.EMERGENCY_VEHICLE_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.FEDERAL_LAW_ENFORCEMENT_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.STATE_POLICE_UNITS,
@@ -325,7 +325,7 @@ object UperCodec {
             j2735.r2024.ITIS.ResponderGroupAffected.FREEWAY_SERVICE_PATROLS,
             j2735.r2024.ITIS.ResponderGroupAffected.TRANSPORTATION_RESPONSE_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.PRIVATE_CONTRACTOR_RESPONSE_UNITS)
-    private val ResponderGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.ResponderGroupAffected>()
+    private val ResponderGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.ResponderGroupAffected._UNKNOWN)
     private val VehicleGroupAffected_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34)
     private val IncidentResponseEquipment_NUMBERS =
@@ -339,7 +339,7 @@ object UperCodec {
     private val BOUNDS_55 = Bounds(-64L, 63L, false)
     private val WiperStatus_ROOT = listOf(WiperStatus.UNAVAILABLE, WiperStatus.OFF, WiperStatus.INTERMITTENT,
             WiperStatus.LOW, WiperStatus.HIGH, WiperStatus.WASHERINUSE, WiperStatus.AUTOMATICPRESENT)
-    private val WiperStatus_ADDITIONS = emptyList<WiperStatus>()
+    private val WiperStatus_ADDITIONS = listOf(WiperStatus._UNKNOWN)
     private val BOUNDS_56 = Bounds(0L, 191L, false)
     private val BOUNDS_57 = Bounds(1L, 16L, false)
     private val BOUNDS_58 = Bounds(0L, 50L, false)
@@ -354,27 +354,27 @@ object UperCodec {
             Extent.USEFOR10000METERS, Extent.USEFOR50000METERS, Extent.USEFOR100000METERS, Extent.USEFOR500000METERS,
             Extent.USEFOR1000000METERS, Extent.USEFOR5000000METERS, Extent.USEFOR10000000METERS, Extent.FOREVER)
     private val RoadSurfaceCondition_ROOT = listOf(RoadSurfaceCondition.DRY, RoadSurfaceCondition.WET)
-    private val RoadSurfaceCondition_ADDITIONS = emptyList<RoadSurfaceCondition>()
+    private val RoadSurfaceCondition_ADDITIONS = listOf(RoadSurfaceCondition._UNKNOWN)
     private val RoadSurfaceCondition_NUMBERS = intArrayOf(0, 1)
     private val PortlandCementType_ROOT =
             listOf(PortlandCementType.NEWSHARP, PortlandCementType.TRAVELED, PortlandCementType.TRAFFICPOLISHED)
-    private val PortlandCementType_ADDITIONS = emptyList<PortlandCementType>()
+    private val PortlandCementType_ADDITIONS = listOf(PortlandCementType._UNKNOWN)
     private val AsphaltOrTarType_ROOT = listOf(AsphaltOrTarType.NEWSHARP, AsphaltOrTarType.TRAVELED,
             AsphaltOrTarType.TRAFFICPOLISHED, AsphaltOrTarType.EXCESSTAR)
-    private val AsphaltOrTarType_ADDITIONS = emptyList<AsphaltOrTarType>()
+    private val AsphaltOrTarType_ADDITIONS = listOf(AsphaltOrTarType._UNKNOWN)
     private val GravelType_ROOT = listOf(GravelType.PACKEDOILED, GravelType.LOOSE)
-    private val GravelType_ADDITIONS = emptyList<GravelType>()
+    private val GravelType_ADDITIONS = listOf(GravelType._UNKNOWN)
     private val GrassType_ROOT = listOf(GrassType.LESSTHAN30MPH)
-    private val GrassType_ADDITIONS = emptyList<GrassType>()
+    private val GrassType_ADDITIONS = listOf(GrassType._UNKNOWN)
     private val GrassType_NUMBERS = intArrayOf(0)
     private val CindersType_ROOT = listOf(CindersType.PACKED)
-    private val CindersType_ADDITIONS = emptyList<CindersType>()
+    private val CindersType_ADDITIONS = listOf(CindersType._UNKNOWN)
     private val RockType_ROOT = listOf(RockType.CRUSHED)
-    private val RockType_ADDITIONS = emptyList<RockType>()
+    private val RockType_ADDITIONS = listOf(RockType._UNKNOWN)
     private val IceType_ROOT = listOf(IceType.SMOOTH)
-    private val IceType_ADDITIONS = emptyList<IceType>()
+    private val IceType_ADDITIONS = listOf(IceType._UNKNOWN)
     private val SnowType_ROOT = listOf(SnowType.PACKED, SnowType.LOOSE)
-    private val SnowType_ADDITIONS = emptyList<SnowType>()
+    private val SnowType_ADDITIONS = listOf(SnowType._UNKNOWN)
     private val BOUNDS_62 = Bounds(0L, 25000L, false)
     private val BOUNDS_63 = Bounds(0L, 2500L, false)
     private val BOUNDS_64 = Bounds(2L, 2L, false)
@@ -386,7 +386,7 @@ object UperCodec {
             LocationTech.LOC_TECH_DGPS, LocationTech.LOC_TECH_RTK, LocationTech.LOC_TECH_PPP,
             LocationTech.LOC_TECH_DRGPS, LocationTech.LOC_TECH_DRDGPS, LocationTech.LOC_TECH_DR,
             LocationTech.LOC_TECH_NAV, LocationTech.LOC_TECH_FAULT)
-    private val LocationTech_ADDITIONS = emptyList<LocationTech>()
+    private val LocationTech_ADDITIONS = listOf(LocationTech._UNKNOWN)
     private val LocationTech_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
     private val BOUNDS_66 = Bounds(10L, 2000L, false)
     private val BOUNDS_67 = Bounds(1L, 2048L, false)
@@ -395,7 +395,7 @@ object UperCodec {
             PrioritizationResponseStatus.PROCESSING, PrioritizationResponseStatus.WATCHOTHERTRAFFIC,
             PrioritizationResponseStatus.GRANTED, PrioritizationResponseStatus.REJECTED,
             PrioritizationResponseStatus.MAXPRESENCE, PrioritizationResponseStatus.RESERVICELOCKED)
-    private val PrioritizationResponseStatus_ADDITIONS = emptyList<PrioritizationResponseStatus>()
+    private val PrioritizationResponseStatus_ADDITIONS = listOf(PrioritizationResponseStatus._UNKNOWN)
     private val BOUNDS_68 = Bounds(1L, 1L, false)
     private val BOUNDS_69 = Bounds(6L, 6L, false)
     private val BOUNDS_70 = Bounds(1L, 255L, false)
@@ -1020,7 +1020,8 @@ object UperCodec {
         if (responseTypePresent) {
             if (responseType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[responseType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        ResponseType_NUMBERS[UperRuntime.known(responseType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponseType_NUMBERS[responseType.ordinal].toLong(), 3)
@@ -1672,7 +1673,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeXY_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        NodeAttributeXY_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NodeAttributeXY_NUMBERS[item.ordinal].toLong(), 4)
@@ -2155,7 +2157,8 @@ object UperCodec {
         val speed = value.speed
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, SpeedLimitType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SpeedLimitType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(SpeedLimitType_NUMBERS[type.ordinal].toLong(), 4)
@@ -2230,7 +2233,8 @@ object UperCodec {
         bits.append(if (regionalPresent) 1L else 0L, 1)
         if (role.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BasicVehicleRole_NUMBERS[UperRuntime.known(role).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(BasicVehicleRole_NUMBERS[role.ordinal].toLong(), 5)
@@ -2247,7 +2251,8 @@ object UperCodec {
         if (hpmsTypePresent) {
             if (hpmsType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, PositionConfidence_NUMBERS[hpmsType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        PositionConfidence_NUMBERS[UperRuntime.known(hpmsType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(PositionConfidence_NUMBERS[hpmsType.ordinal].toLong(), 4)
@@ -2336,7 +2341,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeXY_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        SegmentAttributeXY_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(SegmentAttributeXY_NUMBERS[item.ordinal].toLong(), 6)
@@ -2805,7 +2811,8 @@ object UperCodec {
         if (rolePresent) {
             if (role.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        BasicVehicleRole_NUMBERS[UperRuntime.known(role).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(BasicVehicleRole_NUMBERS[role.ordinal].toLong(), 5)
@@ -2817,7 +2824,8 @@ object UperCodec {
         if (hpmsTypePresent) {
             if (hpmsType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, PositionConfidence_NUMBERS[hpmsType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        PositionConfidence_NUMBERS[UperRuntime.known(hpmsType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(PositionConfidence_NUMBERS[hpmsType.ordinal].toLong(), 4)
@@ -2827,7 +2835,7 @@ object UperCodec {
             if (vehicleType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        VehicleGroupAffected_NUMBERS[vehicleType.ordinal].toLong())
+                        VehicleGroupAffected_NUMBERS[UperRuntime.known(vehicleType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(VehicleGroupAffected_NUMBERS[vehicleType.ordinal].toLong(), 6)
@@ -2837,7 +2845,7 @@ object UperCodec {
             if (responseEquip.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        IncidentResponseEquipment_NUMBERS[responseEquip.ordinal].toLong())
+                        IncidentResponseEquipment_NUMBERS[UperRuntime.known(responseEquip).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(IncidentResponseEquipment_NUMBERS[responseEquip.ordinal].toLong(), 7)
@@ -2847,7 +2855,7 @@ object UperCodec {
             if (responderType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        ResponderGroupAffected_NUMBERS[responderType.ordinal].toLong())
+                        ResponderGroupAffected_NUMBERS[UperRuntime.known(responderType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponderGroupAffected_NUMBERS[responderType.ordinal].toLong(), 4)
@@ -3121,7 +3129,8 @@ object UperCodec {
         bits.append(if (rateRearPresent) 1L else 0L, 1)
         if (statusFront.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[statusFront.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponseType_NUMBERS[UperRuntime.known(statusFront).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ResponseType_NUMBERS[statusFront.ordinal].toLong(), 3)
@@ -3130,7 +3139,8 @@ object UperCodec {
         if (statusRearPresent) {
             if (statusRear.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[statusRear.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        ResponseType_NUMBERS[UperRuntime.known(statusRear).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponseType_NUMBERS[statusRear.ordinal].toLong(), 3)
@@ -3214,7 +3224,8 @@ object UperCodec {
     fun encodeBasicVehicleRole(bits: BitBuffer, value: BasicVehicleRole) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BasicVehicleRole_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(BasicVehicleRole_NUMBERS[value.ordinal].toLong(), 5)
@@ -3454,7 +3465,7 @@ object UperCodec {
             if (dryOrWet.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        RoadSurfaceCondition_NUMBERS[dryOrWet.ordinal].toLong())
+                        RoadSurfaceCondition_NUMBERS[UperRuntime.known(dryOrWet).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(RoadSurfaceCondition_NUMBERS[dryOrWet.ordinal].toLong(), 1)
@@ -3587,7 +3598,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, BrakeBoostApplied_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BrakeBoostApplied_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(BrakeBoostApplied_NUMBERS[type.ordinal].toLong(), 2)
@@ -3603,7 +3615,8 @@ object UperCodec {
     fun encodePortlandCementType(bits: BitBuffer, value: PortlandCementType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, BrakeBoostApplied_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    BrakeBoostApplied_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(BrakeBoostApplied_NUMBERS[value.ordinal].toLong(), 2)
@@ -3628,7 +3641,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TractionControlStatus_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TractionControlStatus_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TractionControlStatus_NUMBERS[type.ordinal].toLong(), 2)
@@ -3644,7 +3658,8 @@ object UperCodec {
     fun encodeAsphaltOrTarType(bits: BitBuffer, value: AsphaltOrTarType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TractionControlStatus_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TractionControlStatus_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TractionControlStatus_NUMBERS[value.ordinal].toLong(), 2)
@@ -3669,7 +3684,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RoadSurfaceCondition_NUMBERS[type.ordinal].toLong(), 1)
@@ -3685,7 +3701,8 @@ object UperCodec {
     fun encodeGravelType(bits: BitBuffer, value: GravelType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RoadSurfaceCondition_NUMBERS[value.ordinal].toLong(), 1)
@@ -3710,7 +3727,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[type.ordinal].toLong(), 0)
@@ -3726,7 +3744,8 @@ object UperCodec {
     fun encodeGrassType(bits: BitBuffer, value: GrassType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[value.ordinal].toLong(), 0)
@@ -3751,7 +3770,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[type.ordinal].toLong(), 0)
@@ -3767,7 +3787,8 @@ object UperCodec {
     fun encodeCindersType(bits: BitBuffer, value: CindersType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[value.ordinal].toLong(), 0)
@@ -3792,7 +3813,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[type.ordinal].toLong(), 0)
@@ -3807,7 +3829,8 @@ object UperCodec {
     fun encodeRockType(bits: BitBuffer, value: RockType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[value.ordinal].toLong(), 0)
@@ -3832,7 +3855,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[type.ordinal].toLong(), 0)
@@ -3847,7 +3871,8 @@ object UperCodec {
     fun encodeIceType(bits: BitBuffer, value: IceType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GrassType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GrassType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GrassType_NUMBERS[value.ordinal].toLong(), 0)
@@ -3872,7 +3897,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (type.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[type.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(type).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RoadSurfaceCondition_NUMBERS[type.ordinal].toLong(), 1)
@@ -3887,7 +3913,8 @@ object UperCodec {
     fun encodeSnowType(bits: BitBuffer, value: SnowType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RoadSurfaceCondition_NUMBERS[value.ordinal].toLong(), 1)
@@ -3903,7 +3930,8 @@ object UperCodec {
     fun encodeRoadSurfaceCondition(bits: BitBuffer, value: RoadSurfaceCondition) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RoadSurfaceCondition_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RoadSurfaceCondition_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RoadSurfaceCondition_NUMBERS[value.ordinal].toLong(), 1)
@@ -4127,7 +4155,8 @@ object UperCodec {
     fun encodeLocationTech(bits: BitBuffer, value: LocationTech) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LocationTech_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LocationTech_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LocationTech_NUMBERS[value.ordinal].toLong(), 4)
@@ -4183,7 +4212,8 @@ object UperCodec {
     fun encodeNodeAttributeXY(bits: BitBuffer, value: NodeAttributeXY) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeXY_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NodeAttributeXY_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NodeAttributeXY_NUMBERS[value.ordinal].toLong(), 4)
@@ -4288,7 +4318,8 @@ object UperCodec {
     fun encodePrioritizationResponseStatus(bits: BitBuffer, value: PrioritizationResponseStatus) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TransmissionState_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TransmissionState_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TransmissionState_NUMBERS[value.ordinal].toLong(), 3)
@@ -4360,7 +4391,8 @@ object UperCodec {
     fun encodeResponseType(bits: BitBuffer, value: ResponseType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponseType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ResponseType_NUMBERS[value.ordinal].toLong(), 3)
@@ -4486,7 +4518,8 @@ object UperCodec {
     fun encodeSegmentAttributeXY(bits: BitBuffer, value: SegmentAttributeXY) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeXY_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SegmentAttributeXY_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(SegmentAttributeXY_NUMBERS[value.ordinal].toLong(), 6)
@@ -4558,7 +4591,8 @@ object UperCodec {
     fun encodeSpeedLimitType(bits: BitBuffer, value: SpeedLimitType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, SpeedLimitType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SpeedLimitType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(SpeedLimitType_NUMBERS[value.ordinal].toLong(), 4)
@@ -4710,7 +4744,8 @@ object UperCodec {
     fun encodeVehicleType(bits: BitBuffer, value: VehicleType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, PositionConfidence_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PositionConfidence_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PositionConfidence_NUMBERS[value.ordinal].toLong(), 4)
@@ -4806,7 +4841,8 @@ object UperCodec {
     fun encodeWiperStatus(bits: BitBuffer, value: WiperStatus) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponseType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponseType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ResponseType_NUMBERS[value.ordinal].toLong(), 3)

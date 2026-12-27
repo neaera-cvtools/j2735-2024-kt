@@ -62,7 +62,10 @@ enum class VehicleStatusDeviceTypeTag(
     POSITION3D("position3D", 25),
     VEHICLE("vehicle", 26),
     SPEEDHEADC("speedHeadC", 27),
-    SPEEDC("speedC", 28);
+    SPEEDC("speedC", 28),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "VehicleStatusDeviceTypeTag"
     override fun asn1Valid(strict: Boolean): Boolean = true

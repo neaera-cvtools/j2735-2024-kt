@@ -35,7 +35,10 @@ enum class RoadSurfaceCondition(
     override val asn1Name: String, override val number: Long, override val isExtension: Boolean = false
 ) : Asn1Enumerated, Asn1Checked {
     DRY("dry", 0),
-    WET("wet", 1);
+    WET("wet", 1),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "RoadSurfaceCondition"
     override fun asn1Valid(strict: Boolean): Boolean = true

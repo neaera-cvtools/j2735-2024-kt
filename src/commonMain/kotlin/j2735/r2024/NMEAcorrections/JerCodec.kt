@@ -82,7 +82,7 @@ object JerCodec {
             members["timeStamp"] = JsonPrimitive(timeStamp.value)
         }
         if (revPresent) {
-            members["rev"] = JsonPrimitive(rev.asn1Name)
+            members["rev"] = JsonPrimitive(JerRuntime.known(rev).asn1Name)
         }
         if (msgPresent) {
             members["msg"] = JsonPrimitive(msg.value)
@@ -134,7 +134,7 @@ object JerCodec {
     }
 
     fun encodeNMEARevision(value: NMEARevision): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeObjectCount(json: JsonElement): ObjectCount {

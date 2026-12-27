@@ -128,7 +128,7 @@ object JerCodec {
         }
         members["rsaMsg"] = j2735.r2024.RoadSideAlert.JerCodec.encodeRoadSideAlert(rsaMsg)
         if (responseTypePresent) {
-            members["responseType"] = JsonPrimitive(responseType.asn1Name)
+            members["responseType"] = JsonPrimitive(JerRuntime.known(responseType).asn1Name)
         }
         if (detailsPresent) {
             members["details"] = j2735.r2024.Common.JerCodec.encodeEmergencyDetails(details)
@@ -137,16 +137,16 @@ object JerCodec {
             members["mass"] = JsonPrimitive(mass.value)
         }
         if (basicTypePresent) {
-            members["basicType"] = JsonPrimitive(basicType.asn1Name)
+            members["basicType"] = JsonPrimitive(JerRuntime.known(basicType).asn1Name)
         }
         if (vehicleTypePresent) {
-            members["vehicleType"] = JsonPrimitive(vehicleType.asn1Name)
+            members["vehicleType"] = JsonPrimitive(JerRuntime.known(vehicleType).asn1Name)
         }
         if (responseEquipPresent) {
-            members["responseEquip"] = JsonPrimitive(responseEquip.asn1Name)
+            members["responseEquip"] = JsonPrimitive(JerRuntime.known(responseEquip).asn1Name)
         }
         if (responderTypePresent) {
-            members["responderType"] = JsonPrimitive(responderType.asn1Name)
+            members["responderType"] = JsonPrimitive(JerRuntime.known(responderType).asn1Name)
         }
         if (regionalPresent) {
             members["regional"] = encodeEmergencyVehicleAlert_SequenceOfRegional(regional)

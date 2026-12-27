@@ -39,7 +39,10 @@ enum class MotorizedPropelledType(
     WHEELCHAIR("wheelChair", 2),
     BICYCLE("bicycle", 3),
     SCOOTER("scooter", 4),
-    SELFBALANCINGDEVICE("selfBalancingDevice", 5);
+    SELFBALANCINGDEVICE("selfBalancingDevice", 5),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "MotorizedPropelledType"
     override fun asn1Valid(strict: Boolean): Boolean = true

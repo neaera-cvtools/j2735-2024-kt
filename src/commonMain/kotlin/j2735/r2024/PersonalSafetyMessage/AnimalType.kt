@@ -37,7 +37,10 @@ enum class AnimalType(
     UNAVAILABLE("unavailable", 0),
     SERVICEUSE("serviceUse", 1),
     PET("pet", 2),
-    FARM("farm", 3);
+    FARM("farm", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "AnimalType"
     override fun asn1Valid(strict: Boolean): Boolean = true

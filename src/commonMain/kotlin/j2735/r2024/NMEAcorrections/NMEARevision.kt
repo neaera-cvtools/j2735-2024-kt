@@ -40,7 +40,10 @@ enum class NMEARevision(
     REV2("rev2", 3),
     REV3("rev3", 4),
     REV4("rev4", 5),
-    REV5("rev5", 6);
+    REV5("rev5", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NMEARevision"
     override fun asn1Valid(strict: Boolean): Boolean = true

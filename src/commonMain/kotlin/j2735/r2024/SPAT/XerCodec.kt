@@ -29,6 +29,11 @@ object XerCodec {
 
     private val AdvisorySpeedType_ITEMS = AdvisorySpeedType.entries
     private val SpeedConfidence_ITEMS = j2735.r2024.Common.SpeedConfidence.entries
+    private val IntersectionStatusObject_NAMES = mapOf("manualControlIsEnabled" to 0, "stopTimeIsActivated" to 1,
+            "failureFlash" to 2, "preemptIsActive" to 3, "signalPriorityIsActive" to 4, "fixedTimeOperation" to 5,
+            "trafficDependentOperation" to 6, "standbyOperation" to 7, "failureMode" to 8, "off" to 9,
+            "recentMAPmessageUpdate" to 10, "recentChangeInMAPassignedLanesIDsUsed" to 11,
+            "noValidMAPisAvailableAtThisTime" to 12, "noValidSPATisAvailableAtThisTime" to 13)
     private val MovementPhaseState_ITEMS = MovementPhaseState.entries
 
     fun decodeSPAT(xml: XmlElement): SPAT {
@@ -301,7 +306,8 @@ object XerCodec {
         val revisionXml = XerRuntime.required(members, "revision", xml, "IntersectionState")
         val revision = j2735.r2024.Common.MsgCount(XerRuntime.long(revisionXml, "MsgCount"))
         val statusXml = XerRuntime.required(members, "status", xml, "IntersectionState")
-        val status = IntersectionStatusObject(XerRuntime.bitString(statusXml, 16, "IntersectionStatusObject"))
+        val status = IntersectionStatusObject(
+                XerRuntime.bitString(statusXml, IntersectionStatusObject_NAMES, 16, "IntersectionStatusObject"))
         var moy: j2735.r2024.Common.MinuteOfTheYear? = null
         val moyXml = members["moy"]
         if (moyXml != null) {
@@ -667,7 +673,8 @@ object XerCodec {
     }
 
     fun decodeIntersectionStatusObject(xml: XmlElement): IntersectionStatusObject {
-        return IntersectionStatusObject(XerRuntime.bitString(xml, 16, "IntersectionStatusObject"))
+        return IntersectionStatusObject(
+                XerRuntime.bitString(xml, IntersectionStatusObject_NAMES, 16, "IntersectionStatusObject"))
     }
 
     fun encodeIntersectionStatusObject(value: IntersectionStatusObject, name: String): XmlElement {

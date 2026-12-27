@@ -27,6 +27,57 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val AccountStatus_NAMES = mapOf("ok" to 0L, "low" to 1L, "empty" to 2L, "negative" to 3L)
+    private val CopValue_NAMES = mapOf("noEntry" to 0L, "co2class1" to 1L, "co2class2" to 2L, "co2class3" to 3L,
+            "co2class4" to 4L, "co2class5" to 5L, "co2class6" to 6L, "co2class7" to 7L)
+    private val DescriptiveCharacteristics_NAMES = mapOf("noEntry" to 0L)
+    private val DetectionMode_NAMES = mapOf("measured" to 0L, "inferred" to 1L, "lac" to 2L)
+    private val EmissionUnit_NAMES = mapOf("mgPerKm" to 0L, "mgPerKwh" to 1L)
+    private val EngineCharacteristics_NAMES =
+            mapOf("noEntry" to 0L, "noEngine" to 1L, "petrolUnleaded" to 2L, "petrolLeaded" to 3L, "diesel" to 4L,
+            "lpg" to 5L, "battery" to 6L, "solar" to 7L, "hybrid" to 8L, "hydrogen" to 9L, "multiFuel" to 10L,
+            "bivalentPetrolLpg" to 11L, "bivalentPetrolCng" to 12L, "combinedPetrolElectric" to 13L, "cng" to 14L,
+            "lng" to 15L, "combinedDieselElectric" to 16L, "combinedHydrogenElectric" to 17L,
+            "bivalentHydrogenPetrol" to 18L, "bivalentHydrogenPetrolElectricEngine" to 19L, "fuelCellHydrogen" to 20L,
+            "fuelCellPetrol" to 21L, "fuelCellMethanol" to 22L, "fuelCellEthanol" to 23L, "fuelCellDiesel" to 24L,
+            "combinedMultiFuelElectricEngine" to 25L, "combinedCngElectricEngine" to 26L,
+            "combinedLngElectricEngine" to 27L, "petrolEthanol" to 28L, "combinedLpgElectricEngine" to 29L,
+            "hybridPetrolExternalBattery" to 30L, "hybridDieselExternalBattery" to 31L,
+            "hybridLpgExternalBattery" to 32L, "hybridHydrogenExternalBattery" to 33L,
+            "hybridMultiFuelExternalBattery" to 34L, "hybridCngExternalBattery" to 35L,
+            "hybridLngExternalBattery" to 36L, "hybridBivalentHydrogenPetrolExternalBattery" to 37L,
+            "hydrogenCng" to 38L, "hydrogenLng" to 39L, "hybridHydrogenCngExternalBattery" to 40L,
+            "hybridHydrogenLngExternalBattery" to 41L, "ethanol" to 42L, "hybridFuelCellHydrogen" to 43L,
+            "hybridFuelCellHydrogenExternalBattery" to 44L, "dualFuelLngDiesel" to 45L, "electricExternal" to 46L,
+            "biogas" to 47L, "bioDiesel" to 48L, "bioPetrol" to 49L, "bivalentPetrolBiogas" to 50L,
+            "combinedBiogasElectricEngine" to 51L, "dualFuelCngDiesel" to 52L, "other" to 255L)
+    private val EuroValue_NAMES = mapOf("noEntry" to 0L, "euro1" to 1L, "euro2" to 2L, "euro3" to 3L, "euro4" to 4L,
+            "euro5" to 5L, "euro6" to 6L, "euro7" to 7L, "eev" to 15L)
+    private val FutureCharacteristics_NAMES = mapOf("noEntry" to 0L, "airSuspension" to 1L)
+    private val DistanceUnit_NAMES = mapOf("kilometres" to 0L, "miles" to 1L, "metres" to 2L, "yards" to 3L,
+            "feet" to 4L, "decimetres" to 5L, "quartermetres" to 6L, "centimeters" to 7L, "millimeters" to 8L)
+    private val ResultOp_NAMES = mapOf("correctTransaction" to 0L, "obeStatusNotAccepted" to 1L,
+            "equipmentStatusNotAccepted" to 2L, "contractNotInWhiteList" to 3L, "contractIdentifierInBlackList" to 4L,
+            "contractIdentifierNotCorrect" to 5L, "expiredContract" to 6L, "contractRestrictionsNotFulfilled" to 7L,
+            "claimedVehicleCharacteristicsNotValid" to 8L, "vehicleClassAuthenticationFailed" to 9L,
+            "entryVehicleClassDifferentFromExitVehicleClass" to 10L, "entryReceiptMissing" to 11L,
+            "entryReceiptNotValid" to 12L, "entryTollStationNotValid" to 13L, "equipmentNotCertified" to 14L,
+            "timeDifference" to 15L, "accessCredentialsNotAccepted" to 16L, "contractAuthenticatorNotAccepted" to 17L,
+            "receiptAuthenticatorNotAccepted" to 18L, "claimedVehicleCharacteristicsMissing" to 19L,
+            "paymentMeansNotAccepted" to 20L, "paymentAuthenticatorNotAccepted" to 21L,
+            "paymentMeansInBlackList" to 22L, "paymentMeansNotCorrect" to 23L, "expiredPaymentMeans" to 24L,
+            "paymentMeansRestrictionsNotFulfilled" to 25L)
+    private val StationType_NAMES = mapOf("unspecified" to 0L, "closedEntryWithPayment" to 1L,
+            "closedEntryWithoutPayment" to 2L, "closedTransit" to 3L, "closedExit" to 4L, "closedCredit" to 5L,
+            "mixed" to 6L, "passage" to 7L, "checkpoint" to 8L, "reload" to 9L, "reservedForFutureCENUse1" to 10L,
+            "reservedForFutureCENUse2" to 11L, "reservedForFutureCENUse3" to 12L, "reservedForFutureCENUse4" to 13L,
+            "privateUse5" to 14L, "privateUse6" to 15L)
+    private val TimeUnit_NAMES = mapOf("seconds" to 0L, "minutes" to 1L, "hours" to 2L, "days" to 3L, "months" to 4L)
+    private val TrailerType_NAMES = mapOf("notPresent" to 0L, "trailer" to 1L, "semitrailer" to 2L)
+    private val TyreConfiguration_NAMES =
+            mapOf("notSpecified" to 0L, "singleTyre" to 1L, "dualTyres" to 2L, "reservedForUse" to 3L)
+    private val Weekday_NAMES = mapOf("reserved" to 0L, "monday" to 1L, "tuesday" to 2L, "wednesday" to 3L,
+            "thursday" to 4L, "friday" to 5L, "saturday" to 6L, "sunday" to 7L)
     private val Lpn_EnumeratedAlphabetIndicator_ITEMS = Lpn.EnumeratedAlphabetIndicator.entries
 
     fun decodeInt1Unsigned(xml: XmlElement): Int1Unsigned {
@@ -102,7 +153,7 @@ object XerCodec {
     }
 
     fun decodeAccountStatus(xml: XmlElement): AccountStatus {
-        return AccountStatus(XerRuntime.long(xml, "AccountStatus"))
+        return AccountStatus(XerRuntime.long(xml, AccountStatus_NAMES, "AccountStatus"))
     }
 
     fun encodeAccountStatus(value: AccountStatus, name: String): XmlElement {
@@ -150,7 +201,7 @@ object XerCodec {
     }
 
     fun decodeCopValue(xml: XmlElement): CopValue {
-        return CopValue(XerRuntime.long(xml, "CopValue"))
+        return CopValue(XerRuntime.long(xml, CopValue_NAMES, "CopValue"))
     }
 
     fun encodeCopValue(value: CopValue, name: String): XmlElement {
@@ -166,7 +217,8 @@ object XerCodec {
     }
 
     fun decodeDescriptiveCharacteristics(xml: XmlElement): DescriptiveCharacteristics {
-        return DescriptiveCharacteristics(XerRuntime.long(xml, "DescriptiveCharacteristics"))
+        return DescriptiveCharacteristics(
+                XerRuntime.long(xml, DescriptiveCharacteristics_NAMES, "DescriptiveCharacteristics"))
     }
 
     fun encodeDescriptiveCharacteristics(value: DescriptiveCharacteristics, name: String): XmlElement {
@@ -174,7 +226,7 @@ object XerCodec {
     }
 
     fun decodeDetectionMode(xml: XmlElement): DetectionMode {
-        return DetectionMode(XerRuntime.long(xml, "DetectionMode"))
+        return DetectionMode(XerRuntime.long(xml, DetectionMode_NAMES, "DetectionMode"))
     }
 
     fun encodeDetectionMode(value: DetectionMode, name: String): XmlElement {
@@ -182,7 +234,7 @@ object XerCodec {
     }
 
     fun decodeEmissionUnit(xml: XmlElement): EmissionUnit {
-        return EmissionUnit(XerRuntime.long(xml, "EmissionUnit"))
+        return EmissionUnit(XerRuntime.long(xml, EmissionUnit_NAMES, "EmissionUnit"))
     }
 
     fun encodeEmissionUnit(value: EmissionUnit, name: String): XmlElement {
@@ -190,7 +242,7 @@ object XerCodec {
     }
 
     fun decodeEngineCharacteristics(xml: XmlElement): EngineCharacteristics {
-        return EngineCharacteristics(XerRuntime.long(xml, "EngineCharacteristics"))
+        return EngineCharacteristics(XerRuntime.long(xml, EngineCharacteristics_NAMES, "EngineCharacteristics"))
     }
 
     fun encodeEngineCharacteristics(value: EngineCharacteristics, name: String): XmlElement {
@@ -222,7 +274,7 @@ object XerCodec {
     }
 
     fun decodeEuroValue(xml: XmlElement): EuroValue {
-        return EuroValue(XerRuntime.long(xml, "EuroValue"))
+        return EuroValue(XerRuntime.long(xml, EuroValue_NAMES, "EuroValue"))
     }
 
     fun encodeEuroValue(value: EuroValue, name: String): XmlElement {
@@ -230,7 +282,7 @@ object XerCodec {
     }
 
     fun decodeFutureCharacteristics(xml: XmlElement): FutureCharacteristics {
-        return FutureCharacteristics(XerRuntime.long(xml, "FutureCharacteristics"))
+        return FutureCharacteristics(XerRuntime.long(xml, FutureCharacteristics_NAMES, "FutureCharacteristics"))
     }
 
     fun encodeFutureCharacteristics(value: FutureCharacteristics, name: String): XmlElement {
@@ -254,7 +306,7 @@ object XerCodec {
     }
 
     fun decodeDistanceUnit(xml: XmlElement): DistanceUnit {
-        return DistanceUnit(XerRuntime.long(xml, "DistanceUnit"))
+        return DistanceUnit(XerRuntime.long(xml, DistanceUnit_NAMES, "DistanceUnit"))
     }
 
     fun encodeDistanceUnit(value: DistanceUnit, name: String): XmlElement {
@@ -350,7 +402,7 @@ object XerCodec {
     }
 
     fun decodeResultOp(xml: XmlElement): ResultOp {
-        return ResultOp(XerRuntime.long(xml, "ResultOp"))
+        return ResultOp(XerRuntime.long(xml, ResultOp_NAMES, "ResultOp"))
     }
 
     fun encodeResultOp(value: ResultOp, name: String): XmlElement {
@@ -374,7 +426,7 @@ object XerCodec {
     }
 
     fun decodeStationType(xml: XmlElement): StationType {
-        return StationType(XerRuntime.long(xml, "StationType"))
+        return StationType(XerRuntime.long(xml, StationType_NAMES, "StationType"))
     }
 
     fun encodeStationType(value: StationType, name: String): XmlElement {
@@ -406,7 +458,7 @@ object XerCodec {
     }
 
     fun decodeTimeUnit(xml: XmlElement): TimeUnit {
-        return TimeUnit(XerRuntime.long(xml, "TimeUnit"))
+        return TimeUnit(XerRuntime.long(xml, TimeUnit_NAMES, "TimeUnit"))
     }
 
     fun encodeTimeUnit(value: TimeUnit, name: String): XmlElement {
@@ -414,7 +466,7 @@ object XerCodec {
     }
 
     fun decodeTrailerType(xml: XmlElement): TrailerType {
-        return TrailerType(XerRuntime.long(xml, "TrailerType"))
+        return TrailerType(XerRuntime.long(xml, TrailerType_NAMES, "TrailerType"))
     }
 
     fun encodeTrailerType(value: TrailerType, name: String): XmlElement {
@@ -422,7 +474,7 @@ object XerCodec {
     }
 
     fun decodeTyreConfiguration(xml: XmlElement): TyreConfiguration {
-        return TyreConfiguration(XerRuntime.long(xml, "TyreConfiguration"))
+        return TyreConfiguration(XerRuntime.long(xml, TyreConfiguration_NAMES, "TyreConfiguration"))
     }
 
     fun encodeTyreConfiguration(value: TyreConfiguration, name: String): XmlElement {
@@ -478,7 +530,7 @@ object XerCodec {
     }
 
     fun decodeWeekday(xml: XmlElement): Weekday {
-        return Weekday(XerRuntime.long(xml, "Weekday"))
+        return Weekday(XerRuntime.long(xml, Weekday_NAMES, "Weekday"))
     }
 
     fun encodeWeekday(value: Weekday, name: String): XmlElement {
@@ -646,7 +698,7 @@ object XerCodec {
         var distanceUnit: DistanceUnit = DistanceUnit(0L)
         val distanceUnitXml = members["distanceUnit"]
         if (distanceUnitXml != null) {
-            distanceUnit = DistanceUnit(XerRuntime.long(distanceUnitXml, "DistanceUnit"))
+            distanceUnit = DistanceUnit(XerRuntime.long(distanceUnitXml, DistanceUnit_NAMES, "DistanceUnit"))
         }
         return Distance(distanceValue = distanceValue, distanceUnit = distanceUnit)
     }
@@ -667,7 +719,7 @@ object XerCodec {
         var timeUnit: TimeUnit = TimeUnit(0L)
         val timeUnitXml = members["timeUnit"]
         if (timeUnitXml != null) {
-            timeUnit = TimeUnit(XerRuntime.long(timeUnitXml, "TimeUnit"))
+            timeUnit = TimeUnit(XerRuntime.long(timeUnitXml, TimeUnit_NAMES, "TimeUnit"))
         }
         return Duration(durationValue = durationValue, timeUnit = timeUnit)
     }
@@ -702,7 +754,7 @@ object XerCodec {
     fun decodeExhaustEmissionValues(xml: XmlElement): ExhaustEmissionValues {
         val members = XerRuntime.members(xml, "ExhaustEmissionValues")
         val unitTypeXml = XerRuntime.required(members, "unitType", xml, "ExhaustEmissionValues")
-        val unitType = EmissionUnit(XerRuntime.long(unitTypeXml, "EmissionUnit"))
+        val unitType = EmissionUnit(XerRuntime.long(unitTypeXml, EmissionUnit_NAMES, "EmissionUnit"))
         val emissionCoXml = XerRuntime.required(members, "emissionCo", xml, "ExhaustEmissionValues")
         val emissionCo = XerRuntime.long(emissionCoXml, "ExhaustEmissionValues.IntegerEmissionCo")
         val emissionHcXml = XerRuntime.required(members, "emissionHc", xml, "ExhaustEmissionValues")
@@ -769,7 +821,7 @@ object XerCodec {
     fun decodeParticulate(xml: XmlElement): Particulate {
         val members = XerRuntime.members(xml, "Particulate")
         val unitTypeXml = XerRuntime.required(members, "unitType", xml, "Particulate")
-        val unitType = EmissionUnit(XerRuntime.long(unitTypeXml, "EmissionUnit"))
+        val unitType = EmissionUnit(XerRuntime.long(unitTypeXml, EmissionUnit_NAMES, "EmissionUnit"))
         val valueXml = XerRuntime.required(members, "value", xml, "Particulate")
         val value = XerRuntime.long(valueXml, "Particulate.IntegerValue")
         return Particulate(unitType = unitType, value = value)
@@ -991,7 +1043,7 @@ object XerCodec {
     fun decodeTrailerDetails(xml: XmlElement): TrailerDetails {
         val members = XerRuntime.members(xml, "TrailerDetails")
         val trailerTypeXml = XerRuntime.required(members, "trailerType", xml, "TrailerDetails")
-        val trailerType = TrailerType(XerRuntime.long(trailerTypeXml, "TrailerType"))
+        val trailerType = TrailerType(XerRuntime.long(trailerTypeXml, TrailerType_NAMES, "TrailerType"))
         val trailerAxlesXml = XerRuntime.required(members, "trailerAxles", xml, "TrailerDetails")
         val trailerAxles = XerRuntime.long(trailerAxlesXml, "TrailerDetails.IntegerTrailerAxles")
         return TrailerDetails(trailerType = trailerType, trailerAxles = trailerAxles)
@@ -1087,9 +1139,9 @@ object XerCodec {
     fun decodeEnvironmentalCharacteristics(xml: XmlElement): EnvironmentalCharacteristics {
         val members = XerRuntime.members(xml, "EnvironmentalCharacteristics")
         val euroValueXml = XerRuntime.required(members, "euroValue", xml, "EnvironmentalCharacteristics")
-        val euroValue = EuroValue(XerRuntime.long(euroValueXml, "EuroValue"))
+        val euroValue = EuroValue(XerRuntime.long(euroValueXml, EuroValue_NAMES, "EuroValue"))
         val copValueXml = XerRuntime.required(members, "copValue", xml, "EnvironmentalCharacteristics")
-        val copValue = CopValue(XerRuntime.long(copValueXml, "CopValue"))
+        val copValue = CopValue(XerRuntime.long(copValueXml, CopValue_NAMES, "CopValue"))
         return EnvironmentalCharacteristics(euroValue = euroValue, copValue = copValue)
     }
 
@@ -1283,7 +1335,8 @@ object XerCodec {
     fun decodeVehicleAxlesNumber(xml: XmlElement): VehicleAxlesNumber {
         val members = XerRuntime.members(xml, "VehicleAxlesNumber")
         val tyreConfigurationXml = XerRuntime.required(members, "tyreConfiguration", xml, "VehicleAxlesNumber")
-        val tyreConfiguration = TyreConfiguration(XerRuntime.long(tyreConfigurationXml, "TyreConfiguration"))
+        val tyreConfiguration =
+                TyreConfiguration(XerRuntime.long(tyreConfigurationXml, TyreConfiguration_NAMES, "TyreConfiguration"))
         val numberOfAxlesXml = XerRuntime.required(members, "numberOfAxles", xml, "VehicleAxlesNumber")
         val numberOfAxles = decodeNumberOfAxles(numberOfAxlesXml)
         return VehicleAxlesNumber(tyreConfiguration = tyreConfiguration, numberOfAxles = numberOfAxles)
@@ -1406,7 +1459,7 @@ object XerCodec {
         val sessionTypeXml = XerRuntime.required(members, "sessionType", xml, "ReceiptData")
         val sessionType = Int1Unsigned(XerRuntime.long(sessionTypeXml, "Int1Unsigned"))
         val sessionResultXml = XerRuntime.required(members, "sessionResult", xml, "ReceiptData")
-        val sessionResult = ResultOp(XerRuntime.long(sessionResultXml, "ResultOp"))
+        val sessionResult = ResultOp(XerRuntime.long(sessionResultXml, ResultOp_NAMES, "ResultOp"))
         val sessionTariffClassXml = XerRuntime.required(members, "sessionTariffClass", xml, "ReceiptData")
         val sessionTariffClass = Int1Unsigned(XerRuntime.long(sessionTariffClassXml, "Int1Unsigned"))
         val sessionClaimedClassXml = XerRuntime.required(members, "sessionClaimedClass", xml, "ReceiptData")
@@ -1508,10 +1561,11 @@ object XerCodec {
         val sessionLocationXml = XerRuntime.required(members, "sessionLocation", xml, "ReceiptServicePart")
         val sessionLocation = XerRuntime.bitString(sessionLocationXml, "ReceiptServicePart.BitStringSessionLocation")
         val typeOfSessionXml = XerRuntime.required(members, "typeOfSession", xml, "ReceiptServicePart")
-        val typeOfSession = StationType(XerRuntime.long(typeOfSessionXml, "StationType"))
+        val typeOfSession = StationType(XerRuntime.long(typeOfSessionXml, StationType_NAMES, "StationType"))
         val sessionResultOperationalXml =
                 XerRuntime.required(members, "sessionResultOperational", xml, "ReceiptServicePart")
-        val sessionResultOperational = ResultOp(XerRuntime.long(sessionResultOperationalXml, "ResultOp"))
+        val sessionResultOperational =
+                ResultOp(XerRuntime.long(sessionResultOperationalXml, ResultOp_NAMES, "ResultOp"))
         val sessionResultFinancialXml =
                 XerRuntime.required(members, "sessionResultFinancial", xml, "ReceiptServicePart")
         val sessionResultFinancial = ResultFin(XerRuntime.octetString(sessionResultFinancialXml, "ResultFin"))
@@ -1626,16 +1680,16 @@ object XerCodec {
         val environmentalCharacteristics = decodeEnvironmentalCharacteristics(environmentalCharacteristicsXml)
         val engineCharacteristicsXml =
                 XerRuntime.required(members, "engineCharacteristics", xml, "VehicleSpecificCharacteristics")
-        val engineCharacteristics =
-                EngineCharacteristics(XerRuntime.long(engineCharacteristicsXml, "EngineCharacteristics"))
+        val engineCharacteristics = EngineCharacteristics(
+                XerRuntime.long(engineCharacteristicsXml, EngineCharacteristics_NAMES, "EngineCharacteristics"))
         val descriptiveCharacteristicsXml =
                 XerRuntime.required(members, "descriptiveCharacteristics", xml, "VehicleSpecificCharacteristics")
-        val descriptiveCharacteristics =
-                DescriptiveCharacteristics(XerRuntime.long(descriptiveCharacteristicsXml, "DescriptiveCharacteristics"))
+        val descriptiveCharacteristics = DescriptiveCharacteristics(XerRuntime.long(descriptiveCharacteristicsXml,
+                DescriptiveCharacteristics_NAMES, "DescriptiveCharacteristics"))
         val futureCharacteristicsXml =
                 XerRuntime.required(members, "futureCharacteristics", xml, "VehicleSpecificCharacteristics")
-        val futureCharacteristics =
-                FutureCharacteristics(XerRuntime.long(futureCharacteristicsXml, "FutureCharacteristics"))
+        val futureCharacteristics = FutureCharacteristics(
+                XerRuntime.long(futureCharacteristicsXml, FutureCharacteristics_NAMES, "FutureCharacteristics"))
         return VehicleSpecificCharacteristics(environmentalCharacteristics = environmentalCharacteristics,
                 engineCharacteristics = engineCharacteristics, descriptiveCharacteristics = descriptiveCharacteristics,
                 futureCharacteristics = futureCharacteristics)
@@ -1794,7 +1848,8 @@ object XerCodec {
         var chargeObjDetectionMode: DetectionMode? = null
         val chargeObjDetectionModeXml = members["chargeObjDetectionMode"]
         if (chargeObjDetectionModeXml != null) {
-            chargeObjDetectionMode = DetectionMode(XerRuntime.long(chargeObjDetectionModeXml, "DetectionMode"))
+            chargeObjDetectionMode =
+                    DetectionMode(XerRuntime.long(chargeObjDetectionModeXml, DetectionMode_NAMES, "DetectionMode"))
         }
         return DetectedChargeObject(chargeObjectId = chargeObjectId, subObjectNumber = subObjectNumber,
                 timeWhenUsed = timeWhenUsed, mileageWhenUsed = mileageWhenUsed, currentTariffClass = currentTariffClass,

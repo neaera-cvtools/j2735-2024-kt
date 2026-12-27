@@ -114,7 +114,7 @@ object JerCodec {
     fun encodeRequestedItemList(value: RequestedItemList): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -124,7 +124,7 @@ object JerCodec {
     }
 
     fun encodeRequestedItem(value: RequestedItem): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeCommonSafetyRequest_RegionalExtension(json: JsonElement): CommonSafetyRequest_RegionalExtension {

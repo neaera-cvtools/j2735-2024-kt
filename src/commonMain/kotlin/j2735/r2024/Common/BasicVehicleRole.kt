@@ -56,7 +56,10 @@ enum class BasicVehicleRole(
     CYCLIST("cyclist", 19),
     PEDESTRIAN("pedestrian", 20),
     NONMOTORIZED("nonMotorized", 21),
-    MILITARY("military", 22);
+    MILITARY("military", 22),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "BasicVehicleRole"
     override fun asn1Valid(strict: Boolean): Boolean = true

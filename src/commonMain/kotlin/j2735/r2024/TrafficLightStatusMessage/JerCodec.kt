@@ -163,13 +163,13 @@ object JerCodec {
         val directionCode = value.directionCode
         val reserved = value.reserved
         val members = LinkedHashMap<String, JsonElement>()
-        members["trafficLightType"] = JsonPrimitive(trafficLightType.asn1Name)
-        members["consecutiveTrafficLight"] = JsonPrimitive(consecutiveTrafficLight.asn1Name)
-        members["trafficLightIntervalType"] = JsonPrimitive(trafficLightIntervalType.asn1Name)
+        members["trafficLightType"] = JsonPrimitive(JerRuntime.known(trafficLightType).asn1Name)
+        members["consecutiveTrafficLight"] = JsonPrimitive(JerRuntime.known(consecutiveTrafficLight).asn1Name)
+        members["trafficLightIntervalType"] = JsonPrimitive(JerRuntime.known(trafficLightIntervalType).asn1Name)
         members["pedestrianCall"] = JsonPrimitive(pedestrianCall.value)
         members["actuatedinterval"] = JsonPrimitive(actuatedinterval.value)
-        members["permissiveNonProtected"] = JsonPrimitive(permissiveNonProtected.asn1Name)
-        members["lightingStatus"] = JsonPrimitive(lightingStatus.asn1Name)
+        members["permissiveNonProtected"] = JsonPrimitive(JerRuntime.known(permissiveNonProtected).asn1Name)
+        members["lightingStatus"] = JsonPrimitive(JerRuntime.known(lightingStatus).asn1Name)
         members["maxIntervalLength"] = JsonPrimitive(maxIntervalLength.value)
         members["remainingTime"] = JsonPrimitive(remainingTime.value)
         members["directionCode"] = JsonPrimitive(directionCode.value)
@@ -190,7 +190,7 @@ object JerCodec {
     }
 
     fun encodeConsecutiveTrafficLight(value: ConsecutiveTrafficLight): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePedestrianCall(json: JsonElement): PedestrianCall {
@@ -206,7 +206,7 @@ object JerCodec {
     }
 
     fun encodePermissiveNonProtected(value: PermissiveNonProtected): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeReservedBit(json: JsonElement): ReservedBit {
@@ -280,7 +280,7 @@ object JerCodec {
     }
 
     fun encodeTrafficLightIntervalType(value: TrafficLightIntervalType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeTrafficLightOperationStatus(json: JsonElement): TrafficLightOperationStatus {
@@ -296,7 +296,7 @@ object JerCodec {
     }
 
     fun encodeTrafficLightingStatus(value: TrafficLightingStatus): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeTrafficLightType(json: JsonElement): TrafficLightType {
@@ -304,6 +304,6 @@ object JerCodec {
     }
 
     fun encodeTrafficLightType(value: TrafficLightType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 }

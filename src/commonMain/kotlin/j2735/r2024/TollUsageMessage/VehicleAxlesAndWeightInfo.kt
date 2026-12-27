@@ -81,7 +81,10 @@ data class VehicleAxlesAndWeightInfo(
         override val asn1Name: String, override val number: Long, override val isExtension: Boolean = false
     ) : Asn1Enumerated, Asn1Checked {
         POUNDS("pounds", 0),
-        KILOGRAMS("kilograms", 1);
+        KILOGRAMS("kilograms", 1),
+
+        /** An item that a later version added.  It can't be written. */
+        _UNKNOWN("", -2147483648L, true);
 
         override val asn1TypeName: String get() = "EnumeratedVehWeightUnits"
         override fun asn1Valid(strict: Boolean): Boolean = true

@@ -38,7 +38,10 @@ enum class EmissionType(
     TYPEB("typeB", 1),
     TYPEC("typeC", 2),
     TYPED("typeD", 3),
-    TYPEE("typeE", 4);
+    TYPEE("typeE", 4),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "EmissionType"
     override fun asn1Valid(strict: Boolean): Boolean = true

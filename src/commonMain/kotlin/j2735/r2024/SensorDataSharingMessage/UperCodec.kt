@@ -31,7 +31,7 @@ object UperCodec {
 
     private val EquipmentType_ROOT =
             listOf(EquipmentType.UNKNOWN, EquipmentType.RSU, EquipmentType.OBU, EquipmentType.VRU)
-    private val EquipmentType_ADDITIONS = emptyList<EquipmentType>()
+    private val EquipmentType_ADDITIONS = listOf(EquipmentType._UNKNOWN)
     private val ElevationConfidence_ROOT = listOf(j2735.r2024.Common.ElevationConfidence.UNAVAILABLE,
             j2735.r2024.Common.ElevationConfidence.ELEV_500_00, j2735.r2024.Common.ElevationConfidence.ELEV_200_00,
             j2735.r2024.Common.ElevationConfidence.ELEV_100_00, j2735.r2024.Common.ElevationConfidence.ELEV_050_00,
@@ -47,7 +47,7 @@ object UperCodec {
     private val ElevationConfidence_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
     private val BOUNDS_3 = Bounds(1L, 256L, false)
     private val ObjectType_ROOT = listOf(ObjectType.UNKNOWN, ObjectType.VEHICLE, ObjectType.VRU, ObjectType.ANIMAL)
-    private val ObjectType_ADDITIONS = emptyList<ObjectType>()
+    private val ObjectType_ADDITIONS = listOf(ObjectType._UNKNOWN)
     private val TimeConfidence_ROOT = listOf(j2735.r2024.Common.TimeConfidence.UNAVAILABLE,
             j2735.r2024.Common.TimeConfidence.TIME_100_000, j2735.r2024.Common.TimeConfidence.TIME_050_000,
             j2735.r2024.Common.TimeConfidence.TIME_020_000, j2735.r2024.Common.TimeConfidence.TIME_010_000,
@@ -116,14 +116,15 @@ object UperCodec {
             j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType.APEDALCYCLIST,
             j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType.APUBLICSAFETYWORKER,
             j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType.ANANIMAL)
-    private val PersonalDeviceUserType_ADDITIONS = emptyList<j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType>()
+    private val PersonalDeviceUserType_ADDITIONS =
+            listOf(j2735.r2024.PersonalSafetyMessage.PersonalDeviceUserType._UNKNOWN)
     private val Attachment_ROOT = listOf(j2735.r2024.PersonalSafetyMessage.Attachment.UNAVAILABLE,
             j2735.r2024.PersonalSafetyMessage.Attachment.STROLLER,
             j2735.r2024.PersonalSafetyMessage.Attachment.BICYCLETRAILER,
             j2735.r2024.PersonalSafetyMessage.Attachment.CART, j2735.r2024.PersonalSafetyMessage.Attachment.WHEELCHAIR,
             j2735.r2024.PersonalSafetyMessage.Attachment.OTHERWALKASSISTATTACHMENTS,
             j2735.r2024.PersonalSafetyMessage.Attachment.PET)
-    private val Attachment_ADDITIONS = emptyList<j2735.r2024.PersonalSafetyMessage.Attachment>()
+    private val Attachment_ADDITIONS = listOf(j2735.r2024.PersonalSafetyMessage.Attachment._UNKNOWN)
     private val PersonalDeviceUserType_NUMBERS = intArrayOf(0, 1, 2, 3, 4)
     private val Attachment_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
     private val BOUNDS_11 = Bounds(0L, 200L, false)
@@ -196,7 +197,8 @@ object UperCodec {
         UperRuntime.appendOctets(bits, sourceID.value, BOUNDS_2)
         if (equipmentType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[equipmentType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EquipmentType_NUMBERS[UperRuntime.known(equipmentType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(EquipmentType_NUMBERS[equipmentType.ordinal].toLong(), 2)
@@ -219,7 +221,8 @@ object UperCodec {
     fun encodeEquipmentType(bits: BitBuffer, value: EquipmentType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EquipmentType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(EquipmentType_NUMBERS[value.ordinal].toLong(), 2)
@@ -438,7 +441,8 @@ object UperCodec {
         bits.append(if (accCfdYawPresent) 1L else 0L, 1)
         if (objType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[objType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EquipmentType_NUMBERS[UperRuntime.known(objType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(EquipmentType_NUMBERS[objType.ordinal].toLong(), 2)
@@ -662,7 +666,7 @@ object UperCodec {
             if (basicType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        PersonalDeviceUserType_NUMBERS[basicType.ordinal].toLong())
+                        PersonalDeviceUserType_NUMBERS[UperRuntime.known(basicType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(PersonalDeviceUserType_NUMBERS[basicType.ordinal].toLong(), 3)
@@ -674,7 +678,8 @@ object UperCodec {
         if (attachmentPresent) {
             if (attachment.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[attachment.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        Attachment_NUMBERS[UperRuntime.known(attachment).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(Attachment_NUMBERS[attachment.ordinal].toLong(), 3)
@@ -711,7 +716,8 @@ object UperCodec {
     fun encodeObjectType(bits: BitBuffer, value: ObjectType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, EquipmentType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    EquipmentType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(EquipmentType_NUMBERS[value.ordinal].toLong(), 2)

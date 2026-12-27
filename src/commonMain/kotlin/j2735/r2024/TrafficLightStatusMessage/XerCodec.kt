@@ -27,6 +27,11 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val TrafficLightOperationStatus_NAMES = mapOf("manual" to 0, "flashing" to 1, "off" to 2, "actuated" to 3,
+            "transition" to 4, "priority" to 5, "holding-phase" to 6, "reserved" to 7)
+    private val TrafficLightControllerStatus_NAMES =
+            mapOf("conflict" to 0, "center-comm-error" to 1, "scu-comm-error" to 2, "reserved1" to 3, "reserved2" to 4,
+            "reserved3" to 5, "reserved4" to 6, "reserved5" to 7)
     private val TrafficLightType_ITEMS = TrafficLightType.entries
     private val ConsecutiveTrafficLight_ITEMS = ConsecutiveTrafficLight.entries
     private val TrafficLightIntervalType_ITEMS = TrafficLightIntervalType.entries
@@ -48,11 +53,11 @@ object XerCodec {
             lat = j2735.r2024.Common.Latitude(XerRuntime.long(latXml, "Latitude"))
         }
         val operationStatusXml = XerRuntime.required(members, "operationStatus", xml, "TrafficLightStatusMessage")
-        val operationStatus =
-                TrafficLightOperationStatus(XerRuntime.bitString(operationStatusXml, 8, "TrafficLightOperationStatus"))
+        val operationStatus = TrafficLightOperationStatus(XerRuntime.bitString(operationStatusXml,
+                TrafficLightOperationStatus_NAMES, 8, "TrafficLightOperationStatus"))
         val controllerStatusXml = XerRuntime.required(members, "controllerStatus", xml, "TrafficLightStatusMessage")
-        val controllerStatus = TrafficLightControllerStatus(
-                XerRuntime.bitString(controllerStatusXml, 8, "TrafficLightControllerStatus"))
+        val controllerStatus = TrafficLightControllerStatus(XerRuntime.bitString(controllerStatusXml,
+                TrafficLightControllerStatus_NAMES, 8, "TrafficLightControllerStatus"))
         val cyclecounterXml = XerRuntime.required(members, "cyclecounter", xml, "TrafficLightStatusMessage")
         val cyclecounter = TimeInSecondB16(XerRuntime.long(cyclecounterXml, "TimeInSecondB16"))
         val cycletimeXml = XerRuntime.required(members, "cycletime", xml, "TrafficLightStatusMessage")
@@ -233,7 +238,8 @@ object XerCodec {
     }
 
     fun decodeTrafficLightControllerStatus(xml: XmlElement): TrafficLightControllerStatus {
-        return TrafficLightControllerStatus(XerRuntime.bitString(xml, 8, "TrafficLightControllerStatus"))
+        return TrafficLightControllerStatus(
+                XerRuntime.bitString(xml, TrafficLightControllerStatus_NAMES, 8, "TrafficLightControllerStatus"))
     }
 
     fun encodeTrafficLightControllerStatus(value: TrafficLightControllerStatus, name: String): XmlElement {
@@ -284,7 +290,8 @@ object XerCodec {
     }
 
     fun decodeTrafficLightOperationStatus(xml: XmlElement): TrafficLightOperationStatus {
-        return TrafficLightOperationStatus(XerRuntime.bitString(xml, 8, "TrafficLightOperationStatus"))
+        return TrafficLightOperationStatus(
+                XerRuntime.bitString(xml, TrafficLightOperationStatus_NAMES, 8, "TrafficLightOperationStatus"))
     }
 
     fun encodeTrafficLightOperationStatus(value: TrafficLightOperationStatus, name: String): XmlElement {

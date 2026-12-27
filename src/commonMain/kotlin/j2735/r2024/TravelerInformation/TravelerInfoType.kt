@@ -37,7 +37,10 @@ enum class TravelerInfoType(
     UNKNOWN("unknown", 0),
     ADVISORY("advisory", 1),
     ROADSIGNAGE("roadSignage", 2),
-    COMMERCIALSIGNAGE("commercialSignage", 3);
+    COMMERCIALSIGNAGE("commercialSignage", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "TravelerInfoType"
     override fun asn1Valid(strict: Boolean): Boolean = true

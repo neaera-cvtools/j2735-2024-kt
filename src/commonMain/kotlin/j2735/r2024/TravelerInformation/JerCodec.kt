@@ -700,7 +700,7 @@ object JerCodec {
     fun encodeNodeAttributeLLList(value: NodeAttributeLLList): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -1079,7 +1079,7 @@ object JerCodec {
         members["position"] = j2735.r2024.Common.JerCodec.encodePosition3D(position)
         members["viewAngle"] = JsonPrimitive(viewAngle.value.toHex())
         if (mutcdCodePresent) {
-            members["mutcdCode"] = JsonPrimitive(mutcdCode.asn1Name)
+            members["mutcdCode"] = JsonPrimitive(JerRuntime.known(mutcdCode).asn1Name)
         }
         if (crcPresent) {
             members["crc"] = JsonPrimitive(crc.value.toHex())
@@ -1098,7 +1098,7 @@ object JerCodec {
     fun encodeSegmentAttributeLLList(value: SegmentAttributeLLList): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -1229,7 +1229,7 @@ object JerCodec {
         val contentNewPresent = contentNew != null
         val members = LinkedHashMap<String, JsonElement>()
         members["doNotUse1"] = JsonPrimitive(doNotUse1.value)
-        members["frameType"] = JsonPrimitive(frameType.asn1Name)
+        members["frameType"] = JsonPrimitive(JerRuntime.known(frameType).asn1Name)
         members["msgId"] = encodeTravelerDataFrame_ChoiceMsgId(msgId)
         if (startYearPresent) {
             members["startYear"] = JsonPrimitive(startYear.value)
@@ -1464,7 +1464,7 @@ object JerCodec {
     }
 
     fun encodeMUTCDCode(value: MUTCDCode): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNodeAttributeLL(json: JsonElement): NodeAttributeLL {
@@ -1472,7 +1472,7 @@ object JerCodec {
     }
 
     fun encodeNodeAttributeLL(value: NodeAttributeLL): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeOffsetLLB12(json: JsonElement): OffsetLLB12 {
@@ -1528,7 +1528,7 @@ object JerCodec {
     }
 
     fun encodeSegmentAttributeLL(value: SegmentAttributeLL): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSignPriority(json: JsonElement): SignPriority {
@@ -1544,7 +1544,7 @@ object JerCodec {
     }
 
     fun encodeTravelerInfoType(value: TravelerInfoType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeUniqueMSGID(json: JsonElement): UniqueMSGID {

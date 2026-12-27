@@ -34,7 +34,10 @@ import kotlinx.serialization.json.JsonElement
 enum class IceType(
     override val asn1Name: String, override val number: Long, override val isExtension: Boolean = false
 ) : Asn1Enumerated, Asn1Checked {
-    SMOOTH("smooth", 0);
+    SMOOTH("smooth", 0),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "IceType"
     override fun asn1Valid(strict: Boolean): Boolean = true

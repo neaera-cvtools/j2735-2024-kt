@@ -32,7 +32,7 @@ object UperCodec {
     private val LayerType_ROOT =
             listOf(LayerType.NONE, LayerType.MIXEDCONTENT, LayerType.GENERALMAPDATA, LayerType.INTERSECTIONDATA,
             LayerType.CURVEDATA, LayerType.ROADWAYSECTIONDATA, LayerType.PARKINGAREADATA, LayerType.SHAREDLANEDATA)
-    private val LayerType_ADDITIONS = emptyList<LayerType>()
+    private val LayerType_ADDITIONS = listOf(LayerType._UNKNOWN)
     private val BOUNDS = Bounds(0L, 527040L, false)
     private val BOUNDS_2 = Bounds(0L, 127L, false)
     private val LayerType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7)
@@ -61,7 +61,7 @@ object UperCodec {
             RestrictionAppliesTo.PEDESTRIANS, RestrictionAppliesTo.SLOWMOVINGPERSONS,
             RestrictionAppliesTo.WHEELCHAIRUSERS, RestrictionAppliesTo.VISUALDISABILITIES,
             RestrictionAppliesTo.AUDIODISABILITIES, RestrictionAppliesTo.OTHERUNKNOWNDISABILITIES)
-    private val RestrictionAppliesTo_ADDITIONS = emptyList<RestrictionAppliesTo>()
+    private val RestrictionAppliesTo_ADDITIONS = listOf(RestrictionAppliesTo._UNKNOWN)
     private val RestrictionAppliesTo_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
 
     fun decodeMapData(bits: BitBuffer): MapData {
@@ -162,7 +162,8 @@ object UperCodec {
         if (layerTypePresent) {
             if (layerType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, LayerType_NUMBERS[layerType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        LayerType_NUMBERS[UperRuntime.known(layerType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(LayerType_NUMBERS[layerType.ordinal].toLong(), 3)
@@ -972,7 +973,7 @@ object UperCodec {
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
                     UperRuntime.appendNormallySmallWholeNumber(bits,
-                            RestrictionAppliesTo_NUMBERS[value.value.ordinal].toLong())
+                            RestrictionAppliesTo_NUMBERS[UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(RestrictionAppliesTo_NUMBERS[value.value.ordinal].toLong(), 4)
@@ -1248,7 +1249,8 @@ object UperCodec {
     fun encodeLayerType(bits: BitBuffer, value: LayerType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LayerType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LayerType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LayerType_NUMBERS[value.ordinal].toLong(), 3)
@@ -1264,7 +1266,8 @@ object UperCodec {
     fun encodeRestrictionAppliesTo(bits: BitBuffer, value: RestrictionAppliesTo) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RestrictionAppliesTo_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RestrictionAppliesTo_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RestrictionAppliesTo_NUMBERS[value.ordinal].toLong(), 4)

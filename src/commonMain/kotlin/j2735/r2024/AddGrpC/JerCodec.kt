@@ -55,7 +55,7 @@ object JerCodec {
     }
 
     fun encodeEmissionType(value: EmissionType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAltitude(json: JsonElement): Altitude {
@@ -94,7 +94,7 @@ object JerCodec {
         val signalGroup = value.signalGroup
         val members = LinkedHashMap<String, JsonElement>()
         members["stationID"] = JsonPrimitive(stationID.value)
-        members["priorState"] = JsonPrimitive(priorState.asn1Name)
+        members["priorState"] = JsonPrimitive(JerRuntime.known(priorState).asn1Name)
         members["signalGroup"] = JsonPrimitive(signalGroup.value)
         return JsonObject(members)
     }
@@ -211,7 +211,7 @@ object JerCodec {
         val emissionPresent = emission != null
         val members = LinkedHashMap<String, JsonElement>()
         if (emissionPresent) {
-            members["emission"] = JsonPrimitive(emission.asn1Name)
+            members["emission"] = JsonPrimitive(JerRuntime.known(emission).asn1Name)
         }
         return JsonObject(members)
     }

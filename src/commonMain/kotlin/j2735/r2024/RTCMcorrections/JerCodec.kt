@@ -78,7 +78,7 @@ object JerCodec {
         val regionalPresent = regional != null
         val members = LinkedHashMap<String, JsonElement>()
         members["msgCnt"] = JsonPrimitive(msgCnt.value)
-        members["rev"] = JsonPrimitive(rev.asn1Name)
+        members["rev"] = JsonPrimitive(JerRuntime.known(rev).asn1Name)
         if (timeStampPresent) {
             members["timeStamp"] = JsonPrimitive(timeStamp.value)
         }
@@ -116,7 +116,7 @@ object JerCodec {
     }
 
     fun encodeRTCMRevision(value: RTCMRevision): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRTCMcorrections_RegionalExtension(json: JsonElement): RTCMcorrections_RegionalExtension {

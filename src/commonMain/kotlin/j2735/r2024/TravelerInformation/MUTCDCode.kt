@@ -40,7 +40,10 @@ enum class MUTCDCode(
     MAINTENANCE("maintenance", 3),
     MOTORISTSERVICE("motoristService", 4),
     GUIDE("guide", 5),
-    REC("rec", 6);
+    REC("rec", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "MUTCDCode"
     override fun asn1Valid(strict: Boolean): Boolean = true

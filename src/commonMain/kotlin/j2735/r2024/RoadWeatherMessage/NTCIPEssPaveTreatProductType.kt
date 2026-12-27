@@ -47,7 +47,10 @@ enum class NTCIPEssPaveTreatProductType(
     CMA("cMA", 11),
     KAC("kAC", 12),
     NAFORMATE("naFormate", 13),
-    NAA("naA", 14);
+    NAA("naA", 14),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NTCIPEssPaveTreatProductType"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -50,7 +50,10 @@ enum class RequestedItem(
     ITEMN("itemN", 13),
     ITEMO("itemO", 14),
     ITEMP("itemP", 15),
-    ITEMQ("itemQ", 16);
+    ITEMQ("itemQ", 16),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "RequestedItem"
     override fun asn1Valid(strict: Boolean): Boolean = true

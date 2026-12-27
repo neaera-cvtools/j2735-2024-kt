@@ -129,7 +129,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["statusDetails"] = JsonPrimitive(statusDetails)
         if (locationDetailsPresent) {
-            members["locationDetails"] = JsonPrimitive(locationDetails.asn1Name)
+            members["locationDetails"] = JsonPrimitive(JerRuntime.known(locationDetails).asn1Name)
         }
         return JsonObject(members)
     }
@@ -276,7 +276,7 @@ object JerCodec {
             members["description"] = JsonPrimitive(description)
         }
         if (locationDetailsPresent) {
-            members["locationDetails"] = JsonPrimitive(locationDetails.asn1Name)
+            members["locationDetails"] = JsonPrimitive(JerRuntime.known(locationDetails).asn1Name)
         }
         members["dateTime"] = j2735.r2024.Common.JerCodec.encodeDDateTime(dateTime)
         if (vertEventPresent) {
@@ -534,7 +534,7 @@ object JerCodec {
             members["regional"] = encodeSupplementalVehicleExtensions_SequenceOfRegional(regional)
         }
         if (fhwaVehicleClassPresent) {
-            members["fhwaVehicleClass"] = JsonPrimitive(fhwaVehicleClass.asn1Name)
+            members["fhwaVehicleClass"] = JsonPrimitive(JerRuntime.known(fhwaVehicleClass).asn1Name)
         }
         if (trailersPresent) {
             members["trailers"] = j2735.r2024.Common.JerCodec.encodeTrailersJ2945Slash1B(trailers)

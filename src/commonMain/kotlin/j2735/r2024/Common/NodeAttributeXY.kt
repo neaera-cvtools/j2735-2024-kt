@@ -45,7 +45,10 @@ enum class NodeAttributeXY(
     CLOSEDTOTRAFFIC("closedToTraffic", 8),
     SAFEISLAND("safeIsland", 9),
     CURBPRESENTATSTEPOFF("curbPresentAtStepOff", 10),
-    HYDRANTPRESENT("hydrantPresent", 11);
+    HYDRANTPRESENT("hydrantPresent", 11),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NodeAttributeXY"
     override fun asn1Valid(strict: Boolean): Boolean = true

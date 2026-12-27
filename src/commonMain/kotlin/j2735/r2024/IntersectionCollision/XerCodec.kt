@@ -27,6 +27,11 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val VehicleEventFlags_NAMES =
+            mapOf("eventHazardLights" to 0, "eventStopLineViolation" to 1, "eventABSactivated" to 2,
+            "eventTractionControlLoss" to 3, "eventStabilityControlactivated" to 4, "eventHazardousMaterials" to 5,
+            "eventReserved1" to 6, "eventHardBraking" to 7, "eventLightsChanged" to 8, "eventWipersChanged" to 9,
+            "eventFlatTire" to 10, "eventDisabledVehicle" to 11, "eventAirBagDeployment" to 12, "eventJackKnife" to 13)
 
     fun decodeIntersectionCollision(xml: XmlElement): IntersectionCollision {
         val members = XerRuntime.members(xml, "IntersectionCollision")
@@ -59,8 +64,8 @@ object XerCodec {
         val laneNumberXml = XerRuntime.required(members, "laneNumber", xml, "IntersectionCollision")
         val laneNumber = decodeApproachOrLane(laneNumberXml)
         val eventFlagXml = XerRuntime.required(members, "eventFlag", xml, "IntersectionCollision")
-        val eventFlag =
-                j2735.r2024.Common.VehicleEventFlags(XerRuntime.bitString(eventFlagXml, 13, "VehicleEventFlags"))
+        val eventFlag = j2735.r2024.Common.VehicleEventFlags(
+                XerRuntime.bitString(eventFlagXml, VehicleEventFlags_NAMES, 13, "VehicleEventFlags"))
         var regional: IntersectionCollision.SequenceOfRegional? = null
         val regionalXml = members["regional"]
         if (regionalXml != null) {

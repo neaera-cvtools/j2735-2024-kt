@@ -40,7 +40,10 @@ enum class ResponseType(
     PURSUIT("pursuit", 3),
     STATIONARY("stationary", 4),
     SLOWMOVING("slowMoving", 5),
-    STOPANDGOMOVEMENT("stopAndGoMovement", 6);
+    STOPANDGOMOVEMENT("stopAndGoMovement", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ResponseType"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -32,27 +32,27 @@ object UperCodec {
     private val PersonalDeviceUserType_ROOT = listOf(PersonalDeviceUserType.UNAVAILABLE,
             PersonalDeviceUserType.APEDESTRIAN, PersonalDeviceUserType.APEDALCYCLIST,
             PersonalDeviceUserType.APUBLICSAFETYWORKER, PersonalDeviceUserType.ANANIMAL)
-    private val PersonalDeviceUserType_ADDITIONS = emptyList<PersonalDeviceUserType>()
+    private val PersonalDeviceUserType_ADDITIONS = listOf(PersonalDeviceUserType._UNKNOWN)
     private val BOUNDS = Bounds(9L, 9L, true)
     private val NumberOfParticipantsInCluster_ROOT =
             listOf(NumberOfParticipantsInCluster.UNAVAILABLE, NumberOfParticipantsInCluster.SMALL,
             NumberOfParticipantsInCluster.MEDIUM, NumberOfParticipantsInCluster.LARGE)
-    private val NumberOfParticipantsInCluster_ADDITIONS = emptyList<NumberOfParticipantsInCluster>()
+    private val NumberOfParticipantsInCluster_ADDITIONS = listOf(NumberOfParticipantsInCluster._UNKNOWN)
     private val PublicSafetyEventResponderWorkerType_ROOT =
             listOf(PublicSafetyEventResponderWorkerType.UNAVAILABLE, PublicSafetyEventResponderWorkerType.TOWOPERATER,
             PublicSafetyEventResponderWorkerType.FIREANDEMSWORKER, PublicSafetyEventResponderWorkerType.ADOTWORKER,
             PublicSafetyEventResponderWorkerType.LAWENFORCEMENT, PublicSafetyEventResponderWorkerType.HAZMATRESPONDER,
             PublicSafetyEventResponderWorkerType.ANIMALCONTROLWORKER,
             PublicSafetyEventResponderWorkerType.OTHERPERSONNEL)
-    private val PublicSafetyEventResponderWorkerType_ADDITIONS = emptyList<PublicSafetyEventResponderWorkerType>()
+    private val PublicSafetyEventResponderWorkerType_ADDITIONS = listOf(PublicSafetyEventResponderWorkerType._UNKNOWN)
     private val BOUNDS_2 = Bounds(6L, 6L, true)
     private val BOUNDS_3 = Bounds(7L, 7L, true)
     private val BOUNDS_4 = Bounds(5L, 5L, true)
     private val Attachment_ROOT = listOf(Attachment.UNAVAILABLE, Attachment.STROLLER, Attachment.BICYCLETRAILER,
             Attachment.CART, Attachment.WHEELCHAIR, Attachment.OTHERWALKASSISTATTACHMENTS, Attachment.PET)
-    private val Attachment_ADDITIONS = emptyList<Attachment>()
+    private val Attachment_ADDITIONS = listOf(Attachment._UNKNOWN)
     private val AnimalType_ROOT = listOf(AnimalType.UNAVAILABLE, AnimalType.SERVICEUSE, AnimalType.PET, AnimalType.FARM)
-    private val AnimalType_ADDITIONS = emptyList<AnimalType>()
+    private val AnimalType_ADDITIONS = listOf(AnimalType._UNKNOWN)
     private val PersonalDeviceUserType_NUMBERS = intArrayOf(0, 1, 2, 3, 4)
     private val BOUNDS_5 = Bounds(0L, 65535L, false)
     private val BOUNDS_6 = Bounds(0L, 127L, false)
@@ -68,14 +68,14 @@ object UperCodec {
     private val HumanPropelledType_ROOT =
             listOf(HumanPropelledType.UNAVAILABLE, HumanPropelledType.OTHERTYPES, HumanPropelledType.ONFOOT,
             HumanPropelledType.SKATEBOARD, HumanPropelledType.PUSHORKICKSCOOTER, HumanPropelledType.WHEELCHAIR)
-    private val HumanPropelledType_ADDITIONS = emptyList<HumanPropelledType>()
+    private val HumanPropelledType_ADDITIONS = listOf(HumanPropelledType._UNKNOWN)
     private val AnimalPropelledType_ROOT = listOf(AnimalPropelledType.UNAVAILABLE, AnimalPropelledType.OTHERTYPES,
             AnimalPropelledType.ANIMALMOUNTED, AnimalPropelledType.ANIMALDRAWNCARRIAGE)
-    private val AnimalPropelledType_ADDITIONS = emptyList<AnimalPropelledType>()
+    private val AnimalPropelledType_ADDITIONS = listOf(AnimalPropelledType._UNKNOWN)
     private val MotorizedPropelledType_ROOT = listOf(MotorizedPropelledType.UNAVAILABLE,
             MotorizedPropelledType.OTHERTYPES, MotorizedPropelledType.WHEELCHAIR, MotorizedPropelledType.BICYCLE,
             MotorizedPropelledType.SCOOTER, MotorizedPropelledType.SELFBALANCINGDEVICE)
-    private val MotorizedPropelledType_ADDITIONS = emptyList<MotorizedPropelledType>()
+    private val MotorizedPropelledType_ADDITIONS = listOf(MotorizedPropelledType._UNKNOWN)
     private val HumanPropelledType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5)
     private val BOUNDS_13 = Bounds(0L, 255L, false)
 
@@ -306,7 +306,8 @@ object UperCodec {
         bits.append(if (regionalPresent) 1L else 0L, 1)
         if (basicType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, PersonalDeviceUserType_NUMBERS[basicType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PersonalDeviceUserType_NUMBERS[UperRuntime.known(basicType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PersonalDeviceUserType_NUMBERS[basicType.ordinal].toLong(), 3)
@@ -343,7 +344,7 @@ object UperCodec {
             if (clusterSize.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        NumberOfParticipantsInCluster_NUMBERS[clusterSize.ordinal].toLong())
+                        NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(clusterSize).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NumberOfParticipantsInCluster_NUMBERS[clusterSize.ordinal].toLong(), 2)
@@ -355,8 +356,8 @@ object UperCodec {
         if (eventResponderTypePresent) {
             if (eventResponderType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits,
-                        PublicSafetyEventResponderWorkerType_NUMBERS[eventResponderType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits, PublicSafetyEventResponderWorkerType_NUMBERS[
+                        UperRuntime.known(eventResponderType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(PublicSafetyEventResponderWorkerType_NUMBERS[eventResponderType.ordinal].toLong(), 3)
@@ -377,7 +378,8 @@ object UperCodec {
         if (attachmentPresent) {
             if (attachment.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[attachment.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        Attachment_NUMBERS[UperRuntime.known(attachment).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(Attachment_NUMBERS[attachment.ordinal].toLong(), 3)
@@ -390,7 +392,7 @@ object UperCodec {
             if (animalType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        NumberOfParticipantsInCluster_NUMBERS[animalType.ordinal].toLong())
+                        NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(animalType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NumberOfParticipantsInCluster_NUMBERS[animalType.ordinal].toLong(), 2)
@@ -469,7 +471,7 @@ object UperCodec {
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
                     UperRuntime.appendNormallySmallWholeNumber(bits,
-                            HumanPropelledType_NUMBERS[value.value.ordinal].toLong())
+                            HumanPropelledType_NUMBERS[UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(HumanPropelledType_NUMBERS[value.value.ordinal].toLong(), 3)
@@ -481,7 +483,7 @@ object UperCodec {
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
                     UperRuntime.appendNormallySmallWholeNumber(bits,
-                            NumberOfParticipantsInCluster_NUMBERS[value.value.ordinal].toLong())
+                            NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(NumberOfParticipantsInCluster_NUMBERS[value.value.ordinal].toLong(), 2)
@@ -493,7 +495,7 @@ object UperCodec {
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
                     UperRuntime.appendNormallySmallWholeNumber(bits,
-                            HumanPropelledType_NUMBERS[value.value.ordinal].toLong())
+                            HumanPropelledType_NUMBERS[UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(HumanPropelledType_NUMBERS[value.value.ordinal].toLong(), 3)
@@ -514,7 +516,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong())
+                    NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong(), 2)
@@ -531,7 +533,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong())
+                    NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong(), 2)
@@ -547,7 +549,8 @@ object UperCodec {
     fun encodeAttachment(bits: BitBuffer, value: Attachment) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, Attachment_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    Attachment_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(Attachment_NUMBERS[value.ordinal].toLong(), 3)
@@ -571,7 +574,8 @@ object UperCodec {
     fun encodeMotorizedPropelledType(bits: BitBuffer, value: MotorizedPropelledType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, HumanPropelledType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    HumanPropelledType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(HumanPropelledType_NUMBERS[value.ordinal].toLong(), 3)
@@ -589,7 +593,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong())
+                    NumberOfParticipantsInCluster_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NumberOfParticipantsInCluster_NUMBERS[value.ordinal].toLong(), 2)
@@ -605,7 +609,8 @@ object UperCodec {
     fun encodeHumanPropelledType(bits: BitBuffer, value: HumanPropelledType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, HumanPropelledType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    HumanPropelledType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(HumanPropelledType_NUMBERS[value.ordinal].toLong(), 3)
@@ -661,7 +666,8 @@ object UperCodec {
     fun encodePersonalDeviceUserType(bits: BitBuffer, value: PersonalDeviceUserType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, PersonalDeviceUserType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    PersonalDeviceUserType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PersonalDeviceUserType_NUMBERS[value.ordinal].toLong(), 3)
@@ -695,7 +701,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    PublicSafetyEventResponderWorkerType_NUMBERS[value.ordinal].toLong())
+                    PublicSafetyEventResponderWorkerType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PublicSafetyEventResponderWorkerType_NUMBERS[value.ordinal].toLong(), 3)

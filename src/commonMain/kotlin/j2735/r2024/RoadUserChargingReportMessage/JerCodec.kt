@@ -135,7 +135,7 @@ object JerCodec {
         members["timeStamp"] = j2735.r2024.Common.JerCodec.encodeDDateTime(timeStamp)
         members["svcProvID"] = JsonPrimitive(svcProvID)
         members["vehicleID"] = j2735.r2024.TollUsageMessage.JerCodec.encodeVehicleId(vehicleID)
-        members["vehicleType"] = JsonPrimitive(vehicleType.asn1Name)
+        members["vehicleType"] = JsonPrimitive(JerRuntime.known(vehicleType).asn1Name)
         if (vehicleDescriptionPresent) {
             members["vehicleDescription"] =
                     j2735.r2024.EfcDataDictionary.JerCodec.encodeVehicleDescription(vehicleDescription)

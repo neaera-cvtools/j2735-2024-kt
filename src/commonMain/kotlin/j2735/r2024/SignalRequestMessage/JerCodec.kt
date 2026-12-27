@@ -378,7 +378,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["id"] = j2735.r2024.Common.JerCodec.encodeIntersectionReferenceID(id)
         members["requestID"] = JsonPrimitive(requestID.value)
-        members["requestType"] = JsonPrimitive(requestType.asn1Name)
+        members["requestType"] = JsonPrimitive(JerRuntime.known(requestType).asn1Name)
         members["inBoundLane"] = j2735.r2024.Common.JerCodec.encodeIntersectionAccessPoint(inBoundLane)
         if (outBoundLanePresent) {
             members["outBoundLane"] = j2735.r2024.Common.JerCodec.encodeIntersectionAccessPoint(outBoundLane)
@@ -418,7 +418,7 @@ object JerCodec {
     }
 
     fun encodePriorityRequestType(value: PriorityRequestType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeTransitVehicleOccupancy(json: JsonElement): TransitVehicleOccupancy {

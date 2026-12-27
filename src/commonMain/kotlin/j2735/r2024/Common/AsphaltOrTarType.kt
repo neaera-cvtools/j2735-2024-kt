@@ -37,7 +37,10 @@ enum class AsphaltOrTarType(
     NEWSHARP("newSharp", 0),
     TRAVELED("traveled", 1),
     TRAFFICPOLISHED("trafficPolished", 2),
-    EXCESSTAR("excessTar", 3);
+    EXCESSTAR("excessTar", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "AsphaltOrTarType"
     override fun asn1Valid(strict: Boolean): Boolean = true

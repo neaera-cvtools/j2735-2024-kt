@@ -145,7 +145,7 @@ object JerCodec {
         members["posAccuracy"] = j2735.r2024.Common.JerCodec.encodePositionalAccuracy(posAccuracy)
         members["velocity"] = encodeRptVelocity(velocity)
         if (vehicleClassPresent) {
-            members["vehicleClass"] = JsonPrimitive(vehicleClass.asn1Name)
+            members["vehicleClass"] = JsonPrimitive(JerRuntime.known(vehicleClass).asn1Name)
         }
         if (devTypePresent) {
             members["devType"] = encodeRptDevType(devType)
@@ -167,7 +167,7 @@ object JerCodec {
     }
 
     fun encodeRptVehicleClass(value: RptVehicleClass): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRptDevType(json: JsonElement): RptDevType {
@@ -435,7 +435,7 @@ object JerCodec {
         val numOfOccupantsPresent = numOfOccupants != null
         val members = LinkedHashMap<String, JsonElement>()
         if (wiperStatusPresent) {
-            members["wiperStatus"] = JsonPrimitive(wiperStatus.asn1Name)
+            members["wiperStatus"] = JsonPrimitive(JerRuntime.known(wiperStatus).asn1Name)
         }
         if (vehCountPresent) {
             members["vehCount"] = JsonPrimitive(vehCount)
@@ -1149,7 +1149,7 @@ object JerCodec {
     }
 
     fun encodeRptWiperStatus(value: RptWiperStatus): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRptAveragedRecord(json: JsonElement): RptAveragedRecord {

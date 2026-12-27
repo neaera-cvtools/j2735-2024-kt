@@ -870,7 +870,7 @@ object JerCodec {
         val messagesPresent = messages != null
         val members = LinkedHashMap<String, JsonElement>()
         if (msgDictionaryPresent) {
-            members["msgDictionary"] = JsonPrimitive(msgDictionary.asn1Name)
+            members["msgDictionary"] = JsonPrimitive(JerRuntime.known(msgDictionary).asn1Name)
         }
         if (messagesPresent) {
             members["messages"] = encodeCfgMsgRecepIndicators_SequenceOfMessages(messages)
@@ -899,7 +899,7 @@ object JerCodec {
     }
 
     fun encodeCfgMsgDictionary(value: CfgMsgDictionary): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeCfgRoadwayEvents(json: JsonElement): CfgRoadwayEvents {

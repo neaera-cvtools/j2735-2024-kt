@@ -36,7 +36,10 @@ enum class PortlandCementType(
 ) : Asn1Enumerated, Asn1Checked {
     NEWSHARP("newSharp", 0),
     TRAVELED("traveled", 1),
-    TRAFFICPOLISHED("trafficPolished", 2);
+    TRAFFICPOLISHED("trafficPolished", 2),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "PortlandCementType"
     override fun asn1Valid(strict: Boolean): Boolean = true

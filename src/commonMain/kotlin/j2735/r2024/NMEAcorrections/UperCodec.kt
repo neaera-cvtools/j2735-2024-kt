@@ -31,7 +31,7 @@ object UperCodec {
 
     private val NMEARevision_ROOT = listOf(NMEARevision.UNKNOWN, NMEARevision.RESERVED, NMEARevision.REV1,
             NMEARevision.REV2, NMEARevision.REV3, NMEARevision.REV4, NMEARevision.REV5)
-    private val NMEARevision_ADDITIONS = emptyList<NMEARevision>()
+    private val NMEARevision_ADDITIONS = listOf(NMEARevision._UNKNOWN)
     private val BOUNDS = Bounds(0L, 527040L, false)
     private val NMEARevision_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
     private val BOUNDS_2 = Bounds(0L, 32767L, false)
@@ -109,7 +109,8 @@ object UperCodec {
         if (revPresent) {
             if (rev.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, NMEARevision_NUMBERS[rev.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        NMEARevision_NUMBERS[UperRuntime.known(rev).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NMEARevision_NUMBERS[rev.ordinal].toLong(), 3)
@@ -170,7 +171,8 @@ object UperCodec {
     fun encodeNMEARevision(bits: BitBuffer, value: NMEARevision) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, NMEARevision_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NMEARevision_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NMEARevision_NUMBERS[value.ordinal].toLong(), 3)

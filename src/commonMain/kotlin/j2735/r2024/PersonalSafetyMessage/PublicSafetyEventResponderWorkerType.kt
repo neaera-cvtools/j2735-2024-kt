@@ -41,7 +41,10 @@ enum class PublicSafetyEventResponderWorkerType(
     LAWENFORCEMENT("lawEnforcement", 4),
     HAZMATRESPONDER("hazmatResponder", 5),
     ANIMALCONTROLWORKER("animalControlWorker", 6),
-    OTHERPERSONNEL("otherPersonnel", 7);
+    OTHERPERSONNEL("otherPersonnel", 7),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "PublicSafetyEventResponderWorkerType"
     override fun asn1Valid(strict: Boolean): Boolean = true

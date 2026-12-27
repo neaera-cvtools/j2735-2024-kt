@@ -47,7 +47,10 @@ enum class ResponderGroupAffected(
     HEAVY_TOW_UNIT("heavy-tow-unit", 9739),
     FREEWAY_SERVICE_PATROLS("freeway-service-patrols", 9740),
     TRANSPORTATION_RESPONSE_UNITS("transportation-response-units", 9741),
-    PRIVATE_CONTRACTOR_RESPONSE_UNITS("private-contractor-response-units", 9742);
+    PRIVATE_CONTRACTOR_RESPONSE_UNITS("private-contractor-response-units", 9742),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ResponderGroupAffected"
     override fun asn1Valid(strict: Boolean): Boolean = true

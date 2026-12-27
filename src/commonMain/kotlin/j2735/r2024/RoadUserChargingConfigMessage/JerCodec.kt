@@ -140,7 +140,7 @@ object JerCodec {
         val byAreaOrSegmentPresent = byAreaOrSegment != null
         val members = LinkedHashMap<String, JsonElement>()
         members["configInfo"] = encodeConfigInfo(configInfo)
-        members["reportSched"] = JsonPrimitive(reportSched.asn1Name)
+        members["reportSched"] = JsonPrimitive(JerRuntime.known(reportSched).asn1Name)
         members["byPrimaryRegion"] = encodePrimaryRegionChargingInfo(byPrimaryRegion)
         if (bySubRegionPresent) {
             members["bySubRegion"] = encodeChargingConfig_SequenceOfBySubRegion(bySubRegion)
@@ -157,7 +157,7 @@ object JerCodec {
     }
 
     fun encodeChargingConfig_EnumeratedReportSched(value: ChargingConfig.EnumeratedReportSched): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeChargingConfig_SequenceOfBySubRegion(json: JsonElement): ChargingConfig.SequenceOfBySubRegion {
@@ -204,7 +204,7 @@ object JerCodec {
         members["configVersion"] = JsonPrimitive(configVersion)
         members["startDate"] = j2735.r2024.Common.JerCodec.encodeDDateTime(startDate)
         members["expirationDate"] = j2735.r2024.Common.JerCodec.encodeDDateTime(expirationDate)
-        members["configurationFeeType"] = JsonPrimitive(configurationFeeType.asn1Name)
+        members["configurationFeeType"] = JsonPrimitive(JerRuntime.known(configurationFeeType).asn1Name)
         return JsonObject(members)
     }
 
@@ -214,7 +214,7 @@ object JerCodec {
     }
 
     fun encodeConfigInfo_EnumeratedConfigurationFeeType(value: ConfigInfo.EnumeratedConfigurationFeeType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePrimaryRegionChargingInfo(json: JsonElement): PrimaryRegionChargingInfo {
@@ -498,10 +498,10 @@ object JerCodec {
         val json2: JsonElement
         when (value) {
             is ChargingUnits.Driven -> {
-                json2 = JsonObject(mapOf("driven" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("driven" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is ChargingUnits.Parked -> {
-                json2 = JsonObject(mapOf("parked" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("parked" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             ChargingUnits.Unknown ->
                     throw IllegalArgumentException("An unknown alternative of ChargingUnits can't be written")
@@ -514,7 +514,7 @@ object JerCodec {
     }
 
     fun encodeDriven(value: Driven): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeParked(json: JsonElement): Parked {
@@ -522,6 +522,6 @@ object JerCodec {
     }
 
     fun encodeParked(value: Parked): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 }

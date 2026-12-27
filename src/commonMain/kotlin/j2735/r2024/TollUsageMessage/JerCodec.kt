@@ -212,7 +212,7 @@ object JerCodec {
         members["tspId"] = JsonPrimitive(tspId)
         members["vehicleId"] = encodeVehicleId(vehicleId)
         if (vehTypePresent) {
-            members["vehType"] = JsonPrimitive(vehType.asn1Name)
+            members["vehType"] = JsonPrimitive(JerRuntime.known(vehType).asn1Name)
         }
         if (vehicleDescriptionPresent) {
             members["vehicleDescription"] =
@@ -267,7 +267,7 @@ object JerCodec {
         members["vehNumAxles"] = JsonPrimitive(vehNumAxles)
         members["vehWeightPerAxle"] = encodeVehicleAxlesAndWeightInfo_SequenceOfVehWeightPerAxle(vehWeightPerAxle)
         members["vehTotalWeight"] = JsonPrimitive(vehTotalWeight)
-        members["vehWeightUnits"] = JsonPrimitive(vehWeightUnits.asn1Name)
+        members["vehWeightUnits"] = JsonPrimitive(JerRuntime.known(vehWeightUnits).asn1Name)
         return JsonObject(members)
     }
 
@@ -297,7 +297,7 @@ object JerCodec {
 
     fun encodeVehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits(
             value: VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeVehicleId(json: JsonElement): VehicleId {

@@ -36,7 +36,10 @@ enum class ConsecutiveTrafficLight(
 ) : Asn1Enumerated, Asn1Checked {
     NONE("none", 0),
     FIRST("first", 1),
-    SECOND("second", 2);
+    SECOND("second", 2),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ConsecutiveTrafficLight"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -618,7 +618,7 @@ object JerCodec {
             members["events"] = encodePrivilegedEvents(events)
         }
         if (responseTypePresent) {
-            members["responseType"] = JsonPrimitive(responseType.asn1Name)
+            members["responseType"] = JsonPrimitive(JerRuntime.known(responseType).asn1Name)
         }
         return JsonObject(members)
     }
@@ -1152,7 +1152,7 @@ object JerCodec {
     fun encodeNodeAttributeXYList(value: NodeAttributeXYList): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -1531,7 +1531,7 @@ object JerCodec {
         val type = value.type
         val speed = value.speed
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         members["speed"] = JsonPrimitive(speed.value)
         return JsonObject(members)
     }
@@ -1582,7 +1582,7 @@ object JerCodec {
         val hpmsTypePresent = hpmsType != null
         val regionalPresent = regional != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["role"] = JsonPrimitive(role.asn1Name)
+        members["role"] = JsonPrimitive(JerRuntime.known(role).asn1Name)
         if (subrolePresent) {
             members["subrole"] = JsonPrimitive(subrole.asn1Name)
         }
@@ -1593,7 +1593,7 @@ object JerCodec {
             members["iso3883"] = JsonPrimitive(iso3883.value)
         }
         if (hpmsTypePresent) {
-            members["hpmsType"] = JsonPrimitive(hpmsType.asn1Name)
+            members["hpmsType"] = JsonPrimitive(JerRuntime.known(hpmsType).asn1Name)
         }
         if (regionalPresent) {
             members["regional"] = encodeRequestorType_RegionalExtension(regional)
@@ -1670,7 +1670,7 @@ object JerCodec {
     fun encodeSegmentAttributeXYList(value: SegmentAttributeXYList): JsonElement {
         val array = ArrayList<JsonElement>()
         for (item in value.items) {
-            array.add(JsonPrimitive(item.asn1Name))
+            array.add(JsonPrimitive(JerRuntime.known(item).asn1Name))
         }
         return JsonArray(array)
     }
@@ -2055,22 +2055,22 @@ object JerCodec {
             members["keyType"] = JsonPrimitive(keyType.value)
         }
         if (rolePresent) {
-            members["role"] = JsonPrimitive(role.asn1Name)
+            members["role"] = JsonPrimitive(JerRuntime.known(role).asn1Name)
         }
         if (iso3883Present) {
             members["iso3883"] = JsonPrimitive(iso3883.value)
         }
         if (hpmsTypePresent) {
-            members["hpmsType"] = JsonPrimitive(hpmsType.asn1Name)
+            members["hpmsType"] = JsonPrimitive(JerRuntime.known(hpmsType).asn1Name)
         }
         if (vehicleTypePresent) {
-            members["vehicleType"] = JsonPrimitive(vehicleType.asn1Name)
+            members["vehicleType"] = JsonPrimitive(JerRuntime.known(vehicleType).asn1Name)
         }
         if (responseEquipPresent) {
-            members["responseEquip"] = JsonPrimitive(responseEquip.asn1Name)
+            members["responseEquip"] = JsonPrimitive(JerRuntime.known(responseEquip).asn1Name)
         }
         if (responderTypePresent) {
-            members["responderType"] = JsonPrimitive(responderType.asn1Name)
+            members["responderType"] = JsonPrimitive(JerRuntime.known(responderType).asn1Name)
         }
         if (fuelTypePresent) {
             members["fuelType"] = JsonPrimitive(fuelType.value)
@@ -2276,10 +2276,10 @@ object JerCodec {
         val statusRearPresent = statusRear != null
         val rateRearPresent = rateRear != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["statusFront"] = JsonPrimitive(statusFront.asn1Name)
+        members["statusFront"] = JsonPrimitive(JerRuntime.known(statusFront).asn1Name)
         members["rateFront"] = JsonPrimitive(rateFront.value)
         if (statusRearPresent) {
-            members["statusRear"] = JsonPrimitive(statusRear.asn1Name)
+            members["statusRear"] = JsonPrimitive(JerRuntime.known(statusRear).asn1Name)
         }
         if (rateRearPresent) {
             members["rateRear"] = JsonPrimitive(rateRear.value)
@@ -2356,7 +2356,7 @@ object JerCodec {
     }
 
     fun encodeBasicVehicleRole(value: BasicVehicleRole): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeBrakeAppliedStatus(json: JsonElement): BrakeAppliedStatus {
@@ -2578,7 +2578,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["roadSurfaceDescription"] = encodeDescriptionOfRoadSurface(roadSurfaceDescription)
         if (dryOrWetPresent) {
-            members["dryOrWet"] = JsonPrimitive(dryOrWet.asn1Name)
+            members["dryOrWet"] = JsonPrimitive(JerRuntime.known(dryOrWet).asn1Name)
         }
         if (roadRoughnessPresent) {
             members["roadRoughness"] = encodeRoadRoughness(roadRoughness)
@@ -2654,7 +2654,7 @@ object JerCodec {
     fun encodePortlandCement(value: PortlandCement): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2663,7 +2663,7 @@ object JerCodec {
     }
 
     fun encodePortlandCementType(value: PortlandCementType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAsphaltOrTar(json: JsonElement): AsphaltOrTar {
@@ -2676,7 +2676,7 @@ object JerCodec {
     fun encodeAsphaltOrTar(value: AsphaltOrTar): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2685,7 +2685,7 @@ object JerCodec {
     }
 
     fun encodeAsphaltOrTarType(value: AsphaltOrTarType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeGravel(json: JsonElement): Gravel {
@@ -2698,7 +2698,7 @@ object JerCodec {
     fun encodeGravel(value: Gravel): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2707,7 +2707,7 @@ object JerCodec {
     }
 
     fun encodeGravelType(value: GravelType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeGrass(json: JsonElement): Grass {
@@ -2720,7 +2720,7 @@ object JerCodec {
     fun encodeGrass(value: Grass): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2729,7 +2729,7 @@ object JerCodec {
     }
 
     fun encodeGrassType(value: GrassType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeCinders(json: JsonElement): Cinders {
@@ -2742,7 +2742,7 @@ object JerCodec {
     fun encodeCinders(value: Cinders): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2751,7 +2751,7 @@ object JerCodec {
     }
 
     fun encodeCindersType(value: CindersType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRock(json: JsonElement): Rock {
@@ -2764,7 +2764,7 @@ object JerCodec {
     fun encodeRock(value: Rock): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2773,7 +2773,7 @@ object JerCodec {
     }
 
     fun encodeRockType(value: RockType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeIce(json: JsonElement): Ice {
@@ -2786,7 +2786,7 @@ object JerCodec {
     fun encodeIce(value: Ice): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2795,7 +2795,7 @@ object JerCodec {
     }
 
     fun encodeIceType(value: IceType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSnow(json: JsonElement): Snow {
@@ -2808,7 +2808,7 @@ object JerCodec {
     fun encodeSnow(value: Snow): JsonElement {
         val type = value.type
         val members = LinkedHashMap<String, JsonElement>()
-        members["type"] = JsonPrimitive(type.asn1Name)
+        members["type"] = JsonPrimitive(JerRuntime.known(type).asn1Name)
         return JsonObject(members)
     }
 
@@ -2817,7 +2817,7 @@ object JerCodec {
     }
 
     fun encodeSnowType(value: SnowType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRoadSurfaceCondition(json: JsonElement): RoadSurfaceCondition {
@@ -2825,7 +2825,7 @@ object JerCodec {
     }
 
     fun encodeRoadSurfaceCondition(value: RoadSurfaceCondition): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRoadRoughness(json: JsonElement): RoadRoughness {
@@ -3032,7 +3032,7 @@ object JerCodec {
     }
 
     fun encodeLocationTech(value: LocationTech): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeMergeDivergeNodeAngle(json: JsonElement): MergeDivergeNodeAngle {
@@ -3080,7 +3080,7 @@ object JerCodec {
     }
 
     fun encodeNodeAttributeXY(value: NodeAttributeXY): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeObstacleDistance(json: JsonElement): ObstacleDistance {
@@ -3176,7 +3176,7 @@ object JerCodec {
     }
 
     fun encodePrioritizationResponseStatus(value: PrioritizationResponseStatus): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePriority(json: JsonElement): Priority {
@@ -3240,7 +3240,7 @@ object JerCodec {
     }
 
     fun encodeResponseType(value: ResponseType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRestrictionClassID(json: JsonElement): RestrictionClassID {
@@ -3342,7 +3342,7 @@ object JerCodec {
     }
 
     fun encodeSegmentAttributeXY(value: SegmentAttributeXY): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSemiMajorAxisAccuracy(json: JsonElement): SemiMajorAxisAccuracy {
@@ -3406,7 +3406,7 @@ object JerCodec {
     }
 
     fun encodeSpeedLimitType(value: SpeedLimitType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSpeed(json: JsonElement): Speed {
@@ -3550,7 +3550,7 @@ object JerCodec {
     }
 
     fun encodeVehicleType(value: VehicleType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeVehicleWidth(json: JsonElement): VehicleWidth {
@@ -3638,7 +3638,7 @@ object JerCodec {
     }
 
     fun encodeWiperStatus(value: WiperStatus): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeYawRate(json: JsonElement): YawRate {

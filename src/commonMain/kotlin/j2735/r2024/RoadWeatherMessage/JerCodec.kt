@@ -248,10 +248,10 @@ object JerCodec {
         members["longitude"] = JsonPrimitive(longitude.value)
         members["location"] = JsonPrimitive(location.value)
         if (productTypePresent) {
-            members["productType"] = JsonPrimitive(productType.asn1Name)
+            members["productType"] = JsonPrimitive(JerRuntime.known(productType).asn1Name)
         }
         if (formPresent) {
-            members["form"] = JsonPrimitive(form.asn1Name)
+            members["form"] = JsonPrimitive(JerRuntime.known(form).asn1Name)
         }
         if (percentagePresent) {
             members["percentage"] = JsonPrimitive(percentage.value)
@@ -294,7 +294,7 @@ object JerCodec {
     }
 
     fun encodeNTCIPEssPaveTreatProductType(value: NTCIPEssPaveTreatProductType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNTCIPEssPaveTreatProductForm(json: JsonElement): NTCIPEssPaveTreatProductForm {
@@ -302,7 +302,7 @@ object JerCodec {
     }
 
     fun encodeNTCIPEssPaveTreatProductForm(value: NTCIPEssPaveTreatProductForm): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNTCIPEssPercentProductMix(json: JsonElement): NTCIPEssPercentProductMix {
@@ -724,7 +724,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["relHumidity"] = JsonPrimitive(relHumidity.value)
         if (sourcePresent) {
-            members["source"] = JsonPrimitive(source.asn1Name)
+            members["source"] = JsonPrimitive(JerRuntime.known(source).asn1Name)
         }
         return JsonObject(members)
     }
@@ -764,7 +764,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["dewTemp"] = JsonPrimitive(dewTemp.value)
         if (sourcePresent) {
-            members["source"] = JsonPrimitive(source.asn1Name)
+            members["source"] = JsonPrimitive(JerRuntime.known(source).asn1Name)
         }
         if (measurementStdDevPresent) {
             members["measurementStdDev"] = JsonPrimitive(measurementStdDev.value)
@@ -832,7 +832,7 @@ object JerCodec {
             members["tempStdDev"] = JsonPrimitive(tempStdDev.value)
         }
         if (conditionPresent) {
-            members["condition"] = JsonPrimitive(condition.asn1Name)
+            members["condition"] = JsonPrimitive(JerRuntime.known(condition).asn1Name)
         }
         if (moistureDepthPresent) {
             members["moistureDepth"] = JsonPrimitive(moistureDepth.value)
@@ -857,7 +857,7 @@ object JerCodec {
     }
 
     fun encodeNTCIPPavementSensorSurfaceCondition(value: NTCIPPavementSensorSurfaceCondition): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNTCIPEssSurfaceIceOrWaterDepth(json: JsonElement): NTCIPEssSurfaceIceOrWaterDepth {
@@ -901,7 +901,7 @@ object JerCodec {
     fun encodeNtcipVisibilitySituation(value: NtcipVisibilitySituation): JsonElement {
         val situation = value.situation
         val members = LinkedHashMap<String, JsonElement>()
-        members["situation"] = JsonPrimitive(situation.asn1Name)
+        members["situation"] = JsonPrimitive(JerRuntime.known(situation).asn1Name)
         return JsonObject(members)
     }
 
@@ -910,7 +910,7 @@ object JerCodec {
     }
 
     fun encodeNTCIPEssVisibilitySituation(value: NTCIPEssVisibilitySituation): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNtcipCloudSituation(json: JsonElement): NtcipCloudSituation {
@@ -946,7 +946,7 @@ object JerCodec {
     fun encodeNtcipPrecipitation(value: NtcipPrecipitation): JsonElement {
         val precipitation = value.precipitation
         val members = LinkedHashMap<String, JsonElement>()
-        members["precipitation"] = JsonPrimitive(precipitation.asn1Name)
+        members["precipitation"] = JsonPrimitive(JerRuntime.known(precipitation).asn1Name)
         return JsonObject(members)
     }
 
@@ -956,7 +956,7 @@ object JerCodec {
     }
 
     fun encodeNTCIPPrecipitationSensorPrecipSituation(value: NTCIPPrecipitationSensorPrecipSituation): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeNtcipSolarRadiation(json: JsonElement): NtcipSolarRadiation {
@@ -1031,6 +1031,6 @@ object JerCodec {
     }
 
     fun encodeDataSourceInfo(value: DataSourceInfo): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 }

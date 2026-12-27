@@ -47,7 +47,7 @@ object UperCodec {
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.FIVEORLESSAXLEMULTITRAILER,
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.SIXAXLEMULTITRAILER,
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.SEVENORMOREAXLEMULTITRAILER)
-    private val VehicleTypes_ADDITIONS = emptyList<j2735.r2024.TollAdvertisementMessage.VehicleTypes>()
+    private val VehicleTypes_ADDITIONS = listOf(j2735.r2024.TollAdvertisementMessage.VehicleTypes._UNKNOWN)
     private val VehicleTypes_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BOUNDS_6 = Bounds(2L, 5L, true)
     private val BOUNDS_7 = Bounds(1L, 2048L, false)
@@ -55,7 +55,7 @@ object UperCodec {
             listOf(VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits.POUNDS,
             VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits.KILOGRAMS)
     private val VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_ADDITIONS =
-            emptyList<VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits>()
+            listOf(VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits._UNKNOWN)
     private val BOUNDS_8 = Bounds(1L, 10L, true)
     private val BOUNDS_9 = Bounds(0L, 16777215L, false)
     private val VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS = intArrayOf(0, 1)
@@ -294,7 +294,8 @@ object UperCodec {
         if (vehTypePresent) {
             if (vehType.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[vehType.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        VehicleTypes_NUMBERS[UperRuntime.known(vehType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(VehicleTypes_NUMBERS[vehType.ordinal].toLong(), 4)
@@ -363,8 +364,8 @@ object UperCodec {
         UperRuntime.appendInteger(bits, vehTotalWeight, BOUNDS_9, "VehicleAxlesAndWeightInfo.IntegerVehTotalWeight")
         if (vehWeightUnits.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[vehWeightUnits.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[
+                    UperRuntime.known(vehWeightUnits).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[vehWeightUnits.ordinal].toLong(), 1)
@@ -409,8 +410,8 @@ object UperCodec {
             value: VehicleAxlesAndWeightInfo.EnumeratedVehWeightUnits) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[
+                    UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleAxlesAndWeightInfo_EnumeratedVehWeightUnits_NUMBERS[value.ordinal].toLong(), 1)

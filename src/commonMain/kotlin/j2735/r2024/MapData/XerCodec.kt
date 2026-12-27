@@ -28,6 +28,38 @@ import asn1kmp.runtime.XmlElement
 object XerCodec {
 
     private val LayerType_ITEMS = LayerType.entries
+    private val AllowedManeuvers_NAMES = mapOf("maneuverStraightAllowed" to 0, "maneuverLeftAllowed" to 1,
+            "maneuverRightAllowed" to 2, "maneuverUTurnAllowed" to 3, "maneuverLeftTurnOnRedAllowed" to 4,
+            "maneuverRightTurnOnRedAllowed" to 5, "maneuverLaneChangeAllowed" to 6, "maneuverNoStoppingAllowed" to 7,
+            "yieldAllwaysRequired" to 8, "goWithHalt" to 9, "caution" to 10, "reserved1" to 11)
+    private val LaneDirection_NAMES = mapOf("ingressPath" to 0, "egressPath" to 1)
+    private val LaneSharing_NAMES = mapOf("overlappingLaneDescriptionProvided" to 0,
+            "multipleLanesTreatedAsOneLane" to 1, "otherNonMotorizedTrafficTypes" to 2,
+            "individualMotorizedVehicleTraffic" to 3, "busVehicleTraffic" to 4, "taxiVehicleTraffic" to 5,
+            "pedestriansTraffic" to 6, "cyclistVehicleTraffic" to 7, "trackedVehicleTraffic" to 8, "reserved" to 9)
+    private val LaneAttributesVehicle_NAMES = mapOf("isVehicleRevocableLane" to 0, "isVehicleFlyOverLane" to 1,
+            "hovLaneUseOnly" to 2, "restrictedToBusUse" to 3, "restrictedToTaxiUse" to 4,
+            "restrictedFromPublicUse" to 5, "hasIRbeaconCoverage" to 6, "permissionOnRequest" to 7)
+    private val LaneAttributesCrosswalk_NAMES =
+            mapOf("crosswalkRevocableLane" to 0, "bicyleUseAllowed" to 1, "isXwalkFlyOverLane" to 2,
+            "fixedCycleTime" to 3, "biDirectionalCycleTimes" to 4, "hasPushToWalkButton" to 5, "audioSupport" to 6,
+            "rfSignalRequestPresent" to 7, "unsignalizedSegmentsPresent" to 8)
+    private val LaneAttributesBike_NAMES = mapOf("bikeRevocableLane" to 0, "pedestrianUseAllowed" to 1,
+            "isBikeFlyOverLane" to 2, "fixedCycleTime" to 3, "biDirectionalCycleTimes" to 4, "isolatedByBarrier" to 5,
+            "unsignalizedSegmentsPresent" to 6)
+    private val LaneAttributesSidewalk_NAMES = mapOf("sidewalk-RevocableLane" to 0, "bicyleUseAllowed" to 1,
+            "isSidewalkFlyOverLane" to 2, "walkBikes" to 3)
+    private val LaneAttributesBarrier_NAMES = mapOf("median-RevocableLane" to 0, "median" to 1, "whiteLineHashing" to 2,
+            "stripedLines" to 3, "doubleStripedLines" to 4, "trafficCones" to 5, "constructionBarrier" to 6,
+            "trafficChannels" to 7, "lowCurbs" to 8, "highCurbs" to 9)
+    private val LaneAttributesStriping_NAMES = mapOf("stripeToConnectingLanesRevocableLane" to 0,
+            "stripeDrawOnLeft" to 1, "stripeDrawOnRight" to 2, "stripeToConnectingLanesLeft" to 3,
+            "stripeToConnectingLanesRight" to 4, "stripeToConnectingLanesAhead" to 5)
+    private val LaneAttributesTrackedVehicle_NAMES = mapOf("spec-RevocableLane" to 0, "spec-commuterRailRoadTrack" to 1,
+            "spec-lightRailRoadTrack" to 2, "spec-heavyRailRoadTrack" to 3, "spec-otherRailType" to 4)
+    private val LaneAttributesParking_NAMES =
+            mapOf("parkingRevocableLane" to 0, "parallelParkingInUse" to 1, "headInParkingInUse" to 2,
+            "doNotParkZone" to 3, "parkingForBusUse" to 4, "parkingForTaxiUse" to 5, "noPublicParkingUse" to 6)
     private val RestrictionAppliesTo_ITEMS = RestrictionAppliesTo.entries
 
     fun decodeMapData(xml: XmlElement): MapData {
@@ -149,7 +181,8 @@ object XerCodec {
         var maneuver: AllowedManeuvers? = null
         val maneuverXml = members["maneuver"]
         if (maneuverXml != null) {
-            maneuver = AllowedManeuvers(XerRuntime.bitString(maneuverXml, 12, "AllowedManeuvers"))
+            maneuver =
+                    AllowedManeuvers(XerRuntime.bitString(maneuverXml, AllowedManeuvers_NAMES, 12, "AllowedManeuvers"))
         }
         return ConnectingLane(lane = lane, maneuver = maneuver)
     }
@@ -313,7 +346,8 @@ object XerCodec {
         var maneuvers: AllowedManeuvers? = null
         val maneuversXml = members["maneuvers"]
         if (maneuversXml != null) {
-            maneuvers = AllowedManeuvers(XerRuntime.bitString(maneuversXml, 12, "AllowedManeuvers"))
+            maneuvers =
+                    AllowedManeuvers(XerRuntime.bitString(maneuversXml, AllowedManeuvers_NAMES, 12, "AllowedManeuvers"))
         }
         val nodeListXml = XerRuntime.required(members, "nodeList", xml, "GenericLane")
         val nodeList = j2735.r2024.Common.XerCodec.decodeNodeListXY(nodeListXml)
@@ -523,9 +557,10 @@ object XerCodec {
     fun decodeLaneAttributes(xml: XmlElement): LaneAttributes {
         val members = XerRuntime.members(xml, "LaneAttributes")
         val directionalUseXml = XerRuntime.required(members, "directionalUse", xml, "LaneAttributes")
-        val directionalUse = LaneDirection(XerRuntime.bitString(directionalUseXml, 2, "LaneDirection"))
+        val directionalUse =
+                LaneDirection(XerRuntime.bitString(directionalUseXml, LaneDirection_NAMES, 2, "LaneDirection"))
         val sharedWithXml = XerRuntime.required(members, "sharedWith", xml, "LaneAttributes")
-        val sharedWith = LaneSharing(XerRuntime.bitString(sharedWithXml, 10, "LaneSharing"))
+        val sharedWith = LaneSharing(XerRuntime.bitString(sharedWithXml, LaneSharing_NAMES, 10, "LaneSharing"))
         val laneTypeXml = XerRuntime.required(members, "laneType", xml, "LaneAttributes")
         val laneType = decodeLaneTypeAttributes(laneTypeXml)
         var regional: LaneAttributes_RegionalExtension? = null
@@ -574,29 +609,29 @@ object XerCodec {
         val member = XerRuntime.single(xml, "LaneTypeAttributes")
         val name = member.name
         if (name == "vehicle") {
-            value = LaneTypeAttributes.Vehicle(
-                    LaneAttributesVehicle(XerRuntime.bitString(member, 8, "LaneAttributesVehicle")))
+            value = LaneTypeAttributes.Vehicle(LaneAttributesVehicle(
+                    XerRuntime.bitString(member, LaneAttributesVehicle_NAMES, 8, "LaneAttributesVehicle")))
         } else if (name == "crosswalk") {
-            value = LaneTypeAttributes.Crosswalk(
-                    LaneAttributesCrosswalk(XerRuntime.bitString(member, 16, "LaneAttributesCrosswalk")))
+            value = LaneTypeAttributes.Crosswalk(LaneAttributesCrosswalk(
+                    XerRuntime.bitString(member, LaneAttributesCrosswalk_NAMES, 16, "LaneAttributesCrosswalk")))
         } else if (name == "bikeLane") {
-            value = LaneTypeAttributes.BikeLane(
-                    LaneAttributesBike(XerRuntime.bitString(member, 16, "LaneAttributesBike")))
+            value = LaneTypeAttributes.BikeLane(LaneAttributesBike(
+                    XerRuntime.bitString(member, LaneAttributesBike_NAMES, 16, "LaneAttributesBike")))
         } else if (name == "sidewalk") {
-            value = LaneTypeAttributes.Sidewalk(
-                    LaneAttributesSidewalk(XerRuntime.bitString(member, 16, "LaneAttributesSidewalk")))
+            value = LaneTypeAttributes.Sidewalk(LaneAttributesSidewalk(
+                    XerRuntime.bitString(member, LaneAttributesSidewalk_NAMES, 16, "LaneAttributesSidewalk")))
         } else if (name == "median") {
-            value = LaneTypeAttributes.Median(
-                    LaneAttributesBarrier(XerRuntime.bitString(member, 16, "LaneAttributesBarrier")))
+            value = LaneTypeAttributes.Median(LaneAttributesBarrier(
+                    XerRuntime.bitString(member, LaneAttributesBarrier_NAMES, 16, "LaneAttributesBarrier")))
         } else if (name == "striping") {
-            value = LaneTypeAttributes.Striping(
-                    LaneAttributesStriping(XerRuntime.bitString(member, 16, "LaneAttributesStriping")))
+            value = LaneTypeAttributes.Striping(LaneAttributesStriping(
+                    XerRuntime.bitString(member, LaneAttributesStriping_NAMES, 16, "LaneAttributesStriping")))
         } else if (name == "trackedVehicle") {
-            value = LaneTypeAttributes.TrackedVehicle(
-                    LaneAttributesTrackedVehicle(XerRuntime.bitString(member, 16, "LaneAttributesTrackedVehicle")))
+            value = LaneTypeAttributes.TrackedVehicle(LaneAttributesTrackedVehicle(XerRuntime.bitString(member,
+                    LaneAttributesTrackedVehicle_NAMES, 16, "LaneAttributesTrackedVehicle")))
         } else if (name == "parking") {
-            value = LaneTypeAttributes.Parking(
-                    LaneAttributesParking(XerRuntime.bitString(member, 16, "LaneAttributesParking")))
+            value = LaneTypeAttributes.Parking(LaneAttributesParking(
+                    XerRuntime.bitString(member, LaneAttributesParking_NAMES, 16, "LaneAttributesParking")))
         } else {
             value = LaneTypeAttributes.Unknown
         }
@@ -895,7 +930,7 @@ object XerCodec {
     }
 
     fun decodeAllowedManeuvers(xml: XmlElement): AllowedManeuvers {
-        return AllowedManeuvers(XerRuntime.bitString(xml, 12, "AllowedManeuvers"))
+        return AllowedManeuvers(XerRuntime.bitString(xml, AllowedManeuvers_NAMES, 12, "AllowedManeuvers"))
     }
 
     fun encodeAllowedManeuvers(value: AllowedManeuvers, name: String): XmlElement {
@@ -903,7 +938,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesBarrier(xml: XmlElement): LaneAttributesBarrier {
-        return LaneAttributesBarrier(XerRuntime.bitString(xml, 16, "LaneAttributesBarrier"))
+        return LaneAttributesBarrier(
+                XerRuntime.bitString(xml, LaneAttributesBarrier_NAMES, 16, "LaneAttributesBarrier"))
     }
 
     fun encodeLaneAttributesBarrier(value: LaneAttributesBarrier, name: String): XmlElement {
@@ -911,7 +947,7 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesBike(xml: XmlElement): LaneAttributesBike {
-        return LaneAttributesBike(XerRuntime.bitString(xml, 16, "LaneAttributesBike"))
+        return LaneAttributesBike(XerRuntime.bitString(xml, LaneAttributesBike_NAMES, 16, "LaneAttributesBike"))
     }
 
     fun encodeLaneAttributesBike(value: LaneAttributesBike, name: String): XmlElement {
@@ -919,7 +955,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesCrosswalk(xml: XmlElement): LaneAttributesCrosswalk {
-        return LaneAttributesCrosswalk(XerRuntime.bitString(xml, 16, "LaneAttributesCrosswalk"))
+        return LaneAttributesCrosswalk(
+                XerRuntime.bitString(xml, LaneAttributesCrosswalk_NAMES, 16, "LaneAttributesCrosswalk"))
     }
 
     fun encodeLaneAttributesCrosswalk(value: LaneAttributesCrosswalk, name: String): XmlElement {
@@ -927,7 +964,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesParking(xml: XmlElement): LaneAttributesParking {
-        return LaneAttributesParking(XerRuntime.bitString(xml, 16, "LaneAttributesParking"))
+        return LaneAttributesParking(
+                XerRuntime.bitString(xml, LaneAttributesParking_NAMES, 16, "LaneAttributesParking"))
     }
 
     fun encodeLaneAttributesParking(value: LaneAttributesParking, name: String): XmlElement {
@@ -935,7 +973,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesSidewalk(xml: XmlElement): LaneAttributesSidewalk {
-        return LaneAttributesSidewalk(XerRuntime.bitString(xml, 16, "LaneAttributesSidewalk"))
+        return LaneAttributesSidewalk(
+                XerRuntime.bitString(xml, LaneAttributesSidewalk_NAMES, 16, "LaneAttributesSidewalk"))
     }
 
     fun encodeLaneAttributesSidewalk(value: LaneAttributesSidewalk, name: String): XmlElement {
@@ -943,7 +982,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesStriping(xml: XmlElement): LaneAttributesStriping {
-        return LaneAttributesStriping(XerRuntime.bitString(xml, 16, "LaneAttributesStriping"))
+        return LaneAttributesStriping(
+                XerRuntime.bitString(xml, LaneAttributesStriping_NAMES, 16, "LaneAttributesStriping"))
     }
 
     fun encodeLaneAttributesStriping(value: LaneAttributesStriping, name: String): XmlElement {
@@ -951,7 +991,8 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesTrackedVehicle(xml: XmlElement): LaneAttributesTrackedVehicle {
-        return LaneAttributesTrackedVehicle(XerRuntime.bitString(xml, 16, "LaneAttributesTrackedVehicle"))
+        return LaneAttributesTrackedVehicle(
+                XerRuntime.bitString(xml, LaneAttributesTrackedVehicle_NAMES, 16, "LaneAttributesTrackedVehicle"))
     }
 
     fun encodeLaneAttributesTrackedVehicle(value: LaneAttributesTrackedVehicle, name: String): XmlElement {
@@ -959,7 +1000,7 @@ object XerCodec {
     }
 
     fun decodeLaneAttributesVehicle(xml: XmlElement): LaneAttributesVehicle {
-        return LaneAttributesVehicle(XerRuntime.bitString(xml, 8, "LaneAttributesVehicle"))
+        return LaneAttributesVehicle(XerRuntime.bitString(xml, LaneAttributesVehicle_NAMES, 8, "LaneAttributesVehicle"))
     }
 
     fun encodeLaneAttributesVehicle(value: LaneAttributesVehicle, name: String): XmlElement {
@@ -967,7 +1008,7 @@ object XerCodec {
     }
 
     fun decodeLaneDirection(xml: XmlElement): LaneDirection {
-        return LaneDirection(XerRuntime.bitString(xml, 2, "LaneDirection"))
+        return LaneDirection(XerRuntime.bitString(xml, LaneDirection_NAMES, 2, "LaneDirection"))
     }
 
     fun encodeLaneDirection(value: LaneDirection, name: String): XmlElement {
@@ -975,7 +1016,7 @@ object XerCodec {
     }
 
     fun decodeLaneSharing(xml: XmlElement): LaneSharing {
-        return LaneSharing(XerRuntime.bitString(xml, 10, "LaneSharing"))
+        return LaneSharing(XerRuntime.bitString(xml, LaneSharing_NAMES, 10, "LaneSharing"))
     }
 
     fun encodeLaneSharing(value: LaneSharing, name: String): XmlElement {

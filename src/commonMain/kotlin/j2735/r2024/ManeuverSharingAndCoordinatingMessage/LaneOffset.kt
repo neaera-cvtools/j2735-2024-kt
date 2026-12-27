@@ -40,7 +40,10 @@ enum class LaneOffset(
     SECONDLEFTLANE("secondLeftLane", 3),
     SECONDRIGHTLANE("secondRightLane", 4),
     THIRDLEFTLANE("thirdLeftLane", 5),
-    THIRDRIGHTLANE("thirdRightLane", 6);
+    THIRDRIGHTLANE("thirdRightLane", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "LaneOffset"
     override fun asn1Valid(strict: Boolean): Boolean = true

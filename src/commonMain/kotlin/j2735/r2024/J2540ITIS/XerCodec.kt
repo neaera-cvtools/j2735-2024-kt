@@ -27,9 +27,1518 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val AccidentsAndIncidents_NAMES = mapOf("accident" to 513L, "serious-accident" to 514L,
+            "injury-accident" to 515L, "minor-accident" to 516L, "multi-vehicle-accident" to 517L,
+            "numerous-accidents" to 518L, "accident-involving-a-bicycle" to 519L, "accident-involving-a-bus" to 520L,
+            "accident-involving-a-motorcycle" to 521L, "accident-involving-a-pedestrian" to 522L,
+            "accident-involving-a-train" to 523L, "accident-involving-a-truck" to 524L,
+            "accident-involving-a-semi-trailer" to 562L, "accident-involving-hazardous-materials" to 525L,
+            "earlier-accident" to 526L, "medical-emergency" to 527L, "secondary-accident" to 528L,
+            "rescue-and-recovery-work-REMOVED" to 529L, "accident-investigation-work" to 530L, "incident" to 531L,
+            "stalled-vehicle" to 532L, "abandoned-vehicle" to 533L, "disabled-vehicle" to 534L,
+            "disabled-truck" to 535L, "disabled-semi-trailer" to 536L, "disabled-bus" to 537L, "disabled-train" to 538L,
+            "vehicle-spun-out" to 539L, "vehicle-on-fire" to 540L, "vehicle-in-water" to 541L,
+            "vehicles-slowing-to-look-at-accident" to 542L, "jackknifed-semi-trailer" to 543L,
+            "jackknifed-trailer-home" to 544L, "jackknifed-trailer" to 545L,
+            "spillage-occurring-from-moving-vehicle" to 546L, "acid-spill" to 547L, "chemical-spill" to 548L,
+            "fuel-spill" to 549L, "hazardous-materials-spill" to 550L, "oil-spill" to 551L, "spilled-load" to 552L,
+            "toxic-spill" to 553L, "overturned-vehicle" to 554L, "overturned-truck" to 555L,
+            "overturned-semi-trailer" to 556L, "overturned-bus" to 557L, "derailed-train" to 558L,
+            "stuck-vehicle" to 559L, "truck-stuck-under-bridge" to 560L, "bus-stuck-under-bridge" to 561L,
+            "accident-cleared" to 638L, "incident-cleared" to 639L)
+    private val AlternateRoute_NAMES = mapOf("detour-where-possible" to 8449L, "no-detour-available" to 8450L,
+            "follow-signs" to 8451L, "follow-detour-signs" to 8452L, "follow-special-detour-markers" to 8453L,
+            "do-not-follow-detour-signs" to 8454L, "detour-in-operation" to 8455L, "follow-local-detour" to 8456L,
+            "compulsory-detour-in-operation" to 8457L, "no-suitable-detour-available" to 8458L,
+            "detour-is-no-longer-recommended" to 8459L, "local-drivers-are-recommended-to-avoid-the-area" to 8460L,
+            "trucks-are-recommended-to-avoid-the-area" to 8461L, "consider-alternate-route" to 8462L,
+            "consider-alternate-parking" to 8463L, "consider-alternate-destination" to 8464L,
+            "consider-alternate-area" to 8465L, "snow-route" to 8466L, "emergency-snow-route" to 8467L,
+            "evacuation-route" to 8468L, "truck-route" to 8469L, "hazardous-materials-route" to 8470L,
+            "detour" to 8471L)
+    private val AssetStatus_NAMES = mapOf("unknown-status" to 10240L, "ready-for-use" to 10241L,
+            "working-normally" to 10242L, "working-autonomously" to 10243L, "working-incorrectly" to 10244L,
+            "not-working" to 10245L, "normal-maintenance" to 10246L, "in-route-to-use" to 10247L,
+            "returning-from-use" to 10248L, "out-of-service" to 10249L, "off-duty" to 10250L, "on-patrol" to 10251L,
+            "on-call" to 10252L, "on-break" to 10253L, "mandatory-time-off" to 10254L, "low-on-fuel" to 10255L,
+            "low-on-water" to 10256L, "low-charge" to 10257L, "missing" to 10258L)
+    private val Closures_NAMES = mapOf("closed-to-traffic" to 769L, "closed" to 770L, "closed-ahead" to 771L,
+            "closed-intermittently" to 772L, "closed-for-repairs" to 773L, "closed-for-the-season" to 774L,
+            "blocked" to 775L, "blocked-ahead" to 776L, "reduced-to-one-lane" to 777L, "reduced-to-two-lanes" to 778L,
+            "reduced-to-three-lanes" to 779L, "collapse" to 780L, "out" to 781L, "open-to-traffic" to 891L,
+            "open" to 892L, "reopened-to-traffic" to 893L, "clearing" to 894L, "cleared-from-road" to 895L)
+    private val DelayStatusCancellation_NAMES =
+            mapOf("delays" to 1537L, "short-delays" to 1538L, "long-delays" to 1539L, "very-long-delays" to 1540L,
+            "delays-of-uncertain-duration" to 1541L, "delayed-until-further-notice" to 1542L, "busy" to 1543L,
+            "very-busy" to 1544L, "crowded" to 1545L, "overcrowded" to 1546L, "cancellations" to 1547L,
+            "route-canceled-and-no-replacement" to 1548L, "service-canceled" to 1549L, "service-suspended" to 1550L,
+            "service-withdrawn" to 1551L, "service-fully-booked" to 1552L, "all-services-fully-booked" to 1553L,
+            "next-departure" to 1554L, "next-arrival" to 1555L, "very-frequent-service" to 1556L,
+            "frequent-service" to 1557L, "fairly-frequent-service" to 1558L, "regular-service" to 1559L,
+            "irregular-service" to 1560L, "not-operating" to 1561L, "system-busy" to 1562L, "system-very-busy" to 1563L,
+            "system-crowded" to 1564L, "system-overcrowded" to 1565L, "deleted-travel-time" to 1566L,
+            "headway" to 1567L, "extra-services-in-operation" to 1568L, "delays-clearing" to 1660L,
+            "delays-cleared" to 1661L, "normal-services-resumed" to 1662L, "operating" to 1663L)
+    private val DeviceStatus_NAMES =
+            mapOf("lane-control-signs-not-working" to 2305L, "lane-control-signs-working-incorrectly" to 2306L,
+            "lane-control-signs-operating" to 2307L, "variable-message-signs-not-working" to 2308L,
+            "variable-message-signs-working-incorrectly" to 2309L, "variable-message-signs-operating" to 2310L,
+            "emergency-telephones-not-working" to 2311L, "emergency-telephone-number-not-working" to 2312L,
+            "traffic-lights-not-working" to 2313L, "traffic-lights-working-incorrectly" to 2314L,
+            "ramp-control-signals-not-working" to 2315L, "ramp-control-signals-working-incorrectly" to 2316L,
+            "temporary-traffic-lights-not-working" to 2317L, "temporary-traffic-lights-working-incorrectly" to 2318L,
+            "traffic-signal-control-computer-not-working" to 2319L, "traffic-signal-timings-changed" to 2320L,
+            "overheight-warning-system-triggered" to 2321L, "equipment-failure" to 2322L,
+            "railroad-crossing-equipment-failure" to 2323L, "tunnel-ventilation-not-working" to 2324L,
+            "power-failure" to 2325L, "widespread-power-outages" to 2326L, "technical-problems" to 2327L,
+            "sign-down" to 2328L, "lines-in-road-faded" to 2329L, "damaged-light-standard" to 2330L,
+            "traffic-signal-stuck-on-flash" to 2331L, "guide-rail" to 2332L, "fencing" to 2333L,
+            "light-standard-hanging-by-wires" to 2334L, "call-box" to 2335L, "signal-cabinet" to 2336L,
+            "detector" to 2337L, "improper-use-of-State-vehicle-or-equipment" to 2338L, "bulb-out" to 2339L,
+            "not-yet-operational" to 2340L, "not-yet-installed" to 2341L, "electronic-signs-repaired" to 2428L,
+            "emergency-call-facilities-restored" to 2429L, "traffic-signals-repaired" to 2430L,
+            "railroad-crossing-equipment-now-working-normally" to 2431L)
+    private val Disasters_NAMES = mapOf("flash-flood" to 3073L, "major-flood" to 3074L, "reservoir-failure" to 3075L,
+            "levee-failure" to 3076L, "tsunami" to 3077L, "tidal-wave" to 3078L, "volcanic-eruption" to 3079L,
+            "ash-fall" to 3080L, "lava-flow" to 3081L, "serious-fire" to 3082L, "forest-fire" to 3083L,
+            "wildfire" to 3084L, "building-fire" to 3085L, "brush-fire" to 3086L, "grass-fire" to 3087L,
+            "fire-danger-extreme" to 3088L, "fire-danger-very-high" to 3089L, "fire-danger-high" to 3090L,
+            "fire-danger-medium" to 3091L, "fire-danger-low" to 3092L, "earthquake-damage" to 3093L,
+            "air-crash" to 3094L, "rail-crash" to 3095L, "toxic-release" to 3096L, "toxic-leak" to 3097L,
+            "radioactive-release" to 3098L, "radiation-hazard" to 3099L, "reactor-leakage" to 3100L,
+            "explosion" to 3101L, "major-hazardous-materials-fire" to 3102L,
+            "major-hazardous-materials-release" to 3103L, "disaster-cleared" to 3199L)
+    private val Disturbances_NAMES = mapOf("assault" to 3329L, "crime" to 3330L, "robbery" to 3331L,
+            "fare-dispute" to 3332L, "shooting" to 3333L, "gunfire-on-roadway" to 3334L, "suicide" to 3335L,
+            "fight" to 3336L, "gang-fight" to 3337L, "person-harassment" to 3338L, "person-injured" to 3339L,
+            "sick-customer" to 3363L, "unruly-passenger" to 3340L, "person-intoxicated" to 3341L,
+            "crowd-control-problem" to 3342L, "demonstration" to 3343L, "march" to 3344L, "public-disturbance" to 3345L,
+            "riot" to 3346L, "civil-unrest" to 3347L, "civil-emergency" to 3348L, "strike" to 3349L,
+            "public-transit-strike" to 3350L, "stampede" to 3351L, "teargas-used" to 3352L, "security-alert" to 3353L,
+            "security-incident" to 3354L, "checkpoint" to 3355L, "bomb-alert" to 3356L, "terrorist-incident" to 3357L,
+            "high-velocity-shell-fire" to 3358L, "explosives-in-use" to 3359L, "air-raid" to 3360L,
+            "weapons-of-mass-destruction-threat" to 3361L, "military-operations" to 3362L,
+            "security-problem-cleared" to 3454L, "traffic-disturbance-cleared" to 3455L)
+    private val GenericLocations_NAMES = GenericLocations_NAMES_PART()
+    private fun GenericLocations_NAMES_PART() =
+            mapOf("on-bridges" to 7937L, "in-tunnels" to 7938L, "entering-or-leaving-tunnels" to 7939L,
+            "on-ramps" to 7940L, "in-road-construction-area" to 7941L, "around-a-curve" to 7942L, "on-curve" to 8026L,
+            "on-tracks" to 8009L, "in-street" to 8025L, "shoulder" to 8027L, "on-minor-roads" to 7943L,
+            "in-the-opposing-lanes" to 7944L, "adjacent-to-roadway" to 7945L, "across-tracks" to 8024L,
+            "on-bend" to 7946L, "intersection" to 8032L, "entire-intersection" to 7947L, "in-the-median" to 7948L,
+            "moved-to-side-of-road" to 7949L, "moved-to-shoulder" to 7950L, "on-the-roadway" to 7951L, "dip" to 8010L,
+            "traffic-circle" to 8011L, "crossover" to 8028L, "cross-road" to 8029L, "side-road" to 8030L, "to" to 8014L,
+            "by" to 8015L, "through" to 8016L, "area-of" to 8017L, "under" to 8018L, "over" to 8019L, "from" to 8020L,
+            "approaching" to 8021L, "entering-at" to 8022L, "exiting-at" to 8023L, "in-shaded-areas" to 7952L,
+            "in-low-lying-areas" to 7953L, "in-the-downtown-area" to 7954L, "in-the-inner-city-area" to 7955L,
+            "in-parts" to 7956L, "in-some-places" to 7957L, "in-the-ditch" to 7958L, "in-the-valley" to 7959L,
+            "on-hill-top" to 7960L, "near-the-foothills" to 7961L, "at-high-altitudes" to 7962L,
+            "near-the-lake" to 7963L, "near-the-shore" to 7964L, "nearby-basin" to 8008L,
+            "over-the-crest-of-a-hill" to 7965L, "other-than-on-the-roadway" to 7966L, "near-the-beach" to 7967L,
+            "near-beach-access-point" to 7968L, "mountain-pass" to 8006L, "lower-level" to 7969L,
+            "upper-level" to 7970L, "coast" to 8034L, "airport" to 7971L, "concourse" to 7972L, "gate" to 7973L,
+            "baggage-claim" to 7974L, "customs-point" to 7975L, "reservation-center" to 8007L, "station" to 7976L,
+            "platform" to 7977L, "dock" to 7978L, "depot" to 7979L, "ev-charging-point" to 7980L,
+            "information-welcome-point" to 7981L, "at-rest-area" to 7982L, "at-service-area" to 7983L,
+            "at-weigh-station" to 7984L, "roadside-park" to 8033L, "picnic-areas" to 7985L, "rest-area" to 7986L,
+            "service-stations" to 7987L, "toilets" to 7988L, "bus-stop" to 8031L, "park-and-ride-lot" to 8012L,
+            "on-the-right" to 7989L, "on-the-left" to 7990L, "in-the-center" to 7991L,
+            "in-the-opposite-direction" to 7992L, "cross-traffic" to 7993L, "northbound-traffic" to 7994L,
+            "eastbound-traffic" to 7995L, "southbound-traffic" to 7996L, "westbound-traffic" to 7997L, "north" to 7998L,
+            "south" to 7999L, "east" to 8000L, "west" to 8001L, "northeast" to 8002L, "northwest" to 8003L,
+            "southeast" to 8004L, "southwest" to 8005L)
+    private val IncidentResponseEquipment_NAMES = IncidentResponseEquipment_NAMES_PART()
+    private fun IncidentResponseEquipment_NAMES_PART() =
+            mapOf("ground-fire-suppression" to 9985L, "heavy-ground-equipment" to 9986L, "aircraft" to 9988L,
+            "marine-equipment" to 9989L, "support-equipment" to 9990L, "medical-rescue-unit" to 9991L, "other" to 9993L,
+            "ground-fire-suppression-other" to 9994L, "engine" to 9995L, "truck-or-aerial" to 9996L, "quint" to 9997L,
+            "tanker-pumper-combination" to 9998L, "brush-truck" to 10000L, "aircraft-rescue-firefighting" to 10001L,
+            "heavy-ground-equipment-other" to 10004L, "dozer-or-plow" to 10005L, "tractor" to 10006L,
+            "tanker-or-tender" to 10008L, "aircraft-other" to 10024L, "aircraft-fixed-wing-tanker" to 10025L,
+            "helitanker" to 10026L, "helicopter" to 10027L, "marine-equipment-other" to 10034L,
+            "fire-boat-with-pump" to 10035L, "boat-no-pump" to 10036L, "support-apparatus-other" to 10044L,
+            "breathing-apparatus-support" to 10045L, "light-and-air-unit" to 10046L,
+            "medical-rescue-unit-other" to 10054L, "rescue-unit" to 10055L, "urban-search-rescue-unit" to 10056L,
+            "high-angle-rescue" to 10057L, "crash-fire-rescue" to 10058L, "bLS-unit" to 10059L, "aLS-unit" to 10060L,
+            "mobile-command-post" to 10075L, "chief-officer-car" to 10076L, "hAZMAT-unit" to 10077L,
+            "type-i-hand-crew" to 10078L, "type-ii-hand-crew" to 10079L, "privately-owned-vehicle" to 10083L,
+            "other-apparatus-resource" to 10084L, "ambulance" to 10085L, "bomb-squad-van" to 10086L,
+            "combine-harvester" to 10087L, "construction-vehicle" to 10088L, "farm-tractor" to 10089L,
+            "grass-cutting-machines" to 10090L, "hAZMAT-containment-tow" to 10091L, "heavy-tow" to 10092L,
+            "light-tow" to 10094L, "flatbed-tow" to 10114L, "hedge-cutting-machines" to 10093L,
+            "mobile-crane" to 10095L, "refuse-collection-vehicle" to 10096L, "resurfacing-vehicle" to 10097L,
+            "road-sweeper" to 10098L, "survey-crews" to 10115L, "roadside-litter-collection-crews" to 10099L,
+            "salvage-vehicle" to 10100L, "sand-truck" to 10101L, "snowplow" to 10102L, "steam-roller" to 10103L,
+            "swat-team-van" to 10104L, "track-laying-vehicle" to 10105L, "unknown-vehicle" to 10106L,
+            "white-lining-vehicle" to 10107L, "dump-truck" to 10108L, "supervisor-vehicle" to 10109L,
+            "snow-blower" to 10110L, "rotary-snow-blower" to 10111L, "road-grader" to 10112L, "steam-truck" to 10113L)
+    private val IncidentResponseStatus_NAMES = mapOf("unconfirmed-report" to 2817L,
+            "initial-response-en-route" to 2818L, "follow-up-response-en-route" to 2819L,
+            "initial-response-on-scene" to 2820L, "follow-up-response-on-scene" to 2821L, "confirmed-report" to 2822L,
+            "scene-is-unsecured-at-this-time" to 2823L, "response-scene-secured" to 2824L,
+            "rescue-and-recovery-work-in-progress" to 2825L, "extraction-in-progress" to 2826L,
+            "clearance-work-in-progress" to 2827L, "body-removal-operations" to 2828L,
+            "fire-containment-contained" to 2829L, "fire-containment-not-contained" to 2830L, "event-cleared" to 2831L,
+            "traffic-clearing" to 2832L, "incident-closed" to 2833L)
+    private val SystemInformation_NAMES =
+            mapOf("information-available-on-radio" to 4353L, "information-available-on-TV" to 4354L,
+            "call-to-get-information" to 4355L, "information-available-via-Internet" to 4356L, "test-message" to 4357L,
+            "no-information-available" to 4358L, "null-description" to 4359L, "police-assistance" to 4361L,
+            "police-monitor-CB" to 4362L, "emergency-notification" to 4363L, "in-emergency-dial-911" to 4364L,
+            "travel-Info-call-511" to 4365L, "car-pool-information" to 4366L, "information-service-resumed" to 4478L,
+            "information-service-is-being-suspended" to 4360L, "message-canceled" to 4479L)
+    private val AdviceInstructionsMandatory_NAMES = mapOf("keep-to-the-right" to 7425L, "keep-to-the-left" to 7426L,
+            "use-right-lane" to 7427L, "use-left-lane" to 7428L, "stay-in-lane" to 7450L, "merge" to 7451L,
+            "heavy-vehicles-use-right-lane" to 7429L, "heavy-vehicles-use-left-lane" to 7430L,
+            "observe-signals" to 7431L, "observe-signs" to 7432L, "no-passing" to 7433L, "no-smoking" to 7434L,
+            "no-open-flames" to 7435L, "use-shoulder-as-lane" to 7436L, "do-not-drive-on-the-shoulder" to 7437L,
+            "allow-emergency-vehicles-to-pass" to 7438L, "clear-a-lane-for-emergency-vehicles" to 7439L,
+            "pull-over-to-the-edge-of-the-roadway" to 7440L, "wait-for-escort-vehicle" to 7441L,
+            "in-emergency-wait-for-police-patrol" to 7442L, "reduce-your-speed" to 7443L,
+            "observe-speed-limits" to 7444L, "check-point" to 7445L, "entry-requirements" to 7446L,
+            "insurance-requirements" to 7447L, "firearms-requirements" to 7448L, "pet-requirements" to 7449L,
+            "slower-traffic-keep-right" to 7452L, "keep-off" to 7453L, "evacuate-area-immediately" to 7454L,
+            "shoulder-travel-no-longer-allowed" to 7547L)
+    private val AdviceInstructionsRecommendations_NAMES =
+            mapOf("drive-carefully" to 7169L, "drive-with-extreme-caution" to 7170L, "approach-with-care" to 7171L,
+            "keep-your-distance" to 7172L, "increase-normal-following-distance" to 7173L, "test-your-brakes" to 7174L,
+            "cross-intersection-with-care" to 7175L, "pass-with-care" to 7176L, "pass" to 7200L,
+            "use-low-beam-headlights" to 7177L, "use-fog-lights" to 7178L, "use-hazard-warning-lights" to 7179L,
+            "do-not-leave-your-vehicle" to 7180L, "leave-your-vehicle-and-proceed-to-next-safe-place" to 7181L,
+            "turn-off-engine" to 7182L, "close-all-windows-turn-off-heater-air-conditioner-and-vents" to 7183L,
+            "turn-off-air-conditioner-to-prevent-engine-overheating" to 7184L,
+            "turn-off-mobile-phones-and-two-way-radios" to 7185L, "prepare-to-stop" to 7186L,
+            "be-prepared-to-stop" to 7201L, "stop-at-next-rest-area" to 7187L, "stop-at-next-safe-place" to 7188L,
+            "only-travel-if-absolutely-necessary" to 7189L, "drive-to-another-service-area" to 7190L,
+            "use-through-traffic-lanes" to 7191L, "use-local-traffic-lanes" to 7192L,
+            "use-left-hand-parallel-roadway" to 7193L, "use-right-hand-parallel-roadway" to 7194L,
+            "use-heavy-vehicle-lane" to 7195L, "observe-recommended-speed" to 7196L,
+            "signals-sequenced-for-speed" to 7202L, "maintain-top-safe-speed" to 7203L, "facing-traffic" to 7197L,
+            "push-button" to 7198L, "to-cross-street" to 7199L, "evacuate-area-voluntarily" to 7204L,
+            "shelter-in-place" to 7205L)
+    private val ITISgroups_NAMES = mapOf("trafficConditions" to 1L, "accidentsAndIncidents" to 2L, "closures" to 3L,
+            "roadwork" to 4L, "obstruction" to 5L, "delayStatusCancellation" to 6L, "unusualDriving" to 7L,
+            "mobileSituation" to 8L, "deviceStatus" to 9L, "restrictionClass" to 10L, "incidentResponseStatus" to 11L,
+            "disasters" to 12L, "disturbances" to 13L, "sportingEvents" to 14L, "specialEvents" to 15L,
+            "parkingInformation" to 16L, "systemInformation" to 17L, "weatherConditions" to 18L, "precipitation" to 19L,
+            "winds" to 20L, "visibilityAndAirQuality" to 21L, "temperature" to 22L, "pavementConditions" to 23L,
+            "winterDrivingRestrictions" to 24L, "winterDrivingIndex" to 25L, "suggestionAdvice" to 26L,
+            "warningAdvice" to 27L, "adviceInstructionsRecommendations" to 28L, "adviceInstructionsMandatory" to 29L,
+            "qualifiers" to 30L, "genericLocations" to 31L, "laneRoadway" to 32L, "alternateRoute" to 33L,
+            "units" to 34L, "transitMode" to 35L, "vehicleGroupAffected" to 36L, "travelerGroupAffected" to 37L,
+            "responderGroupAffected" to 38L, "incidentResponseEquipment" to 39L, "assetStatus" to 40L,
+            "roadsideAssets" to 41L, "transitOperations" to 42L, "objects" to 43L, "validManeuvers" to 44L,
+            "largeNumbers" to 45L, "namedObjects" to 46L, "recreationalObjectsAndActivities" to 47L,
+            "regulatoryAndWarningSigns" to 48L, "smallNumbers" to 49L, "states" to 50L, "structures" to 51L,
+            "streetSuffixes" to 52L, "mUTCDLocations" to 53L)
+    private val ITIScodes_NAMES = ITIScodes_NAMES_PART() + ITIScodes_NAMES_PART_2()
+    private fun ITIScodes_NAMES_PART() = mapOf("stopped-traffic" to 257L, "stop-and-go-traffic" to 258L,
+            "slow-traffic" to 259L, "heavy-traffic" to 260L, "traffic-building" to 261L, "long-queues" to 262L,
+            "traffic-congestion" to 263L, "traffic-lighter-than-normal" to 264L, "traffic-heavier-than-normal" to 265L,
+            "traffic-much-heavier-than-normal" to 266L, "current-speed" to 267L, "speed-limit" to 268L,
+            "travel-time" to 269L, "merging-traffic" to 272L, "contraflow" to 273L, "contraflow-canceled" to 378L,
+            "traffic-flowing-freely" to 379L, "traffic-easing" to 380L, "traffic-returned-to-normal" to 381L,
+            "no-problems-to-report" to 382L, "traffic-congestion-cleared" to 383L, "accident" to 513L,
+            "serious-accident" to 514L, "injury-accident" to 515L, "minor-accident" to 516L,
+            "multi-vehicle-accident" to 517L, "numerous-accidents" to 518L, "accident-involving-a-bicycle" to 519L,
+            "accident-involving-a-bus" to 520L, "accident-involving-a-motorcycle" to 521L,
+            "accident-involving-a-pedestrian" to 522L, "accident-involving-a-train" to 523L,
+            "accident-involving-a-truck" to 524L, "accident-involving-a-semi-trailer" to 562L,
+            "accident-involving-hazardous-materials" to 525L, "earlier-accident" to 526L, "medical-emergency" to 527L,
+            "secondary-accident" to 528L, "rescue-and-recovery-work-REMOVED" to 529L,
+            "accident-investigation-work" to 530L, "incident" to 531L, "stalled-vehicle" to 532L,
+            "abandoned-vehicle" to 533L, "disabled-vehicle" to 534L, "disabled-truck" to 535L,
+            "disabled-semi-trailer" to 536L, "disabled-bus" to 537L, "disabled-train" to 538L,
+            "vehicle-spun-out" to 539L, "vehicle-on-fire" to 540L, "vehicle-in-water" to 541L,
+            "vehicles-slowing-to-look-at-accident" to 542L, "jackknifed-semi-trailer" to 543L,
+            "jackknifed-trailer-home" to 544L, "jackknifed-trailer" to 545L,
+            "spillage-occurring-from-moving-vehicle" to 546L, "acid-spill" to 547L, "chemical-spill" to 548L,
+            "fuel-spill" to 549L, "hazardous-materials-spill" to 550L, "oil-spill" to 551L, "spilled-load" to 552L,
+            "toxic-spill" to 553L, "overturned-vehicle" to 554L, "overturned-truck" to 555L,
+            "overturned-semi-trailer" to 556L, "overturned-bus" to 557L, "derailed-train" to 558L,
+            "stuck-vehicle" to 559L, "truck-stuck-under-bridge" to 560L, "bus-stuck-under-bridge" to 561L,
+            "accident-cleared" to 638L, "incident-cleared" to 639L, "closed-to-traffic" to 769L, "closed" to 770L,
+            "closed-ahead" to 771L, "closed-intermittently" to 772L, "closed-for-repairs" to 773L,
+            "closed-for-the-season" to 774L, "blocked" to 775L, "blocked-ahead" to 776L, "reduced-to-one-lane" to 777L,
+            "reduced-to-two-lanes" to 778L, "reduced-to-three-lanes" to 779L, "collapse" to 780L, "out" to 781L,
+            "open-to-traffic" to 891L, "open" to 892L, "reopened-to-traffic" to 893L, "clearing" to 894L,
+            "cleared-from-road" to 895L, "road-construction" to 1025L, "major-road-construction" to 1026L,
+            "long-term-road-construction" to 1027L, "construction-work" to 1028L, "paving-operations" to 1029L,
+            "work-in-the-median" to 1030L, "road-reconstruction" to 1031L, "opposing-traffic" to 1032L,
+            "narrow-lanes" to 1033L, "construction-traffic-merging" to 1034L,
+            "single-line-traffic-alternating-directions" to 1035L, "road-maintenance-operations" to 1036L,
+            "road-marking-operations" to 1037L, "road-widening" to 1061L, "cracks" to 1052L, "crack-REMOVE" to 1058L,
+            "bumps" to 1053L, "drop-off" to 1059L, "storm-drain" to 1054L, "bridge-maintenance-operations" to 1038L,
+            "bridge-construction" to 1039L, "bridge-demolition-work" to 1040L, "seismic-retrofit" to 1060L,
+            "overgrown-grass" to 1055L, "overgrown-brushshrubs" to 1056L, "overgrown-trees" to 1057L,
+            "blasting" to 1041L, "avalanche-control-activities" to 1042L, "water-main-work" to 1043L,
+            "gas-main-work" to 1044L, "work-on-underground-cables" to 1045L, "work-on-underground-services" to 1046L,
+            "new-road-construction-layout" to 1047L, "new-road-layout" to 1048L, "temporary-lane-markings" to 1049L,
+            "temporary-traffic-lights" to 1050L, "emergency-maintenance" to 1051L, "utility-work" to 1062L,
+            "road-maintenance-cleared" to 1146L, "normal-road-layout-restored" to 1147L,
+            "road-work-clearance-in-progress" to 1148L, "road-construction-cleared" to 1149L,
+            "normal-traffic-lanes-restored" to 1150L, "road-work-cleared" to 1151L, "obstruction-on-roadway" to 1281L,
+            "object-on-roadway" to 1282L, "objects-falling-from-moving-vehicle" to 1283L, "debris-on-roadway" to 1284L,
+            "storm-damage" to 1285L, "people-on-roadway" to 1286L, "bicyclists-on-roadway" to 1287L,
+            "sightseers-obstructing-access" to 1288L, "large-numbers-of-visitors" to 1289L,
+            "animal-on-roadway" to 1290L, "large-animal-on-roadway" to 1291L, "herd-of-animals-on-roadway" to 1292L,
+            "animal-struck" to 1293L, "advertising-signs" to 1315L, "fallen-trees" to 1294L,
+            "over-turned-trees" to 1311L, "tree-limbs" to 1312L, "utility-pole-down" to 1314L,
+            "downed-power-lines" to 1295L, "downed-cables" to 1296L, "subsidence" to 1297L,
+            "road-surface-collapse" to 1298L, "frost-jacking" to 1317L, "frost-heave" to 1316L,
+            "pavement-buckled" to 1299L, "pothole" to 1300L, "flooding" to 1301L, "broken-water-main" to 1302L,
+            "collapsed-sewer" to 1303L, "wash-out" to 1319L, "washboard" to 1318L, "sewer-overflow" to 1304L,
+            "gas-leak" to 1305L, "snowmelt" to 1306L, "mudslide" to 1307L, "avalanche" to 1308L, "rockfall" to 1309L,
+            "landslide" to 1310L, "clearance-work" to 1406L, "obstruction-cleared" to 1407L, "delays" to 1537L,
+            "short-delays" to 1538L, "long-delays" to 1539L, "very-long-delays" to 1540L,
+            "delays-of-uncertain-duration" to 1541L, "delayed-until-further-notice" to 1542L, "busy" to 1543L,
+            "very-busy" to 1544L, "crowded" to 1545L, "overcrowded" to 1546L, "cancellations" to 1547L,
+            "route-canceled-and-no-replacement" to 1548L, "service-canceled" to 1549L, "service-suspended" to 1550L,
+            "service-withdrawn" to 1551L, "service-fully-booked" to 1552L, "all-services-fully-booked" to 1553L,
+            "next-departure" to 1554L, "next-arrival" to 1555L, "very-frequent-service" to 1556L,
+            "frequent-service" to 1557L, "fairly-frequent-service" to 1558L, "regular-service" to 1559L,
+            "irregular-service" to 1560L, "not-operating" to 1561L, "system-busy" to 1562L, "system-very-busy" to 1563L,
+            "system-crowded" to 1564L, "system-overcrowded" to 1565L, "deleted-travel-time" to 1566L,
+            "headway" to 1567L, "extra-services-in-operation" to 1568L, "delays-clearing" to 1660L,
+            "delays-cleared" to 1661L, "normal-services-resumed" to 1662L, "operating" to 1663L,
+            "vehicle-traveling-wrong-way" to 1793L, "reckless-driver" to 1794L,
+            "prohibited-vehicle-on-roadway" to 1795L, "emergency-vehicles-on-roadway" to 1796L,
+            "high-speed-emergency-vehicles" to 1797L, "high-speed-chase" to 1798L,
+            "dangerous-vehicle-warning-cleared" to 1918L, "emergency-vehicle-warning-cleared" to 1919L,
+            "abnormal-load" to 2049L, "wide-load" to 2050L, "long-load" to 2051L, "slow-vehicle" to 2052L,
+            "farm-equipment" to 2053L, "horse-drawn-vehicles" to 2054L, "overheight-load" to 2055L,
+            "overweight-load" to 2056L, "tracked-vehicle" to 2057L, "vehicle-carrying-hazardous-materials" to 2058L,
+            "slow-moving-maintenance-vehicle" to 2059L, "convoy" to 2060L, "military-convoy" to 2061L,
+            "refugee-convoy" to 2062L, "motorcade" to 2063L, "mobile-situation-repositioning" to 2064L,
+            "winter-maintenance-vehicles" to 2065L, "snowplows" to 2066L,
+            "slow-moving-maintenance-vehicle-warning-cleared" to 2172L, "exceptional-load-warning-cleared" to 2173L,
+            "hazardous-load-warning-cleared" to 2174L, "convoy-cleared" to 2175L,
+            "lane-control-signs-not-working" to 2305L, "lane-control-signs-working-incorrectly" to 2306L,
+            "lane-control-signs-operating" to 2307L, "variable-message-signs-not-working" to 2308L,
+            "variable-message-signs-working-incorrectly" to 2309L, "variable-message-signs-operating" to 2310L,
+            "emergency-telephones-not-working" to 2311L, "emergency-telephone-number-not-working" to 2312L,
+            "traffic-lights-not-working" to 2313L, "traffic-lights-working-incorrectly" to 2314L,
+            "ramp-control-signals-not-working" to 2315L, "ramp-control-signals-working-incorrectly" to 2316L,
+            "temporary-traffic-lights-not-working" to 2317L, "temporary-traffic-lights-working-incorrectly" to 2318L,
+            "traffic-signal-control-computer-not-working" to 2319L, "traffic-signal-timings-changed" to 2320L,
+            "overheight-warning-system-triggered" to 2321L, "equipment-failure" to 2322L,
+            "railroad-crossing-equipment-failure" to 2323L, "tunnel-ventilation-not-working" to 2324L,
+            "power-failure" to 2325L, "widespread-power-outages" to 2326L, "technical-problems" to 2327L,
+            "sign-down" to 2328L, "lines-in-road-faded" to 2329L, "damaged-light-standard" to 2330L,
+            "traffic-signal-stuck-on-flash" to 2331L, "guide-rail" to 2332L, "fencing" to 2333L,
+            "light-standard-hanging-by-wires" to 2334L, "call-box" to 2335L, "signal-cabinet" to 2336L,
+            "detector" to 2337L, "improper-use-of-State-vehicle-or-equipment" to 2338L, "bulb-out" to 2339L,
+            "not-yet-operational" to 2340L, "not-yet-installed" to 2341L, "electronic-signs-repaired" to 2428L,
+            "emergency-call-facilities-restored" to 2429L, "traffic-signals-repaired" to 2430L,
+            "railroad-crossing-equipment-now-working-normally" to 2431L, "restrictions" to 2561L,
+            "ramp-restrictions" to 2562L, "truck-restriction" to 2563L, "speed-restriction" to 2564L,
+            "noise-restriction" to 2565L, "traffic-regulations-have-been-changed" to 2566L,
+            "local-access-only" to 2567L, "no-trailers" to 2568L, "no-high-profile-vehicles" to 2569L,
+            "hazardous-materials-truck-restriction" to 2570L, "no-through-traffic" to 2571L,
+            "no-motor-vehicles" to 2572L, "width-limit" to 2573L, "height-limit" to 2574L, "length-limit" to 2575L,
+            "axle-load-limit" to 2576L, "gross-weight-limit" to 2577L, "axle-count-limit" to 2578L,
+            "carpool-lane-available" to 2579L, "carpool-restrictions-changed" to 2580L,
+            "hOV-2-no-single-occupant-vehicles" to 2581L, "hOV-3-no-vehicles-with-less-than-three-occupants" to 2582L,
+            "bus-lane-available-for-all-vehicles" to 2583L, "truck-lane-available-for-all-vehicles" to 2584L,
+            "permits-call-in-basis" to 2585L, "permits-temporarily-closed" to 2586L, "permits-closed" to 2587L,
+            "road-use-permits-required" to 2588L, "permits-open" to 2675L,
+            "restrictions-for-high-profile-vehicles-lifted" to 2676L, "width-limit-lifted" to 2677L,
+            "height-limit-lifted" to 2678L, "length-limit-lifted" to 2679L, "axle-load-limit-lifted" to 2680L,
+            "weight-limit-lifted" to 2681L, "axle-count-limit-lifted" to 2682L, "carpool-restrictions-lifted" to 2683L,
+            "lane-restrictions-lifted" to 2684L, "ramp-restrictions-lifted" to 2685L,
+            "motor-vehicle-restrictions-lifted" to 2686L, "restrictions-lifted" to 2687L, "unconfirmed-report" to 2817L,
+            "initial-response-en-route" to 2818L, "follow-up-response-en-route" to 2819L,
+            "initial-response-on-scene" to 2820L, "follow-up-response-on-scene" to 2821L, "confirmed-report" to 2822L,
+            "scene-is-unsecured-at-this-time" to 2823L, "response-scene-secured" to 2824L,
+            "rescue-and-recovery-work-in-progress" to 2825L, "extraction-in-progress" to 2826L,
+            "clearance-work-in-progress" to 2827L, "body-removal-operations" to 2828L,
+            "fire-containment-contained" to 2829L, "fire-containment-not-contained" to 2830L, "event-cleared" to 2831L,
+            "traffic-clearing" to 2832L, "incident-closed" to 2833L, "flash-flood" to 3073L, "major-flood" to 3074L,
+            "reservoir-failure" to 3075L, "levee-failure" to 3076L, "tsunami" to 3077L, "tidal-wave" to 3078L,
+            "volcanic-eruption" to 3079L, "ash-fall" to 3080L, "lava-flow" to 3081L, "serious-fire" to 3082L,
+            "forest-fire" to 3083L, "wildfire" to 3084L, "building-fire" to 3085L, "brush-fire" to 3086L,
+            "grass-fire" to 3087L, "fire-danger-extreme" to 3088L, "fire-danger-very-high" to 3089L,
+            "fire-danger-high" to 3090L, "fire-danger-medium" to 3091L, "fire-danger-low" to 3092L,
+            "earthquake-damage" to 3093L, "air-crash" to 3094L, "rail-crash" to 3095L, "toxic-release" to 3096L,
+            "toxic-leak" to 3097L, "radioactive-release" to 3098L, "radiation-hazard" to 3099L,
+            "reactor-leakage" to 3100L, "explosion" to 3101L, "major-hazardous-materials-fire" to 3102L,
+            "major-hazardous-materials-release" to 3103L, "disaster-cleared" to 3199L, "assault" to 3329L,
+            "crime" to 3330L, "robbery" to 3331L, "fare-dispute" to 3332L, "shooting" to 3333L,
+            "gunfire-on-roadway" to 3334L, "suicide" to 3335L, "fight" to 3336L, "gang-fight" to 3337L,
+            "person-harassment" to 3338L, "person-injured" to 3339L, "sick-customer" to 3363L,
+            "unruly-passenger" to 3340L, "person-intoxicated" to 3341L, "crowd-control-problem" to 3342L,
+            "demonstration" to 3343L, "march" to 3344L, "public-disturbance" to 3345L, "riot" to 3346L,
+            "civil-unrest" to 3347L, "civil-emergency" to 3348L, "strike" to 3349L, "public-transit-strike" to 3350L,
+            "stampede" to 3351L, "teargas-used" to 3352L, "security-alert" to 3353L, "security-incident" to 3354L,
+            "checkpoint" to 3355L, "bomb-alert" to 3356L, "terrorist-incident" to 3357L,
+            "high-velocity-shell-fire" to 3358L, "explosives-in-use" to 3359L, "air-raid" to 3360L,
+            "weapons-of-mass-destruction-threat" to 3361L, "military-operations" to 3362L,
+            "security-problem-cleared" to 3454L, "traffic-disturbance-cleared" to 3455L, "sports-event" to 3585L,
+            "game" to 3586L, "tournament" to 3587L, "track-and-field-event" to 3588L, "baseball-game" to 3589L,
+            "basketball-game" to 3590L, "boxing-match" to 3591L, "football-game" to 3592L, "soccer-game" to 3593L,
+            "golf-tournament" to 3594L, "hockey-game" to 3595L, "tennis-tournament" to 3596L,
+            "wrestling-match" to 3597L, "road-race" to 3598L, "automobile-race" to 3599L, "bicycle-race" to 3600L,
+            "race-event" to 3601L, "marathon" to 3602L, "horse-show" to 3603L, "rodeo" to 3604L,
+            "water-sports-event" to 3605L, "winter-sports-event" to 3606L, "skating-event" to 3607L,
+            "dog-sled-race" to 3608L, "sporting-event-ended" to 3711L, "major-event" to 3841L, "airshow" to 3842L,
+            "hot-air-ballooning" to 3843L, "concert" to 3844L, "state-occasion" to 3845L, "vIP-visit" to 3846L,
+            "show" to 3847L, "festival" to 3848L, "exhibition" to 3849L, "performing-arts" to 3850L,
+            "outdoor-market" to 3851L, "fair" to 3852L, "carnival" to 3853L, "fireworks-display" to 3854L,
+            "trade-expo" to 3855L, "movie-filming" to 3856L, "presidential-visit" to 3857L, "parade" to 3858L,
+            "procession" to 3859L, "funeral-procession" to 3860L, "crowd" to 3861L, "holiday-traffic-crowds" to 3862L,
+            "event-ended" to 3967L, "normal-parking-restrictions-lifted" to 4097L,
+            "parking-meter-restrictions-lifted" to 4098L, "special-parking-restrictions-in-force" to 4099L,
+            "full-parking-lot" to 4100L, "full-parking-garage" to 4101L, "all-parking-lots-full" to 4102L,
+            "no-parking-spaces-available" to 4103L, "only-a-few-spaces-available" to 4104L, "spaces-available" to 4105L,
+            "no-parking" to 4106L, "parking-on-one-side-of-street-only" to 4107L,
+            "parking-on-both-sides-of-street" to 4108L, "parallel-parking-only" to 4109L,
+            "parking-meters-not-available" to 4110L, "use-of-parking-meters-restricted" to 4111L,
+            "event-parking" to 4112L, "handicapped-parking" to 4113L, "long-term-parking" to 4114L,
+            "overnight-parking" to 4115L, "short-term-parking" to 4116L, "parking-by-permit-only" to 4117L,
+            "emergency-parking-only" to 4118L, "emergency-stopping-only" to 4119L, "parking" to 4120L,
+            "stopping" to 4121L, "standing" to 4122L, "tow-away-zone" to 4123L, "school-zone" to 4124L,
+            "speed-zone" to 4125L, "loading-zone" to 4126L, "state-law" to 4127L, "van-accessible" to 4128L,
+            "special-parking-restrictions-lifted" to 4222L, "no-parking-information-available" to 4223L,
+            "information-available-on-radio" to 4353L, "information-available-on-TV" to 4354L,
+            "call-to-get-information" to 4355L, "information-available-via-Internet" to 4356L, "test-message" to 4357L,
+            "no-information-available" to 4358L, "null-description" to 4359L, "police-assistance" to 4361L,
+            "police-monitor-CB" to 4362L, "emergency-notification" to 4363L, "in-emergency-dial-911" to 4364L,
+            "travel-Info-call-511" to 4365L, "car-pool-information" to 4366L, "information-service-resumed" to 4478L,
+            "information-service-is-being-suspended" to 4360L, "message-canceled" to 4479L, "overcast" to 4609L,
+            "cloudy" to 4610L, "mostly-cloudy" to 4611L, "partly-cloudy" to 4612L, "partly-sunny" to 4613L,
+            "mostly-sunny" to 4614L, "sunny" to 4615L, "fair-skies" to 4616L, "clear-skies" to 4617L,
+            "mostly-clear" to 4618L, "mostly-dry" to 4619L, "dry" to 4620L, "uV-index-very-high" to 4621L,
+            "uV-index-high" to 4622L, "uV-index-moderate" to 4623L, "uV-index-low" to 4624L,
+            "uV-index-very-low" to 4625L, "barometric-pressure" to 4626L, "ozone-alert" to 4627L,
+            "lighting-unknown" to 4628L, "artificial-exterior-light" to 4629L, "artificial-interior-light" to 4630L,
+            "darkness" to 4631L, "dusk" to 4632L, "dawn" to 4633L, "moonlight" to 4634L, "daylight" to 4635L,
+            "weather-forecast-withdrawn" to 4735L, "severe-weather" to 4865L, "blizzard" to 4866L,
+            "heavy-snow" to 4867L, "snow" to 4868L, "light-snow" to 4869L, "snow-showers" to 4870L,
+            "winter-storm" to 4871L, "ice-glaze" to 4872L, "heavy-frost" to 4873L, "frost" to 4874L,
+            "ice-storm" to 4875L, "sleet" to 4876L, "rain-and-snow-mixed" to 4877L, "rain-changing-to-snow" to 4878L,
+            "damaging-hail" to 4879L, "hail" to 4880L, "thunderstorms" to 4881L, "thundershowers" to 4882L,
+            "extremely-heavy-downpour" to 4883L, "heavy-rain" to 4884L, "rain" to 4885L, "light-rain" to 4886L,
+            "drizzle" to 4887L, "showers" to 4888L, "dew" to 4889L, "precipitation-cleared" to 4991L,
+            "tornado" to 5121L, "hurricane" to 5122L, "hurricane-force-winds" to 5123L, "tropical-storm" to 5124L,
+            "gale-force-winds" to 5125L, "storm-force-winds" to 5126L, "strong-winds" to 5127L,
+            "moderate-winds" to 5128L, "light-winds" to 5129L, "calm" to 5130L, "gusty-winds" to 5131L,
+            "crosswinds" to 5132L, "windy" to 5133L, "strong-winds-have-eased" to 5246L,
+            "strong-wind-forecast-withdrawn" to 5247L, "dense-fog" to 5377L, "fog" to 5378L, "patchy-fog" to 5379L,
+            "freezing-fog" to 5380L, "ice-fog" to 5405L, "mist" to 5381L, "haze" to 5382L,
+            "visibility-reduced" to 5383L, "visibility-blocked" to 5404L, "white-out" to 5384L, "blowing-snow" to 5385L,
+            "smoke-hazard" to 5386L, "spray-hazard" to 5387L, "low-sun-glare" to 5388L, "snow-glare" to 5389L,
+            "blowing-dust" to 5390L, "blowing-sand" to 5391L, "dust-storms" to 5392L, "sandstorms" to 5393L,
+            "air-quality-good" to 5394L, "air-quality-fair" to 5395L, "air-quality-poor" to 5396L,
+            "air-quality-very-poor" to 5397L, "severe-exhaust-pollution" to 5398L, "smog-alert" to 5399L,
+            "pollen-count-high" to 5400L, "pollen-count-medium" to 5401L, "pollen-count-low" to 5402L,
+            "swarms-of-insects" to 5403L, "fog-clearing" to 5499L, "visibility-improved" to 5500L,
+            "fog-forecast-withdrawn" to 5501L, "pollution-alert-ended" to 5502L, "air-quality-improved" to 5503L,
+            "maximum-temperature" to 5633L, "temperature" to 5634L, "minimum-temperature" to 5635L,
+            "current-temperature" to 5636L, "heat-index" to 5637L, "extreme-heat" to 5638L, "hot" to 5639L,
+            "hotter" to 5640L, "heat" to 5641L, "warmer" to 5642L, "warm" to 5643L, "mild" to 5644L, "cool" to 5645L,
+            "cooler" to 5646L, "cold" to 5647L, "colder" to 5648L, "very-cold" to 5649L, "extreme-cold" to 5650L,
+            "wind-chill" to 5651L, "dewpoint" to 5652L, "relative-humidity" to 5653L,
+            "temperatures-close-to-the-seasonal-norm" to 5758L, "less-extreme-temperatures" to 5759L,
+            "impassable" to 5889L, "almost-impassable" to 5890L, "passable-with-care" to 5891L, "passable" to 5892L,
+            "surface-water-hazard" to 5893L, "danger-of-hydroplaning" to 5894L, "wet-pavement" to 5895L,
+            "treated-pavement" to 5896L, "slippery" to 5897L, "low-ground-clearance" to 5938L,
+            "at-grade-level-crossing" to 5937L, "mud-on-roadway" to 5898L, "leaves-on-roadway" to 5899L,
+            "loose-sand-on-roadway" to 5900L, "loose-gravel" to 5901L, "fuel-on-roadway" to 5902L,
+            "oil-on-roadway" to 5903L, "road-surface-in-poor-condition" to 5904L, "melting-tar" to 5905L,
+            "uneven-lanes" to 5935L, "rough-road" to 5931L, "rough-crossing" to 5936L, "ice" to 5906L,
+            "icy-patches" to 5907L, "black-ice" to 5908L, "ice-pellets-on-roadway" to 5909L, "ice-build-up" to 5910L,
+            "freezing-rain" to 5911L, "wet-and-icy-roads" to 5912L, "slush" to 5914L, "melting-snow" to 5913L,
+            "frozen-slush" to 5915L, "snow-on-roadway" to 5916L, "packed-snow" to 5917L, "packed-snow-patches" to 5918L,
+            "plowed-snow" to 5919L, "wet-snow" to 5920L, "fresh-snow" to 5921L, "powder-snow" to 5922L,
+            "granular-snow" to 5923L, "frozen-snow" to 5924L, "crusted-snow" to 5925L, "deep-snow" to 5926L,
+            "snow-drifts" to 5927L, "drifting-snow" to 5928L, "expected-snow-accumulation" to 5929L,
+            "current-snow-accumulation" to 5930L, "sand" to 5932L, "gravel" to 5933L, "paved" to 5934L,
+            "dry-pavement" to 6011L, "snow-cleared" to 6012L, "pavement-conditions-improved" to 6013L,
+            "skid-hazard-reduced" to 6014L, "pavement-conditions-cleared" to 6015L,
+            "winter-equipment-recommended" to 6145L, "winter-equipment-required" to 6146L,
+            "snow-chains-recommended" to 6147L, "snow-chains-required" to 6148L, "snow-chains-prohibited" to 6149L,
+            "studded-tires-prohibited" to 6150L, "snow-tires-recommended" to 6151L, "snow-tires-required" to 6152L,
+            "four-wheel-drive-recommended" to 6153L, "four-wheel-drive-required" to 6154L,
+            "snow-tires-or-chains-recommended" to 6155L, "snow-tires-or-chains-required" to 6156L,
+            "winter-driving-requirements-lifted" to 6271L, "driving-conditions-good" to 6401L,
+            "driving-conditions-fair" to 6402L, "difficult-driving-conditions" to 6403L,
+            "very-difficult-driving-conditions" to 6404L, "hazardous-driving-conditions" to 6405L,
+            "extremely-hazardous-driving-conditions" to 6406L, "why-not-ride-share" to 6657L,
+            "is-this-your-no-ride-day" to 6658L, "why-not-use-transit" to 6659L, "why-not-park-and-ride" to 6660L,
+            "why-not-try-paratransit" to 6661L, "why-not-travel-by-rail" to 6662L, "why-not-use-the-subway" to 6663L,
+            "why-not-try-rapid-transit" to 6664L, "why-not-travel-by-bus" to 6665L,
+            "your-parking-ticket-covers-the-return-ride" to 6666L, "avoid-the-rush-hour" to 6667L,
+            "do-not-allow-unnecessary-gaps" to 6668L, "follow-the-vehicle-in-front-smoothly" to 6669L,
+            "do-not-slow-down-unnecessarily" to 6670L, "watch-for-muggers" to 6671L, "watch-for-pickpockets" to 6672L,
+            "watch-for-thieves" to 6673L, "sorry-for-any-delay" to 6674L, "thank-you-for-your-understanding" to 6675L,
+            "we-appreciate-your-patience" to 6676L, "we-are-grateful-for-your-cooperation" to 6677L,
+            "share-the-road" to 6678L, "risk" to 6913L, "watch" to 6914L, "warning" to 6915L, "alert" to 6916L,
+            "danger" to 6917L, "danger-of-explosion" to 6918L, "danger-of-fire" to 6919L,
+            "extra-police-patrols-in-operation" to 6920L, "look-out-for-vehicles-stopped-under-bridges" to 6921L,
+            "increased-risk-of-accident" to 6922L, "rescue-and-recovery-work-in-progress-at-sceneREMOVED" to 6923L,
+            "police-at-scene" to 6924L, "emergency-vehicles-at-scene" to 6925L,
+            "traffic-being-directed-around-accident-area" to 6926L, "police-directing-traffic" to 6927L,
+            "rescue-workers-directing-traffic" to 6928L, "repairs-in-progress" to 6929L,
+            "pilot-car-in-operation" to 6930L, "look-out-for-flagger" to 6931L, "look-out-for-workers" to 6952L,
+            "police-checks-in-operation" to 6932L, "truck-check-point" to 6937L, "lockdown" to 6935L,
+            "security-check-point" to 6936L, "single-occupancy-vehicle-check-point" to 6938L,
+            "mandatory-speed-limit-in-force" to 6933L, "speed-limit-in-force-for-heavy-vehicles" to 6934L,
+            "behind-you" to 6950L, "ride-with-traffic" to 6953L, "prepare-to-evacuate-area" to 6954L, "avoid" to 6955L,
+            "look" to 6939L, "photo-enforced" to 6940L, "traffic-signs" to 6951L, "traffic-laws" to 6941L,
+            "use-low-gear" to 6942L, "bridge-ices-before-road" to 6943L, "speed-checked-by-radar" to 6944L,
+            "speed-checked-by-aircraft" to 6945L, "fines" to 6946L, "fines-higher" to 6947L, "fines-doubled" to 6948L,
+            "fines-tripled" to 6949L, "evacuation-canceled" to 7033L, "warning-canceled" to 7034L,
+            "watch-canceled" to 7035L, "alert-canceled" to 7036L, "ended" to 7037L, "cleared" to 7038L,
+            "canceled" to 7039L, "drive-carefully" to 7169L, "drive-with-extreme-caution" to 7170L,
+            "approach-with-care" to 7171L, "keep-your-distance" to 7172L, "increase-normal-following-distance" to 7173L,
+            "test-your-brakes" to 7174L, "cross-intersection-with-care" to 7175L, "pass-with-care" to 7176L,
+            "pass" to 7200L, "use-low-beam-headlights" to 7177L, "use-fog-lights" to 7178L,
+            "use-hazard-warning-lights" to 7179L, "do-not-leave-your-vehicle" to 7180L,
+            "leave-your-vehicle-and-proceed-to-next-safe-place" to 7181L, "turn-off-engine" to 7182L,
+            "close-all-windows-turn-off-heater-air-conditioner-and-vents" to 7183L,
+            "turn-off-air-conditioner-to-prevent-engine-overheating" to 7184L,
+            "turn-off-mobile-phones-and-two-way-radios" to 7185L, "prepare-to-stop" to 7186L,
+            "be-prepared-to-stop" to 7201L, "stop-at-next-rest-area" to 7187L, "stop-at-next-safe-place" to 7188L,
+            "only-travel-if-absolutely-necessary" to 7189L, "drive-to-another-service-area" to 7190L,
+            "use-through-traffic-lanes" to 7191L, "use-local-traffic-lanes" to 7192L,
+            "use-left-hand-parallel-roadway" to 7193L, "use-right-hand-parallel-roadway" to 7194L,
+            "use-heavy-vehicle-lane" to 7195L, "observe-recommended-speed" to 7196L,
+            "signals-sequenced-for-speed" to 7202L, "maintain-top-safe-speed" to 7203L, "facing-traffic" to 7197L,
+            "push-button" to 7198L, "to-cross-street" to 7199L, "evacuate-area-voluntarily" to 7204L,
+            "shelter-in-place" to 7205L, "keep-to-the-right" to 7425L, "keep-to-the-left" to 7426L,
+            "use-right-lane" to 7427L, "use-left-lane" to 7428L, "stay-in-lane" to 7450L, "merge" to 7451L,
+            "heavy-vehicles-use-right-lane" to 7429L, "heavy-vehicles-use-left-lane" to 7430L,
+            "observe-signals" to 7431L, "observe-signs" to 7432L, "no-passing" to 7433L, "no-smoking" to 7434L,
+            "no-open-flames" to 7435L, "use-shoulder-as-lane" to 7436L, "do-not-drive-on-the-shoulder" to 7437L,
+            "allow-emergency-vehicles-to-pass" to 7438L, "clear-a-lane-for-emergency-vehicles" to 7439L,
+            "pull-over-to-the-edge-of-the-roadway" to 7440L, "wait-for-escort-vehicle" to 7441L,
+            "in-emergency-wait-for-police-patrol" to 7442L, "reduce-your-speed" to 7443L,
+            "observe-speed-limits" to 7444L, "check-point" to 7445L, "entry-requirements" to 7446L,
+            "insurance-requirements" to 7447L, "firearms-requirements" to 7448L, "pet-requirements" to 7449L,
+            "slower-traffic-keep-right" to 7452L, "keep-off" to 7453L, "evacuate-area-immediately" to 7454L,
+            "shoulder-travel-no-longer-allowed" to 7547L, "above" to 7681L, "below" to 7682L, "in" to 7683L,
+            "around" to 7684L, "after" to 7685L, "before" to 7686L, "at" to 7687L, "on" to 7688L, "near" to 7689L,
+            "from-the" to 7690L, "terminal" to 7691L, "falling-slowly" to 7692L, "falling" to 7693L,
+            "falling-quickly" to 7694L, "rising-slowly" to 7695L, "rising" to 7696L, "rising-quickly" to 7697L,
+            "steady" to 7698L, "likely" to 7699L, "changing-to" to 7700L, "mostly" to 7701L, "partly" to 7702L,
+            "minus" to 7703L, "weather-ended" to 7704L, "expected" to 7705L, "low" to 7706L, "mid" to 7707L,
+            "high" to 7708L, "upper" to 7709L, "middle" to 7765L, "lower" to 7764L, "unseasonably" to 7710L,
+            "reported" to 7711L, "advice" to 7712L, "due-to" to 7713L, "proceed-to" to 7714L, "transferred-to" to 7715L,
+            "use" to 7716L, "affecting" to 7717L, "blocking" to 7718L, "connecting" to 7719L, "finished" to 7720L,
+            "for" to 7721L, "or" to 7722L, "and" to 7723L, "later" to 7724L, "level" to 7725L, "shortly" to 7726L,
+            "soon" to 7727L, "service" to 7728L, "graffiti" to 7733L, "damaged" to 7729L, "out-of-order" to 7730L,
+            "on-State-right-of-way" to 7732L, "found-property" to 7734L, "vandalism" to 7731L, "major" to 7766L,
+            "minor" to 7767L, "begin-time" to 7735L, "added" to 7736L, "end-time" to 7737L, "no" to 7738L,
+            "do-not" to 7739L, "block" to 7740L, "except" to 7741L, "day" to 7742L, "night" to 7743L,
+            "any-time" to 7744L, "has" to 7745L, "must" to 7757L, "may-have" to 7746L, "may-exceed" to 7759L,
+            "only" to 7747L, "lifted" to 7748L, "empty" to 7749L, "turning" to 7750L, "u-turn" to 7751L,
+            "wait-for" to 7752L, "when-flashing" to 7753L, "duration" to 7754L, "cross" to 7755L, "when-wet" to 7756L,
+            "oncoming" to 7758L, "to-request" to 7760L, "exempt" to 7761L, "skewed" to 7762L,
+            "when-children-are-present" to 7763L, "on-bridges" to 7937L, "in-tunnels" to 7938L,
+            "entering-or-leaving-tunnels" to 7939L, "on-ramps" to 7940L, "in-road-construction-area" to 7941L,
+            "around-a-curve" to 7942L, "on-curve" to 8026L, "on-tracks" to 8009L, "in-street" to 8025L,
+            "shoulder" to 8027L, "on-minor-roads" to 7943L, "in-the-opposing-lanes" to 7944L,
+            "adjacent-to-roadway" to 7945L, "across-tracks" to 8024L, "on-bend" to 7946L, "intersection" to 8032L,
+            "entire-intersection" to 7947L, "in-the-median" to 7948L, "moved-to-side-of-road" to 7949L,
+            "moved-to-shoulder" to 7950L, "on-the-roadway" to 7951L, "dip" to 8010L, "traffic-circle" to 8011L,
+            "crossover" to 8028L, "cross-road" to 8029L, "side-road" to 8030L, "to" to 8014L, "by" to 8015L,
+            "through" to 8016L, "area-of" to 8017L, "under" to 8018L, "over" to 8019L, "from" to 8020L,
+            "approaching" to 8021L, "entering-at" to 8022L, "exiting-at" to 8023L, "in-shaded-areas" to 7952L,
+            "in-low-lying-areas" to 7953L, "in-the-downtown-area" to 7954L, "in-the-inner-city-area" to 7955L,
+            "in-parts" to 7956L, "in-some-places" to 7957L, "in-the-ditch" to 7958L, "in-the-valley" to 7959L,
+            "on-hill-top" to 7960L, "near-the-foothills" to 7961L, "at-high-altitudes" to 7962L,
+            "near-the-lake" to 7963L, "near-the-shore" to 7964L, "nearby-basin" to 8008L,
+            "over-the-crest-of-a-hill" to 7965L, "other-than-on-the-roadway" to 7966L, "near-the-beach" to 7967L,
+            "near-beach-access-point" to 7968L, "mountain-pass" to 8006L, "lower-level" to 7969L,
+            "upper-level" to 7970L, "coast" to 8034L, "airport" to 7971L, "concourse" to 7972L, "gate" to 7973L,
+            "baggage-claim" to 7974L, "customs-point" to 7975L, "reservation-center" to 8007L, "station" to 7976L,
+            "platform" to 7977L, "dock" to 7978L, "depot" to 7979L, "ev-charging-point" to 7980L,
+            "information-welcome-point" to 7981L, "at-rest-area" to 7982L, "at-service-area" to 7983L,
+            "at-weigh-station" to 7984L, "roadside-park" to 8033L, "picnic-areas" to 7985L, "rest-area" to 7986L,
+            "service-stations" to 7987L, "toilets" to 7988L, "bus-stop" to 8031L, "park-and-ride-lot" to 8012L,
+            "on-the-right" to 7989L, "on-the-left" to 7990L, "in-the-center" to 7991L,
+            "in-the-opposite-direction" to 7992L, "cross-traffic" to 7993L, "northbound-traffic" to 7994L,
+            "eastbound-traffic" to 7995L, "southbound-traffic" to 7996L, "westbound-traffic" to 7997L, "north" to 7998L,
+            "south" to 7999L, "east" to 8000L, "west" to 8001L, "northeast" to 8002L, "northwest" to 8003L,
+            "southeast" to 8004L, "southwest" to 8005L, "all-roadways" to 8193L, "through-lanes" to 8194L,
+            "left-lane" to 8195L, "right-lane" to 8196L, "center-lane" to 8197L, "middle-lanes" to 8198L,
+            "middle-two-lanes" to 8199L, "right-turning-lanes" to 8200L, "left-turning-lanes" to 8201L,
+            "upper-deck-lanes" to 8236L, "lower-deck-lanes" to 8237L, "reversible-lanes" to 8238L,
+            "right-exit-lanes" to 8239L, "left-exit-lanes" to 8240L, "right-merging-lanes" to 8241L,
+            "left-merging-lanes" to 8242L, "right-exit-ramp" to 8202L, "right-second-exit-ramp" to 8243L,
+            "right-entrance-ramp" to 8203L, "right-second-entrance-ramp" to 8245L, "left-exit-ramp" to 8204L,
+            "left-second-exit-ramp" to 8244L, "left-entrance-ramp" to 8205L, "left-second-entrance-ramp" to 8246L,
+            "escape-ramp" to 8234L, "hard-shoulder" to 8206L, "soft-shoulder" to 8207L, "right-shoulder" to 8208L,
+            "left-shoulder" to 8209L, "median" to 8252L, "sidewalk" to 8251L, "highways" to 8235L,
+            "right-hand-parallel-lanes" to 8210L, "left-hand-parallel-lanes" to 8211L, "connecting-lanes" to 8212L,
+            "express-lanes" to 8213L, "local-lanes" to 8214L, "toll-lanes" to 8215L, "electronic-toll-lanes" to 8216L,
+            "toll-plaza" to 8217L, "inspection-lane" to 8218L, "hOV-lanes" to 8219L, "bus-lanes" to 8220L,
+            "carpool-lanes" to 8221L, "truck-lanes" to 8222L, "emergency-lanes" to 8223L, "passing-lanes" to 8224L,
+            "climbing-lanes" to 8225L, "slow-lane" to 8226L, "service-road" to 8227L, "cycle-lane" to 8228L,
+            "tracks" to 8250L, "bridge" to 8229L, "overpass" to 8230L, "elevated-lanes" to 8231L, "underpass" to 8232L,
+            "tunnel" to 8233L, "all-exit-lanes" to 8247L, "all-entry-lanes" to 8248L, "either-shoulder" to 8249L,
+            "shoulder-work" to 8253L, "detour-where-possible" to 8449L, "no-detour-available" to 8450L,
+            "follow-signs" to 8451L, "follow-detour-signs" to 8452L, "follow-special-detour-markers" to 8453L,
+            "do-not-follow-detour-signs" to 8454L, "detour-in-operation" to 8455L, "follow-local-detour" to 8456L,
+            "compulsory-detour-in-operation" to 8457L, "no-suitable-detour-available" to 8458L,
+            "detour-is-no-longer-recommended" to 8459L, "local-drivers-are-recommended-to-avoid-the-area" to 8460L,
+            "trucks-are-recommended-to-avoid-the-area" to 8461L, "consider-alternate-route" to 8462L,
+            "consider-alternate-parking" to 8463L, "consider-alternate-destination" to 8464L,
+            "consider-alternate-area" to 8465L, "snow-route" to 8466L, "emergency-snow-route" to 8467L,
+            "evacuation-route" to 8468L, "truck-route" to 8469L, "hazardous-materials-route" to 8470L,
+            "detour" to 8471L, "square-feet" to 8705L, "square-meters" to 8706L, "acres" to 8707L, "hectares" to 8708L,
+            "inches" to 8709L, "feet" to 8710L, "mile" to 8711L, "miles" to 8712L, "nautical-miles" to 8713L,
+            "millimeters" to 8714L, "meters" to 8715L, "kilometer" to 8716L, "kilometers" to 8717L,
+            "feet-per-second" to 8718L, "meters-per-second" to 8719L, "mPH" to 8720L, "kPH" to 8721L, "knots" to 8722L,
+            "elevation" to 8766L, "aM" to 8723L, "pM" to 8724L, "holiday" to 8726L, "seconds" to 8727L,
+            "minutes" to 8728L, "hours" to 8729L, "days" to 8730L, "weeks" to 8731L, "months" to 8732L,
+            "other-times" to 8767L, "nSunday" to 8758L, "nMonday" to 8759L, "nTuesday" to 8760L, "nWednesday" to 8761L,
+            "nThursday" to 8762L, "nFriday" to 8763L, "nSaturday" to 8764L, "weekdays" to 8765L, "weekends" to 8725L,
+            "degrees-Angle" to 8733L, "degrees-Celsius" to 8734L, "degrees-Fahrenheit" to 8735L, "grams" to 8736L,
+            "kilograms" to 8737L, "ounces" to 8738L, "pounds" to 8739L, "tons" to 8740L, "fluid-ounces" to 8741L,
+            "gallons" to 8742L, "milliliters" to 8743L, "liters" to 8744L, "kilograms-per-lane-mile" to 8745L,
+            "tons-per-lane-mile" to 8746L, "dollar" to 8747L, "percent" to 8748L, "grade" to 8757L,
+            "time-delimiter" to 8749L, "dollars" to 8750L, "flight-number" to 8751L, "person-people" to 8752L,
+            "response-plan" to 8753L, "placard-type" to 8754L, "placard-number" to 8755L, "fM" to 8756L,
+            "travel" to 8961L, "transit" to 8962L, "bus" to 8963L, "trolleybus" to 8964L, "rail" to 8965L,
+            "commuter-rail" to 8966L, "subway" to 8967L, "rapid-transit" to 8968L, "light-rail" to 8969L,
+            "streetcar" to 8970L, "dial-a-ride" to 8971L, "park-and-ride" to 8972L, "shuttle" to 8973L,
+            "free-shuttle" to 8974L, "airport-shuttle" to 8975L, "taxies" to 8976L, "ferry" to 8977L,
+            "passenger-ferry" to 8978L, "vehicle-ferry" to 8979L, "aerial-tramway" to 8980L,
+            "automated-guideway" to 8981L, "cable-cars" to 8982L, "monorail" to 8983L, "air-travel" to 8984L,
+            "hitch-hitching" to 8985L, "walk" to 8986L, "all-vehicles" to 9217L, "bicycles" to 9218L,
+            "motorcycles" to 9219L, "cars" to 9220L, "light-vehicles" to 9221L, "cars-and-light-vehicles" to 9222L,
+            "cars-with-trailers" to 9223L, "cars-with-recreational-trailers" to 9224L,
+            "vehicles-with-trailers" to 9225L, "heavy-vehicles" to 9226L, "trucks" to 9227L, "buses" to 9228L,
+            "articulated-buses" to 9229L, "school-buses" to 9230L, "vehicles-with-semi-trailers" to 9231L,
+            "vehicles-with-double-trailers" to 9232L, "high-profile-vehicles" to 9233L, "wide-vehicles" to 9234L,
+            "long-vehicles" to 9235L, "hazardous-loads" to 9236L, "exceptional-loads" to 9237L,
+            "abnormal-loads" to 9238L, "convoys" to 9239L, "maintenance-vehicles" to 9240L,
+            "delivery-vehicles" to 9241L, "vehicles-with-even-numbered-license-plates" to 9242L,
+            "vehicles-with-odd-numbered-license-plates" to 9243L, "vehicles-with-parking-permits" to 9244L,
+            "vehicles-with-catalytic-converters" to 9245L, "vehicles-without-catalytic-converters" to 9246L,
+            "gas-powered-vehicles" to 9247L, "diesel-powered-vehicles" to 9248L, "lPG-vehicles" to 9249L,
+            "military-convoys" to 9250L, "military-vehicles" to 9251L, "electric-powered-vehicles" to 9252L,
+            "hybrid-powered-vehicles" to 9253L, "inherently-low-emission-vehicles" to 9254L,
+            "commercial-vehicles" to 9255L, "runaway-vehicles" to 9256L, "vehicles-with-lugs" to 9257L,
+            "motor-driven-cycles" to 9258L, "recreational-vehicles" to 9259L, "non-motorized-vehicles" to 9260L,
+            "traffic" to 9261L, "through-traffic" to 9473L, "holiday-traffic" to 9474L, "residents" to 9475L,
+            "visitors" to 9476L, "long-distance-traffic" to 9477L, "local-traffic" to 9478L,
+            "regional-traffic" to 9479L, "arrivals" to 9480L, "departures" to 9481L, "airline-travelers" to 9482L,
+            "commuter-airline-travelers" to 9483L, "domestic-airline-travelers" to 9484L,
+            "international-airline-travelers" to 9485L, "pedestrians" to 9486L, "bicyclists" to 9487L,
+            "emergency-vehicle-units" to 9729L, "federal-law-enforcement-units" to 9730L, "state-police-units" to 9731L,
+            "county-police-units" to 9732L, "local-police-units" to 9733L, "ambulance-units" to 9734L,
+            "rescue-units" to 9735L, "fire-units" to 9736L, "hAZMAT-units" to 9737L, "light-tow-unit" to 9738L,
+            "heavy-tow-unit" to 9739L, "private-tow-units" to 9743L, "freeway-service-patrols" to 9740L,
+            "transportation-response-units" to 9741L, "private-contractor-response-units" to 9742L,
+            "ground-fire-suppression" to 9985L, "heavy-ground-equipment" to 9986L, "aircraft" to 9988L,
+            "marine-equipment" to 9989L, "support-equipment" to 9990L, "medical-rescue-unit" to 9991L, "other" to 9993L,
+            "ground-fire-suppression-other" to 9994L, "engine" to 9995L, "truck-or-aerial" to 9996L, "quint" to 9997L,
+            "tanker-pumper-combination" to 9998L, "brush-truck" to 10000L, "aircraft-rescue-firefighting" to 10001L,
+            "heavy-ground-equipment-other" to 10004L, "dozer-or-plow" to 10005L, "tractor" to 10006L,
+            "tanker-or-tender" to 10008L, "aircraft-other" to 10024L, "aircraft-fixed-wing-tanker" to 10025L,
+            "helitanker" to 10026L, "helicopter" to 10027L, "marine-equipment-other" to 10034L,
+            "fire-boat-with-pump" to 10035L, "boat-no-pump" to 10036L, "support-apparatus-other" to 10044L,
+            "breathing-apparatus-support" to 10045L, "light-and-air-unit" to 10046L,
+            "medical-rescue-unit-other" to 10054L, "rescue-unit" to 10055L, "urban-search-rescue-unit" to 10056L,
+            "high-angle-rescue" to 10057L, "crash-fire-rescue" to 10058L, "bLS-unit" to 10059L, "aLS-unit" to 10060L,
+            "mobile-command-post" to 10075L, "chief-officer-car" to 10076L, "hAZMAT-unit" to 10077L,
+            "type-i-hand-crew" to 10078L, "type-ii-hand-crew" to 10079L, "privately-owned-vehicle" to 10083L,
+            "other-apparatus-resource" to 10084L, "ambulance" to 10085L, "bomb-squad-van" to 10086L,
+            "combine-harvester" to 10087L, "construction-vehicle" to 10088L, "farm-tractor" to 10089L,
+            "grass-cutting-machines" to 10090L, "hAZMAT-containment-tow" to 10091L, "heavy-tow" to 10092L,
+            "light-tow" to 10094L, "flatbed-tow" to 10114L, "hedge-cutting-machines" to 10093L,
+            "mobile-crane" to 10095L, "refuse-collection-vehicle" to 10096L, "resurfacing-vehicle" to 10097L,
+            "road-sweeper" to 10098L, "roadside-litter-collection-crews" to 10099L, "survey-crews" to 10115L,
+            "salvage-vehicle" to 10100L, "sand-truck" to 10101L, "snowplow" to 10102L, "steam-roller" to 10103L,
+            "swat-team-van" to 10104L, "track-laying-vehicle" to 10105L, "unknown-vehicle" to 10106L,
+            "white-lining-vehicle" to 10107L, "dump-truck" to 10108L, "supervisor-vehicle" to 10109L,
+            "snow-blower" to 10110L, "rotary-snow-blower" to 10111L, "road-grader" to 10112L, "steam-truck" to 10113L,
+            "unknown-status" to 10240L, "ready-for-use" to 10241L, "working-normally" to 10242L,
+            "working-autonomously" to 10243L, "working-incorrectly" to 10244L, "not-working" to 10245L,
+            "normal-maintenance" to 10246L, "in-route-to-use" to 10247L, "returning-from-use" to 10248L,
+            "out-of-service" to 10249L, "off-duty" to 10250L, "on-patrol" to 10251L, "on-call" to 10252L,
+            "on-break" to 10253L, "mandatory-time-off" to 10254L, "low-on-fuel" to 10255L, "low-on-water" to 10256L,
+            "low-charge" to 10257L, "missing" to 10258L, "none" to 10496L, "light-pole" to 10497L,
+            "utility-pole" to 10498L, "gantry-way" to 10499L, "sign-support" to 10500L, "signal-pole" to 10501L,
+            "signage-public" to 10502L, "signage-private" to 10503L)
+    private fun ITIScodes_NAMES_PART_2() = mapOf("overhead-sign" to 10568L, "ground-sign" to 10569L, "cones" to 10504L,
+            "cones-post-type" to 10505L, "cones-glue-post" to 10506L, "cones-other" to 10507L, "barriers" to 10508L,
+            "barrier-Aframe" to 10509L, "barriers-heavy-duty" to 10510L, "barricade-type-III" to 10511L,
+            "barricade-small" to 10512L, "solid-barrier" to 10565L, "moveable-barrier" to 10566L,
+            "barricade-lights" to 10513L, "beacon" to 10514L, "t-stand" to 10515L, "a-stand" to 10516L,
+            "drums" to 10517L, "sand-barrel" to 10567L, "impact-attenuator" to 10518L, "barricade-tape" to 10519L,
+            "safety-fence" to 10520L, "temp-pavement-markings" to 10521L, "speed-bumps" to 10522L,
+            "temp-curbs" to 10523L, "parking-blocks" to 10524L, "signboard-fixed" to 10525L,
+            "signboard-portable" to 10526L, "stripe" to 10572L, "island" to 10573L, "har" to 10527L, "har-AM" to 10528L,
+            "har-FM" to 10529L, "har-DSRC" to 10530L, "traffic-light" to 10531L, "lane-control-signal" to 10532L,
+            "traffic-detector" to 10533L, "vehicle-detector" to 10534L, "system-alarm" to 10535L,
+            "arrow-board" to 10536L, "fixed-VMS" to 10537L, "mobile-VMS" to 10538L, "ramp-control" to 10539L,
+            "gate-control" to 10540L, "temporary-traffic-light" to 10541L, "over-height-warning-system" to 10542L,
+            "over-weight-warning-system" to 10543L, "emergency-telephones" to 10544L,
+            "railroad-crossing-equipment" to 10545L, "tunnel-ventilation" to 10546L, "ccTV" to 10547L,
+            "environmental-sensor" to 10548L, "emergency-signal" to 10570L, "countdown-pedestrian-sign" to 10571L,
+            "switch" to 10549L, "signal" to 10550L, "third-rail" to 10551L, "overhead-power" to 10552L,
+            "concrete-tie" to 10553L, "wooden-tie" to 10554L, "manhole-cover" to 10559L, "culvert" to 10560L,
+            "escalator" to 10555L, "elevator" to 10556L, "snow-poles" to 10561L, "track" to 10557L,
+            "guide-poles" to 10562L, "drawbridge" to 10558L, "expansion-joint" to 10563L, "shifted-plate" to 10564L,
+            "unknown-transit-problem" to 10753L, "sleeping-customer" to 10754L, "assault-on-passenger" to 10755L,
+            "assault-on-employee" to 10756L, "broken-seat" to 10757L, "bus-alarm" to 10758L,
+            "crime-or-drug-deal" to 10759L, "eating-on-board" to 10760L,
+            "equipment-problem-with-air-conditioning" to 10761L, "equipment-problem-with-air-system" to 10762L,
+            "equipment-problem-with-brakes" to 10763L, "equipment-problem-with-chassis-or-suspension" to 10764L,
+            "equipment-problem-with-cooling-system" to 10765L, "equipment-problem-with-doors" to 10766L,
+            "equipment-problem-with-electrical" to 10767L, "equipment-problem-with-engine" to 10768L,
+            "equipment-problem-with-exterior-or-body" to 10769L, "equipment-problem-with-fare-collection" to 10770L,
+            "equipment-problem-with-fuel-or-exhaust" to 10771L, "equipment-problem-with-horn" to 10772L,
+            "equipment-problem-with-interior" to 10773L, "equipment-problem-with-liftkneeling" to 10774L,
+            "equipment-problem-with-lights" to 10775L, "equipment-problem-with-lubrication" to 10776L,
+            "equipment-problem-with-radio-or-communication" to 10777L, "equipment-problem-with-signs" to 10778L,
+            "equipment-problem-with-steering" to 10779L, "equipment-problem-with-tires" to 10780L,
+            "equipment-problem-with-transmission" to 10781L, "equipment-problem-with-unknown-alarm" to 10782L,
+            "equipment-problem-with-wipers" to 10783L, "fare-dispute-expired-pass" to 10784L,
+            "fare-dispute-expired-transfer" to 10785L, "fare-dispute-expired-upgrade" to 10786L,
+            "fare-dispute-other" to 10787L, "fare-dispute-refuses-to-pay" to 10788L,
+            "lift-passenger-cycle-completed" to 10789L, "lift-passenger-ready-to-alight" to 10790L,
+            "lift-passenger-ready-to-board" to 10791L, "lost-article" to 10792L, "objects-thrown" to 10793L,
+            "passenger-accident-alighting" to 10794L, "passenger-accident-boarding" to 10795L,
+            "passenger-accident-fallen-on-board" to 10796L, "passenger-load" to 10797L,
+            "passenger-accident-other" to 10798L, "passenger-sick-or-injured" to 10799L, "right-of-way" to 10800L,
+            "theft" to 10801L, "theft-of-service" to 10802L, "waiting-to-get-relief-for-schedule-break" to 10803L,
+            "waiting-to-get-relief-after-run-is-finished" to 10804L, "waiting-to-provide-relief" to 10805L,
+            "unknown-object" to 11009L, "tire" to 11010L, "rim" to 11011L, "retread" to 11012L, "trash" to 11013L,
+            "cargo" to 11014L, "diesel" to 11015L, "gasoline" to 11016L, "anti-freeze" to 11017L,
+            "propane-gas" to 11061L, "alternative-fuel" to 11060L, "seat-belts" to 11018L, "litter-container" to 11019L,
+            "all-Terrain-vehicle" to 11020L, "seaplane" to 11021L, "chairlift" to 11022L, "fishing-pier" to 11023L,
+            "telephone" to 11025L, "railroad-cross-buck" to 11024L, "horn" to 11048L, "train" to 11047L,
+            "deer" to 11049L, "horse" to 11051L, "cattle" to 11050L, "golf-cart" to 11052L, "services" to 11056L,
+            "motorist-services" to 11059L, "food-services" to 11053L, "roadside-table" to 11055L,
+            "ambulance-staging-point" to 11054L, "fallout" to 11026L, "medical" to 11027L, "chemical" to 11028L,
+            "welfare" to 11029L, "decontamination" to 11063L, "evacuation" to 11030L, "registration" to 11062L,
+            "emergency" to 11064L, "left-arrow-signal" to 11031L, "ahead-arrow-signal" to 11032L,
+            "right-arrow-signal" to 11033L, "green-light-signal" to 11034L, "green-arrow-signal" to 11035L,
+            "yellow-light-signal" to 11036L, "yellow-arrow-signal" to 11037L, "red-light-signal" to 11038L,
+            "red-arrow-signal" to 11039L, "extended-green-signal" to 11040L, "advance-arrow-signal" to 11041L,
+            "pedestrian-Signal-Stop" to 11042L, "pedestrian-Signal-Caution" to 11043L,
+            "pedestrian-Signal-Walk" to 11044L, "pedestrian-Signal-Light" to 11045L,
+            "pedestrian-Signal-Time-Display" to 11046L, "prohibit-None-Allowed-LU-LT-L45-S-R45-RT-RU" to 11264L,
+            "prohibit-RU-Allowed-LU-LT-L45-S-R45-RT" to 11265L, "prohibit-RT-Allowed-LU-LT-L45-S-R45-RU" to 11266L,
+            "prohibit-RT-RU-Allowed-LU-LT-L45-S-R45" to 11267L, "prohibit-R45-Allowed-LU-LT-L45-S-RT-RU" to 11268L,
+            "prohibit-R45-RU-Allowed-LU-LT-L45-S-RT" to 11269L, "prohibit-R45-RT-Allowed-LU-LT-L45-S-RU" to 11270L,
+            "prohibit-R45-RT-RU-Allowed-LU-LT-L45-S" to 11271L, "prohibit-S-Allowed-LU-LT-L45-R45-RT-RU" to 11272L,
+            "prohibit-S-RU-Allowed-LU-LT-L45-R45-RT" to 11273L, "prohibit-S-RT-Allowed-LU-LT-L45-R45-RU" to 11274L,
+            "prohibit-S-RT-RU-Allowed-LU-LT-L45-R45" to 11275L, "prohibit-S-R45-Allowed-LU-LT-L45-RT-RU" to 11276L,
+            "prohibit-S-R45-RU-Allowed-LU-LT-L45-RT" to 11277L, "prohibit-S-R45-RT-Allowed-LU-LT-L45-RU" to 11278L,
+            "prohibit-S-R45-RT-RU-Allowed-LU-LT-L45" to 11279L, "prohibit-L45-Allowed-LU-LT-S-R45-RT-RU" to 11280L,
+            "prohibit-L45-RU-Allowed-LU-LT-S-R45-RT" to 11281L, "prohibit-L45-RT-Allowed-LU-LT-S-R45-RU" to 11282L,
+            "prohibit-L45-RT-RU-Allowed-LU-LT-S-R45" to 11283L, "prohibit-L45-R45-Allowed-LU-LT-S-RT-RU" to 11284L,
+            "prohibit-L45-R45-RU-Allowed-LU-LT-S-RT" to 11285L, "prohibit-L45-R45-RT-Allowed-LU-LT-S-RU" to 11286L,
+            "prohibit-L45-R45-RT-RU-Allowed-LU-LT-S" to 11287L, "prohibit-L45-S-Allowed-LU-LT-R45-RT-RU" to 11288L,
+            "prohibit-L45-S-RU-Allowed-LU-LT-R45-RT" to 11289L, "prohibit-L45-S-RT-Allowed-LU-LT-R45-RU" to 11290L,
+            "prohibit-L45-S-RT-RU-Allowed-LU-LT-R45" to 11291L, "prohibit-L45-S-R45-Allowed-LU-LT-RT-RU" to 11292L,
+            "prohibit-L45-S-R45-RU-Allowed-LU-LT-RT" to 11293L, "prohibit-L45-S-R45-RT-Allowed-LU-LT-RU" to 11294L,
+            "prohibit-L45-S-R45-RT-RU-Allowed-LU-LT" to 11295L, "prohibit-LT-Allowed-LU-L45-S-R45-RT-RU" to 11296L,
+            "prohibit-LT-RU-Allowed-LU-L45-S-R45-RT" to 11297L, "prohibit-LT-RT-Allowed-LU-L45-S-R45-RU" to 11298L,
+            "prohibit-LT-RT-RU-Allowed-LU-L45-S-R45" to 11299L, "prohibit-LT-R45-Allowed-LU-L45-S-RT-RU" to 11300L,
+            "prohibit-LT-R45-RU-Allowed-LU-L45-S-RT" to 11301L, "prohibit-LT-R45-RT-Allowed-LU-L45-S-RU" to 11302L,
+            "prohibit-LT-R45-RT-RU-Allowed-LU-L45-S" to 11303L, "prohibit-LT-S-Allowed-LU-L45-R45-RT-RU" to 11304L,
+            "prohibit-LT-S-RU-Allowed-LU-L45-R45-RT" to 11305L, "prohibit-LT-S-RT-Allowed-LU-L45-R45-RU" to 11306L,
+            "prohibit-LT-S-RT-RU-Allowed-LU-L45-R45" to 11307L, "prohibit-LT-S-R45-Allowed-LU-L45-RT-RU" to 11308L,
+            "prohibit-LT-S-R45-RU-Allowed-LU-L45-RT" to 11309L, "prohibit-LT-S-R45-RT-Allowed-LU-L45-RU" to 11310L,
+            "prohibit-LT-S-R45-RT-RU-Allowed-LU-L45" to 11311L, "prohibit-LT-L45-Allowed-LU-S-R45-RT-RU" to 11312L,
+            "prohibit-LT-L45-RU-Allowed-LU-S-R45-RT" to 11313L, "prohibit-LT-L45-RT-Allowed-LU-S-R45-RU" to 11314L,
+            "prohibit-LT-L45-RT-RU-Allowed-LU-S-R45" to 11315L, "prohibit-LT-L45-R45-Allowed-LU-S-RT-RU" to 11316L,
+            "prohibit-LT-L45-R45-RU-Allowed-LU-S-RT" to 11317L, "prohibit-LT-L45-R45-RT-Allowed-LU-S-RU" to 11318L,
+            "prohibit-LT-L45-R45-RT-RU-Allowed-LU-S" to 11319L, "prohibit-LT-L45-S-Allowed-LU-R45-RT-RU" to 11320L,
+            "prohibit-LT-L45-S-RU-Allowed-LU-R45-RT" to 11321L, "prohibit-LT-L45-S-RT-Allowed-LU-R45-RU" to 11322L,
+            "prohibit-LT-L45-S-RT-RU-Allowed-LU-R45" to 11323L, "prohibit-LT-L45-S-R45-Allowed-LU-RT-RU" to 11324L,
+            "prohibit-LT-L45-S-R45-RU-Allowed-LU-RT" to 11325L, "prohibit-LT-L45-S-R45-RT-Allowed-LU-RU" to 11326L,
+            "prohibit-LT-L45-S-R45-RT-RU-Allowed-LU" to 11327L, "prohibit-LU-Allowed-LT-L45-S-R45-RT-RU" to 11328L,
+            "prohibit-LU-RU-Allowed-LT-L45-S-R45-RT" to 11329L, "prohibit-LU-RT-Allowed-LT-L45-S-R45-RU" to 11330L,
+            "prohibit-LU-RT-RU-Allowed-LT-L45-S-R45" to 11331L, "prohibit-LU-R45-Allowed-LT-L45-S-RT-RU" to 11332L,
+            "prohibit-LU-R45-RU-Allowed-LT-L45-S-RT" to 11333L, "prohibit-LU-R45-RT-Allowed-LT-L45-S-RU" to 11334L,
+            "prohibit-LU-R45-RT-RU-Allowed-LT-L45-S" to 11335L, "prohibit-LU-S-Allowed-LT-L45-R45-RT-RU" to 11336L,
+            "prohibit-LU-S-RU-Allowed-LT-L45-R45-RT" to 11337L, "prohibit-LU-S-RT-Allowed-LT-L45-R45-RU" to 11338L,
+            "prohibit-LU-S-RT-RU-Allowed-LT-L45-R45" to 11339L, "prohibit-LU-S-R45-Allowed-LT-L45-RT-RU" to 11340L,
+            "prohibit-LU-S-R45-RU-Allowed-LT-L45-RT" to 11341L, "prohibit-LU-S-R45-RT-Allowed-LT-L45-RU" to 11342L,
+            "prohibit-LU-S-R45-RT-RU-Allowed-LT-L45" to 11343L, "prohibit-LU-L45-Allowed-LT-S-R45-RT-RU" to 11344L,
+            "prohibit-LU-L45-RU-Allowed-LT-S-R45-RT" to 11345L, "prohibit-LU-L45-RT-Allowed-LT-S-R45-RU" to 11346L,
+            "prohibit-LU-L45-RT-RU-Allowed-LT-S-R45" to 11347L, "prohibit-LU-L45-R45-Allowed-LT-S-RT-RU" to 11348L,
+            "prohibit-LU-L45-R45-RU-Allowed-LT-S-RT" to 11349L, "prohibit-LU-L45-R45-RT-Allowed-LT-S-RU" to 11350L,
+            "prohibit-LU-L45-R45-RT-RU-Allowed-LT-S" to 11351L, "prohibit-LU-L45-S-Allowed-LT-R45-RT-RU" to 11352L,
+            "prohibit-LU-L45-S-RU-Allowed-LT-R45-RT" to 11353L, "prohibit-LU-L45-S-RT-Allowed-LT-R45-RU" to 11354L,
+            "prohibit-LU-L45-S-RT-RU-Allowed-LT-R45" to 11355L, "prohibit-LU-L45-S-R45-Allowed-LT-RT-RU" to 11356L,
+            "prohibit-LU-L45-S-R45-RU-Allowed-LT-RT" to 11357L, "prohibit-LU-L45-S-R45-RT-Allowed-LT-RU" to 11358L,
+            "prohibit-LU-L45-S-R45-RT-RU-Allowed-LT" to 11359L, "prohibit-LU-LT-Allowed-L45-S-R45-RT-RU" to 11360L,
+            "prohibit-LU-LT-RU-Allowed-L45-S-R45-RT" to 11361L, "prohibit-LU-LT-RT-Allowed-L45-S-R45-RU" to 11362L,
+            "prohibit-LU-LT-RT-RU-Allowed-L45-S-R45" to 11363L, "prohibit-LU-LT-R45-Allowed-L45-S-RT-RU" to 11364L,
+            "prohibit-LU-LT-R45-RU-Allowed-L45-S-RT" to 11365L, "prohibit-LU-LT-R45-RT-Allowed-L45-S-RU" to 11366L,
+            "prohibit-LU-LT-R45-RT-RU-Allowed-L45-S" to 11367L, "prohibit-LU-LT-S-Allowed-L45-R45-RT-RU" to 11368L,
+            "prohibit-LU-LT-S-RU-Allowed-L45-R45-RT" to 11369L, "prohibit-LU-LT-S-RT-Allowed-L45-R45-RU" to 11370L,
+            "prohibit-LU-LT-S-RT-RU-Allowed-L45-R45" to 11371L, "prohibit-LU-LT-S-R45-Allowed-L45-RT-RU" to 11372L,
+            "prohibit-LU-LT-S-R45-RU-Allowed-L45-RT" to 11373L, "prohibit-LU-LT-S-R45-RT-Allowed-L45-RU" to 11374L,
+            "prohibit-LU-LT-S-R45-RT-RU-Allowed-L45" to 11375L, "prohibit-LU-LT-L45-Allowed-S-R45-RT-RU" to 11376L,
+            "prohibit-LU-LT-L45-RU-Allowed-S-R45-RT" to 11377L, "prohibit-LU-LT-L45-RT-Allowed-S-R45-RU" to 11378L,
+            "prohibit-LU-LT-L45-RT-RU-Allowed-S-R45" to 11379L, "prohibit-LU-LT-L45-R45-Allowed-S-RT-RU" to 11380L,
+            "prohibit-LU-LT-L45-R45-RU-Allowed-S-RT" to 11381L, "prohibit-LU-LT-L45-R45-RT-Allowed-S-RU" to 11382L,
+            "prohibit-LU-LT-L45-R45-RT-RU-Allowed-S" to 11383L, "prohibit-LU-LT-L45-S-Allowed-R45-RT-RU" to 11384L,
+            "prohibit-LU-LT-L45-S-RU-Allowed-R45-RT" to 11385L, "prohibit-LU-LT-L45-S-RT-Allowed-R45-RU" to 11386L,
+            "prohibit-LU-LT-L45-S-RT-RU-Allowed-R45" to 11387L, "prohibit-LU-LT-L45-S-R45-Allowed-RT-RU" to 11388L,
+            "prohibit-LU-LT-L45-S-R45-RU-Allowed-RT" to 11389L, "prohibit-LU-LT-L45-S-R45-RT-Allowed-RU" to 11390L,
+            "prohibit-LU-LT-L45-S-R45-RT-RU-Allowed-None" to 11391L, "n1-16th" to 11521L, "n1-10th" to 11522L,
+            "n1-8th" to 11523L, "n1-4th" to 11524L, "n1-3rd" to 11525L, "n1-2" to 11526L, "n3-4" to 11527L,
+            "n300" to 11531L, "n350" to 11532L, "n400" to 11533L, "n450" to 11534L, "n500" to 11535L, "n550" to 11536L,
+            "n600" to 11537L, "n650" to 11538L, "n700" to 11539L, "n750" to 11540L, "n800" to 11541L, "n850" to 11542L,
+            "n900" to 11543L, "n950" to 11544L, "n1000" to 11545L, "n1100" to 11546L, "n1200" to 11547L,
+            "n1300" to 11548L, "n1400" to 11549L, "n1500" to 11550L, "n1600" to 11551L, "n1700" to 11552L,
+            "n1800" to 11553L, "n1900" to 11554L, "n2000" to 11555L, "n2100" to 11556L, "n2200" to 11557L,
+            "n2300" to 11558L, "n2400" to 11559L, "n2500" to 11560L, "n2600" to 11561L, "n2700" to 11562L,
+            "n2800" to 11563L, "n2900" to 11564L, "n3000" to 11565L, "n3500" to 11566L, "n4000" to 11567L,
+            "n4500" to 11568L, "n5000" to 11569L, "n5500" to 11570L, "n6000" to 11571L, "n6500" to 11572L,
+            "n7000" to 11573L, "n7500" to 11574L, "n8000" to 11575L, "n8500" to 11576L, "n9000" to 11577L,
+            "n9500" to 11578L, "n10000" to 11579L, "n11000" to 11580L, "n12000" to 11581L, "n13000" to 11582L,
+            "n14000" to 11583L, "n15000" to 11584L, "n16000" to 11585L, "n17000" to 11586L, "n18000" to 11587L,
+            "n19000" to 11588L, "n20000" to 11589L, "n21000" to 11590L, "n22000" to 11591L, "n23000" to 11592L,
+            "n24000" to 11593L, "n25000" to 11594L, "n26000" to 11595L, "n27000" to 11596L, "n28000" to 11597L,
+            "n29000" to 11598L, "n30000" to 11599L, "n35000" to 11600L, "n40000" to 11601L, "n45000" to 11602L,
+            "n50000" to 11603L, "n55000" to 11604L, "n60000" to 11605L, "n65000" to 11606L, "n70000" to 11607L,
+            "n75000" to 11608L, "n80000" to 11609L, "n85000" to 11610L, "n90000" to 11611L, "n95000" to 11612L,
+            "n100000" to 11613L, "name-follows" to 11777L, "freeway" to 11778L, "us-Route" to 11779L,
+            "state-Route" to 11780L, "interstate" to 11781L, "business-Loop" to 11782L, "spur" to 11797L,
+            "junction" to 11798L, "alternative" to 11783L, "county-Route" to 11784L, "forest-Route" to 11785L,
+            "farm-to-Market-Route" to 11786L, "eisenhower-Interstate-System" to 11787L, "americas-Byways" to 11788L,
+            "national-Network-Route" to 11789L, "scenic-Area" to 11790L, "parking-Area" to 11791L,
+            "weight-Station" to 11792L, "road" to 11793L, "exit" to 11794L, "historical-route" to 11795L,
+            "state-line" to 11796L, "bicycle-route" to 11799L, "bicycle-interstate-route" to 11800L,
+            "national-park" to 11801L, "bear-viewing-area" to 12033L, "deer-viewing-area" to 12034L,
+            "drinking-water" to 12035L, "environmental-study-area" to 12036L, "falling-rocks" to 12037L,
+            "firearms" to 12038L, "leashed-pets" to 12039L, "point-of-interest" to 12040L, "smoking" to 12041L,
+            "dog" to 12042L, "tent-camping" to 12043L, "trailer-camping" to 12044L, "first-aid" to 12045L,
+            "handicapped" to 12046L, "mechanic" to 12047L, "trailer-sanitary-station" to 12048L,
+            "viewing-area" to 12049L, "scenic-overlook" to 12095L, "campfire" to 12050L, "locker" to 12051L,
+            "sleeping" to 12052L, "trail" to 12053L, "climbing" to 12054L, "rock-climbing" to 12055L,
+            "hunting" to 12056L, "playground" to 12057L, "rock-collecting" to 12058L, "spelunking" to 12059L,
+            "bicycle-trail" to 12060L, "hiking-trail" to 12061L, "horse-trail" to 12062L,
+            "trail-interpretive-auto" to 12063L, "trail-interpretive-pedestrian" to 12064L,
+            "trail-road-for-4WD-vehicles" to 12065L, "trail-for-trail-bikes" to 12066L, "archer" to 12067L,
+            "hang-glider" to 12068L, "boat-tours" to 12069L, "canoeing" to 12070L, "diving" to 12071L,
+            "scuba-diving" to 12072L, "fishing" to 12073L, "marine-recreation-area" to 12074L, "motorboating" to 12075L,
+            "boat-ramp" to 12076L, "rowboating" to 12077L, "sailboating" to 12078L, "water-skiing" to 12079L,
+            "surfing" to 12080L, "swimming" to 12081L, "wading" to 12082L, "hand-launch" to 12083L, "kayak" to 12084L,
+            "wind-surf" to 12085L, "ice-skating" to 12086L, "ski-jumping" to 12087L, "bobbing" to 12088L,
+            "cross-country-skiing" to 12089L, "downhill-skiing" to 12090L, "sledding" to 12091L,
+            "snowmobiling" to 12092L, "snowshoeing" to 12093L, "winter-recreation-area" to 12094L,
+            "regulatory-sign" to 12289L, "warning-sign" to 12290L, "information-sign" to 12291L,
+            "construction-sign" to 12292L, "guide-sign" to 12293L, "stop" to 12294L, "yield" to 12295L,
+            "caution" to 12330L, "temporary" to 12331L, "to-oncoming-traffic" to 12296L, "four-way" to 12297L,
+            "all-way" to 12298L, "one-way" to 12329L, "zone" to 12299L, "narrows" to 12300L, "widens" to 12301L,
+            "reduced" to 12302L, "combined" to 12303L, "minimum" to 12304L, "maximum" to 12305L,
+            "divided-road" to 12306L, "double-arrow" to 12307L, "dead-end" to 12308L, "no-outlet" to 12309L,
+            "wrong-way" to 12310L, "do-not-enter" to 12314L, "nDetour" to 12312L, "chevron" to 12313L,
+            "t-intersection-to-the-side" to 12315L, "t-intersection-oncoming" to 12316L,
+            "y-intersection-to-the-side" to 12317L, "y-intersection-oncoming" to 12318L,
+            "four-way-divided-highway-crossing" to 12319L, "t-way-divided-highway-crossing" to 12320L,
+            "light-rail-divided-highway-crossing" to 12321L, "light-rail-t-divided-highway-crossing" to 12322L,
+            "side-road-to-right" to 12323L, "side-road-to-left" to 12324L, "side-road-to-right-at-angle" to 12325L,
+            "side-road-to-left-at-angle" to 12326L, "entering-roadway-merge" to 12327L,
+            "entering-roadway-added-lane" to 12328L, "n1" to 12545L, "n2" to 12546L, "n3" to 12547L, "n4" to 12548L,
+            "n5" to 12549L, "n6" to 12550L, "n7" to 12551L, "n8" to 12552L, "n9" to 12553L, "n10" to 12554L,
+            "n11" to 12555L, "n12" to 12556L, "n13" to 12557L, "n14" to 12558L, "n15" to 12559L, "n16" to 12560L,
+            "n17" to 12561L, "n18" to 12562L, "n19" to 12563L, "n20" to 12564L, "n21" to 12565L, "n22" to 12566L,
+            "n23" to 12567L, "n24" to 12568L, "n25" to 12569L, "n26" to 12570L, "n27" to 12571L, "n28" to 12572L,
+            "n29" to 12573L, "n30" to 12574L, "n31" to 12575L, "n32" to 12576L, "n33" to 12577L, "n34" to 12578L,
+            "n35" to 12579L, "n36" to 12580L, "n37" to 12581L, "n38" to 12582L, "n39" to 12583L, "n40" to 12584L,
+            "n41" to 12585L, "n42" to 12586L, "n43" to 12587L, "n44" to 12588L, "n45" to 12589L, "n46" to 12590L,
+            "n47" to 12591L, "n48" to 12592L, "n49" to 12593L, "n50" to 12594L, "n51" to 12595L, "n52" to 12596L,
+            "n53" to 12597L, "n54" to 12598L, "n55" to 12599L, "n56" to 12600L, "n57" to 12601L, "n58" to 12602L,
+            "n59" to 12603L, "n60" to 12604L, "n61" to 12605L, "n62" to 12606L, "n63" to 12607L, "n64" to 12608L,
+            "n65" to 12609L, "n66" to 12610L, "n67" to 12611L, "n68" to 12612L, "n69" to 12613L, "n70" to 12614L,
+            "n71" to 12615L, "n72" to 12616L, "n73" to 12617L, "n74" to 12618L, "n75" to 12619L, "n76" to 12620L,
+            "n77" to 12621L, "n78" to 12622L, "n79" to 12623L, "n80" to 12624L, "n81" to 12625L, "n82" to 12626L,
+            "n83" to 12627L, "n84" to 12628L, "n85" to 12629L, "n86" to 12630L, "n87" to 12631L, "n88" to 12632L,
+            "n89" to 12633L, "n90" to 12634L, "n91" to 12635L, "n92" to 12636L, "n93" to 12637L, "n94" to 12638L,
+            "n95" to 12639L, "n96" to 12640L, "n97" to 12641L, "n98" to 12642L, "n99" to 12643L, "n100" to 12644L,
+            "n101" to 12645L, "n102" to 12646L, "n103" to 12647L, "n104" to 12648L, "n105" to 12649L, "n106" to 12650L,
+            "n107" to 12651L, "n108" to 12652L, "n109" to 12653L, "n110" to 12654L, "n111" to 12655L, "n112" to 12656L,
+            "n113" to 12657L, "n114" to 12658L, "n115" to 12659L, "n116" to 12660L, "n117" to 12661L, "n118" to 12662L,
+            "n119" to 12663L, "n120" to 12664L, "n121" to 12665L, "n122" to 12666L, "n123" to 12667L, "n124" to 12668L,
+            "n125" to 12669L, "n126" to 12670L, "n127" to 12671L, "n128" to 12672L, "n129" to 12673L, "n130" to 12674L,
+            "n131" to 12675L, "n132" to 12676L, "n133" to 12677L, "n134" to 12678L, "n135" to 12679L, "n136" to 12680L,
+            "n137" to 12681L, "n138" to 12682L, "n139" to 12683L, "n140" to 12684L, "n141" to 12685L, "n142" to 12686L,
+            "n143" to 12687L, "n144" to 12688L, "n145" to 12689L, "n146" to 12690L, "n147" to 12691L, "n148" to 12692L,
+            "n149" to 12693L, "n150" to 12694L, "n151" to 12695L, "n152" to 12696L, "n153" to 12697L, "n154" to 12698L,
+            "n155" to 12699L, "n156" to 12700L, "n157" to 12701L, "n158" to 12702L, "n159" to 12703L, "n160" to 12704L,
+            "n161" to 12705L, "n162" to 12706L, "n163" to 12707L, "n164" to 12708L, "n165" to 12709L, "n166" to 12710L,
+            "n167" to 12711L, "n168" to 12712L, "n169" to 12713L, "n170" to 12714L, "n171" to 12715L, "n172" to 12716L,
+            "n173" to 12717L, "n174" to 12718L, "n175" to 12719L, "n176" to 12720L, "n177" to 12721L, "n178" to 12722L,
+            "n179" to 12723L, "n180" to 12724L, "n181" to 12725L, "n182" to 12726L, "n183" to 12727L, "n184" to 12728L,
+            "n185" to 12729L, "n186" to 12730L, "n187" to 12731L, "n188" to 12732L, "n189" to 12733L, "n190" to 12734L,
+            "n191" to 12735L, "n192" to 12736L, "n193" to 12737L, "n194" to 12738L, "n195" to 12739L, "n196" to 12740L,
+            "n197" to 12741L, "n198" to 12742L, "n199" to 12743L, "n200" to 12744L, "n201" to 12745L, "n202" to 12746L,
+            "n203" to 12747L, "n204" to 12748L, "n205" to 12749L, "n206" to 12750L, "n207" to 12751L, "n208" to 12752L,
+            "n209" to 12753L, "n210" to 12754L, "n211" to 12755L, "n212" to 12756L, "n213" to 12757L, "n214" to 12758L,
+            "n215" to 12759L, "n216" to 12760L, "n217" to 12761L, "n218" to 12762L, "n219" to 12763L, "n220" to 12764L,
+            "n221" to 12765L, "n222" to 12766L, "n223" to 12767L, "n224" to 12768L, "n225" to 12769L, "n226" to 12770L,
+            "n227" to 12771L, "n228" to 12772L, "n229" to 12773L, "n230" to 12774L, "n231" to 12775L, "n232" to 12776L,
+            "n233" to 12777L, "n234" to 12778L, "n235" to 12779L, "n236" to 12780L, "n237" to 12781L, "n238" to 12782L,
+            "n239" to 12783L, "n240" to 12784L, "n241" to 12785L, "n242" to 12786L, "n243" to 12787L, "n244" to 12788L,
+            "n245" to 12789L, "n246" to 12790L, "n247" to 12791L, "n248" to 12792L, "n249" to 12793L, "n250" to 12794L,
+            "n251" to 12795L, "n252" to 12796L, "n253" to 12797L, "n254" to 12798L, "n255" to 12799L,
+            "alabama" to 12801L, "alaska" to 12802L, "american-Samoa" to 12803L, "arizona" to 12804L,
+            "arkansas" to 12805L, "california" to 12806L, "colorado" to 12807L, "connecticut" to 12808L,
+            "delaware" to 12809L, "district-of-Columbia" to 12810L, "florida" to 12811L, "georgia" to 12812L,
+            "guam" to 12813L, "hawaii" to 12814L, "idaho" to 12815L, "illinois" to 12816L, "indiana" to 12817L,
+            "iowa" to 12818L, "kansas" to 12819L, "kentucky" to 12820L, "louisiana" to 12821L, "maine" to 12822L,
+            "maryland" to 12823L, "massachusetts" to 12824L, "michigan" to 12825L, "minnesota" to 12826L,
+            "mississippi" to 12827L, "missouri" to 12828L, "montana" to 12829L, "nebraska" to 12830L,
+            "nevada" to 12831L, "new-Hampshire" to 12832L, "new-Jersey" to 12833L, "new-Mexico" to 12834L,
+            "new-York" to 12835L, "north-Carolina" to 12836L, "north-Dakota" to 12837L,
+            "northern-Marianas-Islands" to 12838L, "ohio" to 12839L, "oklahoma" to 12840L, "oregon" to 12841L,
+            "pennsylvania" to 12842L, "puerto-rico" to 12843L, "rhode-Island" to 12844L, "south-Carolina" to 12845L,
+            "south-Dakota" to 12846L, "tennessee" to 12847L, "texas" to 12848L, "utah" to 12849L, "vermont" to 12850L,
+            "virginia" to 12851L, "virgin-Islands" to 12852L, "washington" to 12853L, "west-Virginia" to 12854L,
+            "wisconsin" to 12855L, "wyoming" to 12856L, "rest-room" to 13057L, "mens-rest-room" to 13058L,
+            "womens-rest-room" to 13059L, "family-rest-room" to 13060L, "dam" to 13061L, "fish-hatchery" to 13062L,
+            "information" to 13063L, "lighthouse" to 13064L, "lookout-tower" to 13065L, "ranger-station" to 13066L,
+            "grocery-store" to 13068L, "lodging" to 13069L, "post-office" to 13070L, "picnic-shelter" to 13072L,
+            "group-camping" to 13073L, "group-picnicking" to 13074L, "n24-hour-pharmacy" to 13075L, "kennel" to 13076L,
+            "laundry-facilities" to 13077L, "shower-facilities" to 13078L, "amphitheater" to 13079L, "stable" to 13080L,
+            "hospital" to 13081L, "emergency-medical-service-point" to 13082L, "library" to 13083L,
+            "recycling-collection-center" to 13084L, "school" to 13085L, "alley" to 13313L, "annex" to 13314L,
+            "arcade" to 13315L, "avenue" to 13316L, "bayoo" to 13317L, "beach" to 13318L, "bend" to 13319L,
+            "bluff" to 13320L, "bottom" to 13321L, "boulevard" to 13322L, "branch" to 13323L, "nBridge" to 13324L,
+            "brook" to 13325L, "burg" to 13326L, "bypass" to 13327L, "camp" to 13328L, "canyon" to 13329L,
+            "cape" to 13330L, "causeway" to 13331L, "nCenter" to 13332L, "circle" to 13333L, "cliff" to 13334L,
+            "club" to 13335L, "common" to 13336L, "corner" to 13337L, "course" to 13338L, "court" to 13339L,
+            "cove" to 13340L, "creek" to 13341L, "crescent" to 13342L, "crest" to 13343L, "nCrossing" to 13344L,
+            "crossroad" to 13345L, "curve" to 13346L, "dale" to 13347L, "nDam" to 13348L, "divide" to 13349L,
+            "drive" to 13350L, "estate" to 13351L, "expressway" to 13352L, "extension" to 13353L, "fall" to 13354L,
+            "nFerry" to 13355L, "field" to 13356L, "flat" to 13357L, "ford" to 13358L, "forest" to 13359L,
+            "forge" to 13360L, "fork" to 13361L, "fort" to 13362L, "nFreeway" to 13363L, "garden" to 13364L,
+            "gateway" to 13365L, "glen" to 13366L, "green" to 13367L, "grove" to 13368L, "harbor" to 13369L,
+            "haven" to 13370L, "heights" to 13371L, "highway" to 13372L, "nHill" to 13373L, "hollow" to 13374L,
+            "inlet" to 13375L, "nIsland" to 13376L, "isle" to 13377L, "nJunction" to 13378L, "key" to 13379L,
+            "knoll" to 13380L, "lake" to 13381L, "land" to 13382L, "landing" to 13383L, "nLane" to 13384L,
+            "light" to 13385L, "loaf" to 13386L, "lock" to 13387L, "lodge" to 13388L, "loop" to 13389L,
+            "mall" to 13390L, "manor" to 13391L, "meadow" to 13392L, "mews" to 13393L, "mill" to 13394L,
+            "mission" to 13395L, "motorway" to 13396L, "mount" to 13397L, "mountain" to 13398L, "neck" to 13399L,
+            "orchard" to 13400L, "oval" to 13401L, "nOverpass" to 13402L, "park" to 13403L, "parkway" to 13404L,
+            "nPass" to 13405L, "passage" to 13406L, "path" to 13407L, "pike" to 13408L, "pine" to 13409L,
+            "plains" to 13410L, "plaza" to 13411L, "point" to 13412L, "port" to 13413L, "prairie" to 13414L,
+            "radial" to 13415L, "ramp" to 13416L, "ranch" to 13417L, "rapid" to 13418L, "rest" to 13419L,
+            "ridge" to 13420L, "river" to 13421L, "nRoad" to 13422L, "route" to 13423L, "row" to 13424L,
+            "rue" to 13425L, "run" to 13426L, "shoal" to 13427L, "shore" to 13428L, "skyway" to 13429L,
+            "spring" to 13430L, "nSpur" to 13431L, "square" to 13432L, "nStation" to 13433L, "stravenue" to 13434L,
+            "stream" to 13435L, "street" to 13436L, "summit" to 13437L, "terrace" to 13438L, "throughway" to 13439L,
+            "trace" to 13440L, "nTrack" to 13441L, "trafficway" to 13442L, "nTrail" to 13443L, "nTunnel" to 13444L,
+            "turnpike" to 13445L, "nUnderpass" to 13446L, "union" to 13447L, "valley" to 13448L, "viaduct" to 13449L,
+            "view" to 13450L, "village" to 13451L, "ville" to 13452L, "vista" to 13453L, "nWalk" to 13454L,
+            "wall" to 13455L, "way" to 13456L, "well" to 13457L, "ahead" to 13569L, "here" to 13570L,
+            "here-to" to 13571L, "here-to-alley" to 13572L, "here-to-corner" to 13573L, "here-to-sign" to 13574L,
+            "between-signs" to 13575L, "between" to 13633L, "this-side-of-street" to 13576L,
+            "this-side-of-sign" to 13577L, "right" to 13579L, "left" to 13580L, "begin-point" to 13581L,
+            "next" to 13582L, "starting-start" to 13611L, "ends-end" to 13583L, "other-Side" to 13584L,
+            "crossing" to 13585L, "crosswalks" to 13586L, "center-strip" to 13587L, "lane" to 13588L,
+            "shelter" to 13634L, "center" to 13635L, "hill" to 13589L, "both-ways-left-and-right" to 13590L,
+            "both-ways-45-degree-angle-tilting-right" to 13591L, "both-ways-45-degree-angle-tilting-left" to 13592L,
+            "both-directions-of-travel" to 13593L, "left-arrow" to 13610L, "left-turn" to 13594L,
+            "left-45-degree-arrow" to 13595L, "left-45-degree-turn" to 13596L, "ahead-and-to-the-left" to 13597L,
+            "ahead-and-to-the-left-at-a-45-degree-angle" to 13598L, "right-arrow" to 13609L, "right-turn" to 13599L,
+            "right-45-degree-arrow" to 13600L, "right-45-degree-turn" to 13601L, "ahead-and-to-the-right" to 13602L,
+            "ahead-and-to-the-right-at-a-45-degree-angle" to 13603L, "downward-left-45-degree" to 13604L,
+            "downward-right-45-degree" to 13605L, "downward-left-and-right-45-degree" to 13606L,
+            "reverse-turn-to-right" to 13636L, "reverse-turn-to-left" to 13637L, "reverse-curve-to-right" to 13638L,
+            "reverse-curve-to-left" to 13639L, "two-lane-reverse-curve-to-right" to 13623L,
+            "two-lane-reverse-curve-to-left" to 13624L, "three-lane-reverse-curve-to-right" to 13625L,
+            "three-lane-reverse-curve-to-left" to 13626L, "winding-road-to-right" to 13640L,
+            "winding-road-to-left" to 13641L, "chevron-right" to 13613L, "chevron-left" to 13614L,
+            "right-turn-with-junction" to 13615L, "left-turn-with-junction" to 13616L, "hairpin-right" to 13617L,
+            "hairpin-left" to 13618L, "truck-rollover-right" to 13619L, "truck-rollover-left" to 13620L,
+            "n270-degree-turn-right" to 13621L, "n270-degree-turn-left" to 13622L,
+            "double-reverse-curve-to-right" to 13627L, "double-reverse-curve-to-left" to 13628L,
+            "two-lane-double-reverse-curve-to-right" to 13629L, "two-lane-double-reverse-curve-to-left" to 13630L,
+            "three-lane-double-reverse-curve-to-right" to 13631L, "three-lane-double-reverse-curve-to-left" to 13632L)
+    private val LaneRoadway_NAMES = mapOf("all-roadways" to 8193L, "through-lanes" to 8194L, "left-lane" to 8195L,
+            "right-lane" to 8196L, "center-lane" to 8197L, "middle-lanes" to 8198L, "middle-two-lanes" to 8199L,
+            "right-turning-lanes" to 8200L, "left-turning-lanes" to 8201L, "upper-deck-lanes" to 8236L,
+            "lower-deck-lanes" to 8237L, "reversible-lanes" to 8238L, "right-exit-lanes" to 8239L,
+            "left-exit-lanes" to 8240L, "right-merging-lanes" to 8241L, "left-merging-lanes" to 8242L,
+            "right-exit-ramp" to 8202L, "right-second-exit-ramp" to 8243L, "right-entrance-ramp" to 8203L,
+            "right-second-entrance-ramp" to 8245L, "left-exit-ramp" to 8204L, "left-second-exit-ramp" to 8244L,
+            "left-entrance-ramp" to 8205L, "left-second-entrance-ramp" to 8246L, "escape-ramp" to 8234L,
+            "hard-shoulder" to 8206L, "soft-shoulder" to 8207L, "right-shoulder" to 8208L, "left-shoulder" to 8209L,
+            "median" to 8252L, "sidewalk" to 8251L, "highways" to 8235L, "right-hand-parallel-lanes" to 8210L,
+            "left-hand-parallel-lanes" to 8211L, "connecting-lanes" to 8212L, "express-lanes" to 8213L,
+            "local-lanes" to 8214L, "toll-lanes" to 8215L, "electronic-toll-lanes" to 8216L, "toll-plaza" to 8217L,
+            "inspection-lane" to 8218L, "hOV-lanes" to 8219L, "bus-lanes" to 8220L, "carpool-lanes" to 8221L,
+            "truck-lanes" to 8222L, "emergency-lanes" to 8223L, "passing-lanes" to 8224L, "climbing-lanes" to 8225L,
+            "slow-lane" to 8226L, "service-road" to 8227L, "cycle-lane" to 8228L, "tracks" to 8250L, "bridge" to 8229L,
+            "overpass" to 8230L, "elevated-lanes" to 8231L, "underpass" to 8232L, "tunnel" to 8233L,
+            "all-exit-lanes" to 8247L, "all-entry-lanes" to 8248L, "either-shoulder" to 8249L, "shoulder-work" to 8253L)
+    private val LargeNumbers_NAMES = mapOf("n1-16th" to 11521L, "n1-10th" to 11522L, "n1-8th" to 11523L,
+            "n1-4th" to 11524L, "n1-3rd" to 11525L, "n1-2" to 11526L, "n3-4" to 11527L, "n300" to 11531L,
+            "n350" to 11532L, "n400" to 11533L, "n450" to 11534L, "n500" to 11535L, "n550" to 11536L, "n600" to 11537L,
+            "n650" to 11538L, "n700" to 11539L, "n750" to 11540L, "n800" to 11541L, "n850" to 11542L, "n900" to 11543L,
+            "n950" to 11544L, "n1000" to 11545L, "n1100" to 11546L, "n1200" to 11547L, "n1300" to 11548L,
+            "n1400" to 11549L, "n1500" to 11550L, "n1600" to 11551L, "n1700" to 11552L, "n1800" to 11553L,
+            "n1900" to 11554L, "n2000" to 11555L, "n2100" to 11556L, "n2200" to 11557L, "n2300" to 11558L,
+            "n2400" to 11559L, "n2500" to 11560L, "n2600" to 11561L, "n2700" to 11562L, "n2800" to 11563L,
+            "n2900" to 11564L, "n3000" to 11565L, "n3500" to 11566L, "n4000" to 11567L, "n4500" to 11568L,
+            "n5000" to 11569L, "n5500" to 11570L, "n6000" to 11571L, "n6500" to 11572L, "n7000" to 11573L,
+            "n7500" to 11574L, "n8000" to 11575L, "n8500" to 11576L, "n9000" to 11577L, "n9500" to 11578L,
+            "n10000" to 11579L, "n11000" to 11580L, "n12000" to 11581L, "n13000" to 11582L, "n14000" to 11583L,
+            "n15000" to 11584L, "n16000" to 11585L, "n17000" to 11586L, "n18000" to 11587L, "n19000" to 11588L,
+            "n20000" to 11589L, "n21000" to 11590L, "n22000" to 11591L, "n23000" to 11592L, "n24000" to 11593L,
+            "n25000" to 11594L, "n26000" to 11595L, "n27000" to 11596L, "n28000" to 11597L, "n29000" to 11598L,
+            "n30000" to 11599L, "n35000" to 11600L, "n40000" to 11601L, "n45000" to 11602L, "n50000" to 11603L,
+            "n55000" to 11604L, "n60000" to 11605L, "n65000" to 11606L, "n70000" to 11607L, "n75000" to 11608L,
+            "n80000" to 11609L, "n85000" to 11610L, "n90000" to 11611L, "n95000" to 11612L, "n100000" to 11613L)
+    private val MobileSituation_NAMES = mapOf("abnormal-load" to 2049L, "wide-load" to 2050L, "long-load" to 2051L,
+            "slow-vehicle" to 2052L, "farm-equipment" to 2053L, "horse-drawn-vehicles" to 2054L,
+            "overheight-load" to 2055L, "overweight-load" to 2056L, "tracked-vehicle" to 2057L,
+            "vehicle-carrying-hazardous-materials" to 2058L, "slow-moving-maintenance-vehicle" to 2059L,
+            "convoy" to 2060L, "military-convoy" to 2061L, "refugee-convoy" to 2062L, "motorcade" to 2063L,
+            "mobile-situation-repositioning" to 2064L, "winter-maintenance-vehicles" to 2065L, "snowplows" to 2066L,
+            "slow-moving-maintenance-vehicle-warning-cleared" to 2172L, "exceptional-load-warning-cleared" to 2173L,
+            "hazardous-load-warning-cleared" to 2174L, "convoy-cleared" to 2175L)
+    private val MUTCDLocations_NAMES = MUTCDLocations_NAMES_PART()
+    private fun MUTCDLocations_NAMES_PART() = mapOf("ahead" to 13569L, "here" to 13570L, "here-to" to 13571L,
+            "here-to-alley" to 13572L, "here-to-corner" to 13573L, "here-to-sign" to 13574L, "between-signs" to 13575L,
+            "between" to 13633L, "this-side-of-street" to 13576L, "this-side-of-sign" to 13577L, "right" to 13579L,
+            "left" to 13580L, "begin-point" to 13581L, "next" to 13582L, "starting-start" to 13611L,
+            "ends-end" to 13583L, "other-Side" to 13584L, "crossing" to 13585L, "crosswalks" to 13586L,
+            "center-strip" to 13587L, "lane" to 13588L, "shelter" to 13634L, "center" to 13635L, "hill" to 13589L,
+            "both-ways-left-and-right" to 13590L, "both-ways-45-degree-angle-tilting-right" to 13591L,
+            "both-ways-45-degree-angle-tilting-left" to 13592L, "both-directions-of-travel" to 13593L,
+            "left-arrow" to 13610L, "left-turn" to 13594L, "left-45-degree-arrow" to 13595L,
+            "left-45-degree-turn" to 13596L, "ahead-and-to-the-left" to 13597L,
+            "ahead-and-to-the-left-at-a-45-degree-angle" to 13598L, "right-arrow" to 13609L, "right-turn" to 13599L,
+            "right-45-degree-arrow" to 13600L, "right-45-degree-turn" to 13601L, "ahead-and-to-the-right" to 13602L,
+            "ahead-and-to-the-right-at-a-45-degree-angle" to 13603L, "downward-left-45-degree" to 13604L,
+            "downward-right-45-degree" to 13605L, "downward-left-and-right-45-degree" to 13606L,
+            "reverse-turn-to-right" to 13636L, "reverse-turn-to-left" to 13637L, "reverse-curve-to-right" to 13638L,
+            "reverse-curve-to-left" to 13639L, "two-lane-reverse-curve-to-right" to 13623L,
+            "two-lane-reverse-curve-to-left" to 13624L, "three-lane-reverse-curve-to-right" to 13625L,
+            "three-lane-reverse-curve-to-left" to 13626L, "winding-road-to-right" to 13640L,
+            "winding-road-to-left" to 13641L, "chevron-right" to 13613L, "chevron-left" to 13614L,
+            "right-turn-with-junction" to 13615L, "left-turn-with-junction" to 13616L, "hairpin-right" to 13617L,
+            "hairpin-left" to 13618L, "truck-rollover-right" to 13619L, "truck-rollover-left" to 13620L,
+            "n270-degree-turn-right" to 13621L, "n270-degree-turn-left" to 13622L,
+            "double-reverse-curve-to-right" to 13627L, "double-reverse-curve-to-left" to 13628L,
+            "two-lane-double-reverse-curve-to-right" to 13629L, "two-lane-double-reverse-curve-to-left" to 13630L,
+            "three-lane-double-reverse-curve-to-right" to 13631L, "three-lane-double-reverse-curve-to-left" to 13632L)
+    private val NamedObjects_NAMES = mapOf("name-follows" to 11777L, "freeway" to 11778L, "us-Route" to 11779L,
+            "state-Route" to 11780L, "interstate" to 11781L, "business-Loop" to 11782L, "spur" to 11797L,
+            "junction" to 11798L, "alternative" to 11783L, "county-Route" to 11784L, "forest-Route" to 11785L,
+            "farm-to-Market-Route" to 11786L, "eisenhower-Interstate-System" to 11787L, "americas-Byways" to 11788L,
+            "national-Network-Route" to 11789L, "scenic-Area" to 11790L, "parking-Area" to 11791L,
+            "weight-Station" to 11792L, "road" to 11793L, "exit" to 11794L, "historical-route" to 11795L,
+            "state-line" to 11796L, "bicycle-route" to 11799L, "bicycle-interstate-route" to 11800L,
+            "national-park" to 11801L)
+    private val Objects_NAMES = mapOf("unknown-object" to 11009L, "tire" to 11010L, "rim" to 11011L,
+            "retread" to 11012L, "trash" to 11013L, "cargo" to 11014L, "diesel" to 11015L, "gasoline" to 11016L,
+            "anti-freeze" to 11017L, "propane-gas" to 11061L, "alternative-fuel" to 11060L, "seat-belts" to 11018L,
+            "litter-container" to 11019L, "all-Terrain-vehicle" to 11020L, "seaplane" to 11021L, "chairlift" to 11022L,
+            "fishing-pier" to 11023L, "telephone" to 11025L, "railroad-cross-buck" to 11024L, "horn" to 11048L,
+            "train" to 11047L, "deer" to 11049L, "horse" to 11051L, "cattle" to 11050L, "golf-cart" to 11052L,
+            "services" to 11056L, "motorist-services" to 11059L, "food-services" to 11053L, "roadside-table" to 11055L,
+            "ambulance-staging-point" to 11054L, "fallout" to 11026L, "medical" to 11027L, "chemical" to 11028L,
+            "welfare" to 11029L, "decontamination" to 11063L, "evacuation" to 11030L, "registration" to 11062L,
+            "emergency" to 11064L, "left-arrow-signal" to 11031L, "ahead-arrow-signal" to 11032L,
+            "right-arrow-signal" to 11033L, "green-light-signal" to 11034L, "green-arrow-signal" to 11035L,
+            "yellow-light-signal" to 11036L, "yellow-arrow-signal" to 11037L, "red-light-signal" to 11038L,
+            "red-arrow-signal" to 11039L, "extended-green-signal" to 11040L, "advance-arrow-signal" to 11041L,
+            "pedestrian-Signal-Stop" to 11042L, "pedestrian-Signal-Caution" to 11043L,
+            "pedestrian-Signal-Walk" to 11044L, "pedestrian-Signal-Light" to 11045L,
+            "pedestrian-Signal-Time-Display" to 11046L)
+    private val Obstruction_NAMES = mapOf("obstruction-on-roadway" to 1281L, "object-on-roadway" to 1282L,
+            "objects-falling-from-moving-vehicle" to 1283L, "debris-on-roadway" to 1284L, "storm-damage" to 1285L,
+            "people-on-roadway" to 1286L, "bicyclists-on-roadway" to 1287L, "sightseers-obstructing-access" to 1288L,
+            "large-numbers-of-visitors" to 1289L, "animal-on-roadway" to 1290L, "large-animal-on-roadway" to 1291L,
+            "herd-of-animals-on-roadway" to 1292L, "animal-struck" to 1293L, "advertising-signs" to 1315L,
+            "fallen-trees" to 1294L, "over-turned-trees" to 1311L, "tree-limbs" to 1312L, "utility-pole-down" to 1314L,
+            "downed-power-lines" to 1295L, "downed-cables" to 1296L, "subsidence" to 1297L,
+            "road-surface-collapse" to 1298L, "frost-jacking" to 1317L, "frost-heave" to 1316L,
+            "pavement-buckled" to 1299L, "pothole" to 1300L, "flooding" to 1301L, "broken-water-main" to 1302L,
+            "collapsed-sewer" to 1303L, "wash-out" to 1319L, "washboard" to 1318L, "sewer-overflow" to 1304L,
+            "gas-leak" to 1305L, "snowmelt" to 1306L, "mudslide" to 1307L, "avalanche" to 1308L, "rockfall" to 1309L,
+            "landslide" to 1310L, "clearance-work" to 1406L, "obstruction-cleared" to 1407L)
+    private val ParkingInformation_NAMES = mapOf("normal-parking-restrictions-lifted" to 4097L,
+            "parking-meter-restrictions-lifted" to 4098L, "special-parking-restrictions-in-force" to 4099L,
+            "full-parking-lot" to 4100L, "full-parking-garage" to 4101L, "all-parking-lots-full" to 4102L,
+            "no-parking-spaces-available" to 4103L, "only-a-few-spaces-available" to 4104L, "spaces-available" to 4105L,
+            "no-parking" to 4106L, "parking-on-one-side-of-street-only" to 4107L,
+            "parking-on-both-sides-of-street" to 4108L, "parallel-parking-only" to 4109L,
+            "parking-meters-not-available" to 4110L, "use-of-parking-meters-restricted" to 4111L,
+            "event-parking" to 4112L, "handicapped-parking" to 4113L, "long-term-parking" to 4114L,
+            "overnight-parking" to 4115L, "short-term-parking" to 4116L, "parking-by-permit-only" to 4117L,
+            "emergency-parking-only" to 4118L, "emergency-stopping-only" to 4119L, "parking" to 4120L,
+            "stopping" to 4121L, "standing" to 4122L, "tow-away-zone" to 4123L, "school-zone" to 4124L,
+            "speed-zone" to 4125L, "loading-zone" to 4126L, "state-law" to 4127L, "van-accessible" to 4128L,
+            "special-parking-restrictions-lifted" to 4222L, "no-parking-information-available" to 4223L)
+    private val PavementConditions_NAMES =
+            mapOf("impassable" to 5889L, "almost-impassable" to 5890L, "passable-with-care" to 5891L,
+            "passable" to 5892L, "surface-water-hazard" to 5893L, "danger-of-hydroplaning" to 5894L,
+            "wet-pavement" to 5895L, "treated-pavement" to 5896L, "slippery" to 5897L, "low-ground-clearance" to 5938L,
+            "at-grade-level-crossing" to 5937L, "mud-on-roadway" to 5898L, "leaves-on-roadway" to 5899L,
+            "loose-sand-on-roadway" to 5900L, "loose-gravel" to 5901L, "fuel-on-roadway" to 5902L,
+            "oil-on-roadway" to 5903L, "road-surface-in-poor-condition" to 5904L, "melting-tar" to 5905L,
+            "uneven-lanes" to 5935L, "rough-road" to 5931L, "rough-crossing" to 5936L, "ice" to 5906L,
+            "icy-patches" to 5907L, "black-ice" to 5908L, "ice-pellets-on-roadway" to 5909L, "ice-build-up" to 5910L,
+            "freezing-rain" to 5911L, "wet-and-icy-roads" to 5912L, "slush" to 5914L, "melting-snow" to 5913L,
+            "frozen-slush" to 5915L, "snow-on-roadway" to 5916L, "packed-snow" to 5917L, "packed-snow-patches" to 5918L,
+            "plowed-snow" to 5919L, "wet-snow" to 5920L, "fresh-snow" to 5921L, "powder-snow" to 5922L,
+            "granular-snow" to 5923L, "frozen-snow" to 5924L, "crusted-snow" to 5925L, "deep-snow" to 5926L,
+            "snow-drifts" to 5927L, "drifting-snow" to 5928L, "expected-snow-accumulation" to 5929L,
+            "current-snow-accumulation" to 5930L, "sand" to 5932L, "gravel" to 5933L, "paved" to 5934L,
+            "dry-pavement" to 6011L, "snow-cleared" to 6012L, "pavement-conditions-improved" to 6013L,
+            "skid-hazard-reduced" to 6014L, "pavement-conditions-cleared" to 6015L)
+    private val Precipitation_NAMES = mapOf("severe-weather" to 4865L, "blizzard" to 4866L, "heavy-snow" to 4867L,
+            "snow" to 4868L, "light-snow" to 4869L, "snow-showers" to 4870L, "winter-storm" to 4871L,
+            "ice-glaze" to 4872L, "heavy-frost" to 4873L, "frost" to 4874L, "ice-storm" to 4875L, "sleet" to 4876L,
+            "rain-and-snow-mixed" to 4877L, "rain-changing-to-snow" to 4878L, "damaging-hail" to 4879L, "hail" to 4880L,
+            "thunderstorms" to 4881L, "thundershowers" to 4882L, "extremely-heavy-downpour" to 4883L,
+            "heavy-rain" to 4884L, "rain" to 4885L, "light-rain" to 4886L, "drizzle" to 4887L, "showers" to 4888L,
+            "dew" to 4889L, "precipitation-cleared" to 4991L)
+    private val Qualifiers_NAMES =
+            mapOf("above" to 7681L, "below" to 7682L, "in" to 7683L, "around" to 7684L, "after" to 7685L,
+            "before" to 7686L, "at" to 7687L, "on" to 7688L, "near" to 7689L, "from-the" to 7690L, "terminal" to 7691L,
+            "falling-slowly" to 7692L, "falling" to 7693L, "falling-quickly" to 7694L, "rising-slowly" to 7695L,
+            "rising" to 7696L, "rising-quickly" to 7697L, "steady" to 7698L, "likely" to 7699L, "changing-to" to 7700L,
+            "mostly" to 7701L, "partly" to 7702L, "minus" to 7703L, "weather-ended" to 7704L, "expected" to 7705L,
+            "low" to 7706L, "mid" to 7707L, "high" to 7708L, "upper" to 7709L, "middle" to 7765L, "lower" to 7764L,
+            "unseasonably" to 7710L, "reported" to 7711L, "advice" to 7712L, "due-to" to 7713L, "proceed-to" to 7714L,
+            "transferred-to" to 7715L, "use" to 7716L, "affecting" to 7717L, "blocking" to 7718L, "connecting" to 7719L,
+            "finished" to 7720L, "for" to 7721L, "or" to 7722L, "and" to 7723L, "later" to 7724L, "level" to 7725L,
+            "shortly" to 7726L, "soon" to 7727L, "service" to 7728L, "graffiti" to 7733L, "damaged" to 7729L,
+            "out-of-order" to 7730L, "on-State-right-of-way" to 7732L, "found-property" to 7734L, "vandalism" to 7731L,
+            "major" to 7766L, "minor" to 7767L, "begin-time" to 7735L, "added" to 7736L, "end-time" to 7737L,
+            "no" to 7738L, "do-not" to 7739L, "block" to 7740L, "except" to 7741L, "day" to 7742L, "night" to 7743L,
+            "any-time" to 7744L, "has" to 7745L, "must" to 7757L, "may-have" to 7746L, "may-exceed" to 7759L,
+            "only" to 7747L, "lifted" to 7748L, "empty" to 7749L, "turning" to 7750L, "u-turn" to 7751L,
+            "wait-for" to 7752L, "when-flashing" to 7753L, "duration" to 7754L, "cross" to 7755L, "when-wet" to 7756L,
+            "oncoming" to 7758L, "to-request" to 7760L, "exempt" to 7761L, "skewed" to 7762L,
+            "when-children-are-present" to 7763L)
+    private val RecreationalObjectsAndActivities_NAMES = mapOf("bear-viewing-area" to 12033L,
+            "deer-viewing-area" to 12034L, "drinking-water" to 12035L, "environmental-study-area" to 12036L,
+            "falling-rocks" to 12037L, "firearms" to 12038L, "leashed-pets" to 12039L, "point-of-interest" to 12040L,
+            "smoking" to 12041L, "dog" to 12042L, "tent-camping" to 12043L, "trailer-camping" to 12044L,
+            "first-aid" to 12045L, "handicapped" to 12046L, "mechanic" to 12047L, "trailer-sanitary-station" to 12048L,
+            "viewing-area" to 12049L, "scenic-overlook" to 12095L, "campfire" to 12050L, "locker" to 12051L,
+            "sleeping" to 12052L, "trail" to 12053L, "climbing" to 12054L, "rock-climbing" to 12055L,
+            "hunting" to 12056L, "playground" to 12057L, "rock-collecting" to 12058L, "spelunking" to 12059L,
+            "bicycle-trail" to 12060L, "hiking-trail" to 12061L, "horse-trail" to 12062L,
+            "trail-interpretive-auto" to 12063L, "trail-interpretive-pedestrian" to 12064L,
+            "trail-road-for-4WD-vehicles" to 12065L, "trail-for-trail-bikes" to 12066L, "archer" to 12067L,
+            "hang-glider" to 12068L, "boat-tours" to 12069L, "canoeing" to 12070L, "diving" to 12071L,
+            "scuba-diving" to 12072L, "fishing" to 12073L, "marine-recreation-area" to 12074L, "motorboating" to 12075L,
+            "boat-ramp" to 12076L, "rowboating" to 12077L, "sailboating" to 12078L, "water-skiing" to 12079L,
+            "surfing" to 12080L, "swimming" to 12081L, "wading" to 12082L, "hand-launch" to 12083L, "kayak" to 12084L,
+            "wind-surf" to 12085L, "ice-skating" to 12086L, "ski-jumping" to 12087L, "bobbing" to 12088L,
+            "cross-country-skiing" to 12089L, "downhill-skiing" to 12090L, "sledding" to 12091L,
+            "snowmobiling" to 12092L, "snowshoeing" to 12093L, "winter-recreation-area" to 12094L)
+    private val RegulatoryAndWarningSigns_NAMES = mapOf("regulatory-sign" to 12289L, "warning-sign" to 12290L,
+            "information-sign" to 12291L, "construction-sign" to 12292L, "guide-sign" to 12293L, "stop" to 12294L,
+            "yield" to 12295L, "caution" to 12330L, "temporary" to 12331L, "to-oncoming-traffic" to 12296L,
+            "four-way" to 12297L, "all-way" to 12298L, "one-way" to 12329L, "zone" to 12299L, "narrows" to 12300L,
+            "widens" to 12301L, "reduced" to 12302L, "combined" to 12303L, "minimum" to 12304L, "maximum" to 12305L,
+            "divided-road" to 12306L, "double-arrow" to 12307L, "dead-end" to 12308L, "no-outlet" to 12309L,
+            "wrong-way" to 12310L, "do-not-enter" to 12314L, "nDetour" to 12312L, "chevron" to 12313L,
+            "t-intersection-to-the-side" to 12315L, "t-intersection-oncoming" to 12316L,
+            "y-intersection-to-the-side" to 12317L, "y-intersection-oncoming" to 12318L,
+            "four-way-divided-highway-crossing" to 12319L, "t-way-divided-highway-crossing" to 12320L,
+            "light-rail-divided-highway-crossing" to 12321L, "light-rail-t-divided-highway-crossing" to 12322L,
+            "side-road-to-right" to 12323L, "side-road-to-left" to 12324L, "side-road-to-right-at-angle" to 12325L,
+            "side-road-to-left-at-angle" to 12326L, "entering-roadway-merge" to 12327L,
+            "entering-roadway-added-lane" to 12328L)
+    private val ResponderGroupAffected_NAMES = mapOf("emergency-vehicle-units" to 9729L,
+            "federal-law-enforcement-units" to 9730L, "state-police-units" to 9731L, "county-police-units" to 9732L,
+            "local-police-units" to 9733L, "ambulance-units" to 9734L, "rescue-units" to 9735L, "fire-units" to 9736L,
+            "hAZMAT-units" to 9737L, "light-tow-unit" to 9738L, "heavy-tow-unit" to 9739L, "private-tow-units" to 9743L,
+            "freeway-service-patrols" to 9740L, "transportation-response-units" to 9741L,
+            "private-contractor-response-units" to 9742L)
+    private val RestrictionClass_NAMES = mapOf("restrictions" to 2561L, "ramp-restrictions" to 2562L,
+            "truck-restriction" to 2563L, "speed-restriction" to 2564L, "noise-restriction" to 2565L,
+            "traffic-regulations-have-been-changed" to 2566L, "local-access-only" to 2567L, "no-trailers" to 2568L,
+            "no-high-profile-vehicles" to 2569L, "hazardous-materials-truck-restriction" to 2570L,
+            "no-through-traffic" to 2571L, "no-motor-vehicles" to 2572L, "width-limit" to 2573L,
+            "height-limit" to 2574L, "length-limit" to 2575L, "axle-load-limit" to 2576L, "gross-weight-limit" to 2577L,
+            "axle-count-limit" to 2578L, "carpool-lane-available" to 2579L, "carpool-restrictions-changed" to 2580L,
+            "hOV-2-no-single-occupant-vehicles" to 2581L, "hOV-3-no-vehicles-with-less-than-three-occupants" to 2582L,
+            "bus-lane-available-for-all-vehicles" to 2583L, "truck-lane-available-for-all-vehicles" to 2584L,
+            "permits-call-in-basis" to 2585L, "permits-temporarily-closed" to 2586L, "permits-closed" to 2587L,
+            "road-use-permits-required" to 2588L, "permits-open" to 2675L,
+            "restrictions-for-high-profile-vehicles-lifted" to 2676L, "width-limit-lifted" to 2677L,
+            "height-limit-lifted" to 2678L, "length-limit-lifted" to 2679L, "axle-load-limit-lifted" to 2680L,
+            "weight-limit-lifted" to 2681L, "axle-count-limit-lifted" to 2682L, "carpool-restrictions-lifted" to 2683L,
+            "lane-restrictions-lifted" to 2684L, "ramp-restrictions-lifted" to 2685L,
+            "motor-vehicle-restrictions-lifted" to 2686L, "restrictions-lifted" to 2687L)
+    private val RoadsideAssets_NAMES = RoadsideAssets_NAMES_PART()
+    private fun RoadsideAssets_NAMES_PART() = mapOf("none" to 10496L, "light-pole" to 10497L, "utility-pole" to 10498L,
+            "gantry-way" to 10499L, "sign-support" to 10500L, "signal-pole" to 10501L, "signage-public" to 10502L,
+            "signage-private" to 10503L, "overhead-sign" to 10568L, "ground-sign" to 10569L, "cones" to 10504L,
+            "cones-post-type" to 10505L, "cones-glue-post" to 10506L, "cones-other" to 10507L, "barriers" to 10508L,
+            "barrier-Aframe" to 10509L, "barriers-heavy-duty" to 10510L, "barricade-type-III" to 10511L,
+            "barricade-small" to 10512L, "solid-barrier" to 10565L, "moveable-barrier" to 10566L,
+            "barricade-lights" to 10513L, "beacon" to 10514L, "t-stand" to 10515L, "a-stand" to 10516L,
+            "drums" to 10517L, "sand-barrel" to 10567L, "impact-attenuator" to 10518L, "barricade-tape" to 10519L,
+            "safety-fence" to 10520L, "temp-pavement-markings" to 10521L, "speed-bumps" to 10522L,
+            "temp-curbs" to 10523L, "parking-blocks" to 10524L, "signboard-fixed" to 10525L,
+            "signboard-portable" to 10526L, "stripe" to 10572L, "island" to 10573L, "har" to 10527L, "har-AM" to 10528L,
+            "har-FM" to 10529L, "har-DSRC" to 10530L, "traffic-light" to 10531L, "lane-control-signal" to 10532L,
+            "traffic-detector" to 10533L, "vehicle-detector" to 10534L, "system-alarm" to 10535L,
+            "arrow-board" to 10536L, "fixed-VMS" to 10537L, "mobile-VMS" to 10538L, "ramp-control" to 10539L,
+            "gate-control" to 10540L, "temporary-traffic-light" to 10541L, "over-height-warning-system" to 10542L,
+            "over-weight-warning-system" to 10543L, "emergency-telephones" to 10544L,
+            "railroad-crossing-equipment" to 10545L, "tunnel-ventilation" to 10546L, "ccTV" to 10547L,
+            "environmental-sensor" to 10548L, "emergency-signal" to 10570L, "countdown-pedestrian-sign" to 10571L,
+            "switch" to 10549L, "signal" to 10550L, "third-rail" to 10551L, "overhead-power" to 10552L,
+            "concrete-tie" to 10553L, "wooden-tie" to 10554L, "manhole-cover" to 10559L, "culvert" to 10560L,
+            "escalator" to 10555L, "elevator" to 10556L, "snow-poles" to 10561L, "track" to 10557L,
+            "guide-poles" to 10562L, "drawbridge" to 10558L, "expansion-joint" to 10563L, "shifted-plate" to 10564L)
+    private val Roadwork_NAMES = mapOf("road-construction" to 1025L, "major-road-construction" to 1026L,
+            "long-term-road-construction" to 1027L, "construction-work" to 1028L, "paving-operations" to 1029L,
+            "work-in-the-median" to 1030L, "road-reconstruction" to 1031L, "opposing-traffic" to 1032L,
+            "narrow-lanes" to 1033L, "construction-traffic-merging" to 1034L,
+            "single-line-traffic-alternating-directions" to 1035L, "road-maintenance-operations" to 1036L,
+            "road-marking-operations" to 1037L, "road-widening" to 1061L, "cracks" to 1052L, "crack-REMOVE" to 1058L,
+            "bumps" to 1053L, "drop-off" to 1059L, "storm-drain" to 1054L, "bridge-maintenance-operations" to 1038L,
+            "bridge-construction" to 1039L, "bridge-demolition-work" to 1040L, "seismic-retrofit" to 1060L,
+            "overgrown-grass" to 1055L, "overgrown-brushshrubs" to 1056L, "overgrown-trees" to 1057L,
+            "blasting" to 1041L, "avalanche-control-activities" to 1042L, "water-main-work" to 1043L,
+            "gas-main-work" to 1044L, "work-on-underground-cables" to 1045L, "work-on-underground-services" to 1046L,
+            "new-road-construction-layout" to 1047L, "new-road-layout" to 1048L, "temporary-lane-markings" to 1049L,
+            "temporary-traffic-lights" to 1050L, "emergency-maintenance" to 1051L, "utility-work" to 1062L,
+            "road-maintenance-cleared" to 1146L, "normal-road-layout-restored" to 1147L,
+            "road-work-clearance-in-progress" to 1148L, "road-construction-cleared" to 1149L,
+            "normal-traffic-lanes-restored" to 1150L, "road-work-cleared" to 1151L)
+    private val SmallNumbers_NAMES = SmallNumbers_NAMES_PART()
+    private fun SmallNumbers_NAMES_PART() = mapOf("n1" to 12545L, "n2" to 12546L, "n3" to 12547L, "n4" to 12548L,
+            "n5" to 12549L, "n6" to 12550L, "n7" to 12551L, "n8" to 12552L, "n9" to 12553L, "n10" to 12554L,
+            "n11" to 12555L, "n12" to 12556L, "n13" to 12557L, "n14" to 12558L, "n15" to 12559L, "n16" to 12560L,
+            "n17" to 12561L, "n18" to 12562L, "n19" to 12563L, "n20" to 12564L, "n21" to 12565L, "n22" to 12566L,
+            "n23" to 12567L, "n24" to 12568L, "n25" to 12569L, "n26" to 12570L, "n27" to 12571L, "n28" to 12572L,
+            "n29" to 12573L, "n30" to 12574L, "n31" to 12575L, "n32" to 12576L, "n33" to 12577L, "n34" to 12578L,
+            "n35" to 12579L, "n36" to 12580L, "n37" to 12581L, "n38" to 12582L, "n39" to 12583L, "n40" to 12584L,
+            "n41" to 12585L, "n42" to 12586L, "n43" to 12587L, "n44" to 12588L, "n45" to 12589L, "n46" to 12590L,
+            "n47" to 12591L, "n48" to 12592L, "n49" to 12593L, "n50" to 12594L, "n51" to 12595L, "n52" to 12596L,
+            "n53" to 12597L, "n54" to 12598L, "n55" to 12599L, "n56" to 12600L, "n57" to 12601L, "n58" to 12602L,
+            "n59" to 12603L, "n60" to 12604L, "n61" to 12605L, "n62" to 12606L, "n63" to 12607L, "n64" to 12608L,
+            "n65" to 12609L, "n66" to 12610L, "n67" to 12611L, "n68" to 12612L, "n69" to 12613L, "n70" to 12614L,
+            "n71" to 12615L, "n72" to 12616L, "n73" to 12617L, "n74" to 12618L, "n75" to 12619L, "n76" to 12620L,
+            "n77" to 12621L, "n78" to 12622L, "n79" to 12623L, "n80" to 12624L, "n81" to 12625L, "n82" to 12626L,
+            "n83" to 12627L, "n84" to 12628L, "n85" to 12629L, "n86" to 12630L, "n87" to 12631L, "n88" to 12632L,
+            "n89" to 12633L, "n90" to 12634L, "n91" to 12635L, "n92" to 12636L, "n93" to 12637L, "n94" to 12638L,
+            "n95" to 12639L, "n96" to 12640L, "n97" to 12641L, "n98" to 12642L, "n99" to 12643L, "n100" to 12644L,
+            "n101" to 12645L, "n102" to 12646L, "n103" to 12647L, "n104" to 12648L, "n105" to 12649L, "n106" to 12650L,
+            "n107" to 12651L, "n108" to 12652L, "n109" to 12653L, "n110" to 12654L, "n111" to 12655L, "n112" to 12656L,
+            "n113" to 12657L, "n114" to 12658L, "n115" to 12659L, "n116" to 12660L, "n117" to 12661L, "n118" to 12662L,
+            "n119" to 12663L, "n120" to 12664L, "n121" to 12665L, "n122" to 12666L, "n123" to 12667L, "n124" to 12668L,
+            "n125" to 12669L, "n126" to 12670L, "n127" to 12671L, "n128" to 12672L, "n129" to 12673L, "n130" to 12674L,
+            "n131" to 12675L, "n132" to 12676L, "n133" to 12677L, "n134" to 12678L, "n135" to 12679L, "n136" to 12680L,
+            "n137" to 12681L, "n138" to 12682L, "n139" to 12683L, "n140" to 12684L, "n141" to 12685L, "n142" to 12686L,
+            "n143" to 12687L, "n144" to 12688L, "n145" to 12689L, "n146" to 12690L, "n147" to 12691L, "n148" to 12692L,
+            "n149" to 12693L, "n150" to 12694L, "n151" to 12695L, "n152" to 12696L, "n153" to 12697L, "n154" to 12698L,
+            "n155" to 12699L, "n156" to 12700L, "n157" to 12701L, "n158" to 12702L, "n159" to 12703L, "n160" to 12704L,
+            "n161" to 12705L, "n162" to 12706L, "n163" to 12707L, "n164" to 12708L, "n165" to 12709L, "n166" to 12710L,
+            "n167" to 12711L, "n168" to 12712L, "n169" to 12713L, "n170" to 12714L, "n171" to 12715L, "n172" to 12716L,
+            "n173" to 12717L, "n174" to 12718L, "n175" to 12719L, "n176" to 12720L, "n177" to 12721L, "n178" to 12722L,
+            "n179" to 12723L, "n180" to 12724L, "n181" to 12725L, "n182" to 12726L, "n183" to 12727L, "n184" to 12728L,
+            "n185" to 12729L, "n186" to 12730L, "n187" to 12731L, "n188" to 12732L, "n189" to 12733L, "n190" to 12734L,
+            "n191" to 12735L, "n192" to 12736L, "n193" to 12737L, "n194" to 12738L, "n195" to 12739L, "n196" to 12740L,
+            "n197" to 12741L, "n198" to 12742L, "n199" to 12743L, "n200" to 12744L, "n201" to 12745L, "n202" to 12746L,
+            "n203" to 12747L, "n204" to 12748L, "n205" to 12749L, "n206" to 12750L, "n207" to 12751L, "n208" to 12752L,
+            "n209" to 12753L, "n210" to 12754L, "n211" to 12755L, "n212" to 12756L, "n213" to 12757L, "n214" to 12758L,
+            "n215" to 12759L, "n216" to 12760L, "n217" to 12761L, "n218" to 12762L, "n219" to 12763L, "n220" to 12764L,
+            "n221" to 12765L, "n222" to 12766L, "n223" to 12767L, "n224" to 12768L, "n225" to 12769L, "n226" to 12770L,
+            "n227" to 12771L, "n228" to 12772L, "n229" to 12773L, "n230" to 12774L, "n231" to 12775L, "n232" to 12776L,
+            "n233" to 12777L, "n234" to 12778L, "n235" to 12779L, "n236" to 12780L, "n237" to 12781L, "n238" to 12782L,
+            "n239" to 12783L, "n240" to 12784L, "n241" to 12785L, "n242" to 12786L, "n243" to 12787L, "n244" to 12788L,
+            "n245" to 12789L, "n246" to 12790L, "n247" to 12791L, "n248" to 12792L, "n249" to 12793L, "n250" to 12794L,
+            "n251" to 12795L, "n252" to 12796L, "n253" to 12797L, "n254" to 12798L, "n255" to 12799L)
+    private val SpecialEvents_NAMES = mapOf("major-event" to 3841L, "airshow" to 3842L, "hot-air-ballooning" to 3843L,
+            "concert" to 3844L, "state-occasion" to 3845L, "vIP-visit" to 3846L, "show" to 3847L, "festival" to 3848L,
+            "exhibition" to 3849L, "performing-arts" to 3850L, "outdoor-market" to 3851L, "fair" to 3852L,
+            "carnival" to 3853L, "fireworks-display" to 3854L, "trade-expo" to 3855L, "movie-filming" to 3856L,
+            "presidential-visit" to 3857L, "parade" to 3858L, "procession" to 3859L, "funeral-procession" to 3860L,
+            "crowd" to 3861L, "holiday-traffic-crowds" to 3862L, "event-ended" to 3967L)
+    private val SportingEvents_NAMES = mapOf("sports-event" to 3585L, "game" to 3586L, "tournament" to 3587L,
+            "track-and-field-event" to 3588L, "baseball-game" to 3589L, "basketball-game" to 3590L,
+            "boxing-match" to 3591L, "football-game" to 3592L, "soccer-game" to 3593L, "golf-tournament" to 3594L,
+            "hockey-game" to 3595L, "tennis-tournament" to 3596L, "wrestling-match" to 3597L, "road-race" to 3598L,
+            "automobile-race" to 3599L, "bicycle-race" to 3600L, "race-event" to 3601L, "marathon" to 3602L,
+            "horse-show" to 3603L, "rodeo" to 3604L, "water-sports-event" to 3605L, "winter-sports-event" to 3606L,
+            "skating-event" to 3607L, "dog-sled-race" to 3608L, "sporting-event-ended" to 3711L)
+    private val StatesAndTerritories_NAMES = mapOf("alabama" to 12801L, "alaska" to 12802L, "american-Samoa" to 12803L,
+            "arizona" to 12804L, "arkansas" to 12805L, "california" to 12806L, "colorado" to 12807L,
+            "connecticut" to 12808L, "delaware" to 12809L, "district-of-Columbia" to 12810L, "florida" to 12811L,
+            "georgia" to 12812L, "guam" to 12813L, "hawaii" to 12814L, "idaho" to 12815L, "illinois" to 12816L,
+            "indiana" to 12817L, "iowa" to 12818L, "kansas" to 12819L, "kentucky" to 12820L, "louisiana" to 12821L,
+            "maine" to 12822L, "maryland" to 12823L, "massachusetts" to 12824L, "michigan" to 12825L,
+            "minnesota" to 12826L, "mississippi" to 12827L, "missouri" to 12828L, "montana" to 12829L,
+            "nebraska" to 12830L, "nevada" to 12831L, "new-Hampshire" to 12832L, "new-Jersey" to 12833L,
+            "new-Mexico" to 12834L, "new-York" to 12835L, "north-Carolina" to 12836L, "north-Dakota" to 12837L,
+            "northern-Marianas-Islands" to 12838L, "ohio" to 12839L, "oklahoma" to 12840L, "oregon" to 12841L,
+            "pennsylvania" to 12842L, "puerto-rico" to 12843L, "rhode-Island" to 12844L, "south-Carolina" to 12845L,
+            "south-Dakota" to 12846L, "tennessee" to 12847L, "texas" to 12848L, "utah" to 12849L, "vermont" to 12850L,
+            "virginia" to 12851L, "virgin-Islands" to 12852L, "washington" to 12853L, "west-Virginia" to 12854L,
+            "wisconsin" to 12855L, "wyoming" to 12856L)
+    private val StreetSuffixes_NAMES = StreetSuffixes_NAMES_PART()
+    private fun StreetSuffixes_NAMES_PART() =
+            mapOf("alley" to 13313L, "annex" to 13314L, "arcade" to 13315L, "avenue" to 13316L, "bayoo" to 13317L,
+            "beach" to 13318L, "bend" to 13319L, "bluff" to 13320L, "bottom" to 13321L, "boulevard" to 13322L,
+            "branch" to 13323L, "nBridge" to 13324L, "brook" to 13325L, "burg" to 13326L, "bypass" to 13327L,
+            "camp" to 13328L, "canyon" to 13329L, "cape" to 13330L, "causeway" to 13331L, "nCenter" to 13332L,
+            "circle" to 13333L, "cliff" to 13334L, "club" to 13335L, "common" to 13336L, "corner" to 13337L,
+            "course" to 13338L, "court" to 13339L, "cove" to 13340L, "creek" to 13341L, "crescent" to 13342L,
+            "crest" to 13343L, "nCrossing" to 13344L, "crossroad" to 13345L, "curve" to 13346L, "dale" to 13347L,
+            "nDam" to 13348L, "divide" to 13349L, "drive" to 13350L, "estate" to 13351L, "expressway" to 13352L,
+            "extension" to 13353L, "fall" to 13354L, "nFerry" to 13355L, "field" to 13356L, "flat" to 13357L,
+            "ford" to 13358L, "forest" to 13359L, "forge" to 13360L, "fork" to 13361L, "fort" to 13362L,
+            "nFreeway" to 13363L, "garden" to 13364L, "gateway" to 13365L, "glen" to 13366L, "green" to 13367L,
+            "grove" to 13368L, "harbor" to 13369L, "haven" to 13370L, "heights" to 13371L, "highway" to 13372L,
+            "nHill" to 13373L, "hollow" to 13374L, "inlet" to 13375L, "nIsland" to 13376L, "isle" to 13377L,
+            "nJunction" to 13378L, "key" to 13379L, "knoll" to 13380L, "lake" to 13381L, "land" to 13382L,
+            "landing" to 13383L, "nLane" to 13384L, "light" to 13385L, "loaf" to 13386L, "lock" to 13387L,
+            "lodge" to 13388L, "loop" to 13389L, "mall" to 13390L, "manor" to 13391L, "meadow" to 13392L,
+            "mews" to 13393L, "mill" to 13394L, "mission" to 13395L, "motorway" to 13396L, "mount" to 13397L,
+            "mountain" to 13398L, "neck" to 13399L, "orchard" to 13400L, "oval" to 13401L, "nOverpass" to 13402L,
+            "park" to 13403L, "parkway" to 13404L, "nPass" to 13405L, "passage" to 13406L, "path" to 13407L,
+            "pike" to 13408L, "pine" to 13409L, "plains" to 13410L, "plaza" to 13411L, "point" to 13412L,
+            "port" to 13413L, "prairie" to 13414L, "radial" to 13415L, "ramp" to 13416L, "ranch" to 13417L,
+            "rapid" to 13418L, "rest" to 13419L, "ridge" to 13420L, "river" to 13421L, "nRoad" to 13422L,
+            "route" to 13423L, "row" to 13424L, "rue" to 13425L, "run" to 13426L, "shoal" to 13427L, "shore" to 13428L,
+            "skyway" to 13429L, "spring" to 13430L, "nSpur" to 13431L, "square" to 13432L, "nStation" to 13433L,
+            "stravenue" to 13434L, "stream" to 13435L, "street" to 13436L, "summit" to 13437L, "terrace" to 13438L,
+            "throughway" to 13439L, "trace" to 13440L, "nTrack" to 13441L, "trafficway" to 13442L, "nTrail" to 13443L,
+            "nTunnel" to 13444L, "turnpike" to 13445L, "nUnderpass" to 13446L, "union" to 13447L, "valley" to 13448L,
+            "viaduct" to 13449L, "view" to 13450L, "village" to 13451L, "ville" to 13452L, "vista" to 13453L,
+            "nWalk" to 13454L, "wall" to 13455L, "way" to 13456L, "well" to 13457L)
+    private val Structures_NAMES = mapOf("rest-room" to 13057L, "mens-rest-room" to 13058L,
+            "womens-rest-room" to 13059L, "family-rest-room" to 13060L, "dam" to 13061L, "fish-hatchery" to 13062L,
+            "information" to 13063L, "lighthouse" to 13064L, "lookout-tower" to 13065L, "ranger-station" to 13066L,
+            "grocery-store" to 13068L, "lodging" to 13069L, "post-office" to 13070L, "picnic-shelter" to 13072L,
+            "group-camping" to 13073L, "group-picnicking" to 13074L, "n24-hour-pharmacy" to 13075L, "kennel" to 13076L,
+            "laundry-facilities" to 13077L, "shower-facilities" to 13078L, "amphitheater" to 13079L, "stable" to 13080L,
+            "hospital" to 13081L, "emergency-medical-service-point" to 13082L, "library" to 13083L,
+            "recycling-collection-center" to 13084L, "school" to 13085L)
+    private val SuggestionAdvice_NAMES =
+            mapOf("why-not-ride-share" to 6657L, "is-this-your-no-ride-day" to 6658L, "why-not-use-transit" to 6659L,
+            "why-not-park-and-ride" to 6660L, "why-not-try-paratransit" to 6661L, "why-not-travel-by-rail" to 6662L,
+            "why-not-use-the-subway" to 6663L, "why-not-try-rapid-transit" to 6664L, "why-not-travel-by-bus" to 6665L,
+            "your-parking-ticket-covers-the-return-ride" to 6666L, "avoid-the-rush-hour" to 6667L,
+            "do-not-allow-unnecessary-gaps" to 6668L, "follow-the-vehicle-in-front-smoothly" to 6669L,
+            "do-not-slow-down-unnecessarily" to 6670L, "watch-for-muggers" to 6671L, "watch-for-pickpockets" to 6672L,
+            "watch-for-thieves" to 6673L, "sorry-for-any-delay" to 6674L, "thank-you-for-your-understanding" to 6675L,
+            "we-appreciate-your-patience" to 6676L, "we-are-grateful-for-your-cooperation" to 6677L,
+            "share-the-road" to 6678L)
+    private val Temperature_NAMES =
+            mapOf("maximum-temperature" to 5633L, "temperature" to 5634L, "minimum-temperature" to 5635L,
+            "current-temperature" to 5636L, "heat-index" to 5637L, "extreme-heat" to 5638L, "hot" to 5639L,
+            "hotter" to 5640L, "heat" to 5641L, "warmer" to 5642L, "warm" to 5643L, "mild" to 5644L, "cool" to 5645L,
+            "cooler" to 5646L, "cold" to 5647L, "colder" to 5648L, "very-cold" to 5649L, "extreme-cold" to 5650L,
+            "wind-chill" to 5651L, "dewpoint" to 5652L, "relative-humidity" to 5653L,
+            "temperatures-close-to-the-seasonal-norm" to 5758L, "less-extreme-temperatures" to 5759L)
+    private val TrafficConditions_NAMES = mapOf("stopped-traffic" to 257L, "stop-and-go-traffic" to 258L,
+            "slow-traffic" to 259L, "heavy-traffic" to 260L, "traffic-building" to 261L, "long-queues" to 262L,
+            "traffic-congestion" to 263L, "traffic-lighter-than-normal" to 264L, "traffic-heavier-than-normal" to 265L,
+            "traffic-much-heavier-than-normal" to 266L, "current-speed" to 267L, "speed-limit" to 268L,
+            "travel-time" to 269L, "merging-traffic" to 272L, "contraflow" to 273L, "contraflow-canceled" to 378L,
+            "traffic-flowing-freely" to 379L, "traffic-easing" to 380L, "traffic-returned-to-normal" to 381L,
+            "no-problems-to-report" to 382L, "traffic-congestion-cleared" to 383L)
+    private val TransitMode_NAMES = mapOf("travel" to 8961L, "transit" to 8962L, "bus" to 8963L, "trolleybus" to 8964L,
+            "rail" to 8965L, "commuter-rail" to 8966L, "subway" to 8967L, "rapid-transit" to 8968L,
+            "light-rail" to 8969L, "streetcar" to 8970L, "dial-a-ride" to 8971L, "park-and-ride" to 8972L,
+            "shuttle" to 8973L, "free-shuttle" to 8974L, "airport-shuttle" to 8975L, "taxies" to 8976L,
+            "ferry" to 8977L, "passenger-ferry" to 8978L, "vehicle-ferry" to 8979L, "aerial-tramway" to 8980L,
+            "automated-guideway" to 8981L, "cable-cars" to 8982L, "monorail" to 8983L, "air-travel" to 8984L,
+            "hitch-hitching" to 8985L, "walk" to 8986L)
+    private val TransitOperations_NAMES = TransitOperations_NAMES_PART()
+    private fun TransitOperations_NAMES_PART() = mapOf("unknown-transit-problem" to 10753L,
+            "sleeping-customer" to 10754L, "assault-on-passenger" to 10755L, "assault-on-employee" to 10756L,
+            "broken-seat" to 10757L, "bus-alarm" to 10758L, "crime-or-drug-deal" to 10759L, "eating-on-board" to 10760L,
+            "equipment-problem-with-air-conditioning" to 10761L, "equipment-problem-with-air-system" to 10762L,
+            "equipment-problem-with-brakes" to 10763L, "equipment-problem-with-chassis-or-suspension" to 10764L,
+            "equipment-problem-with-cooling-system" to 10765L, "equipment-problem-with-doors" to 10766L,
+            "equipment-problem-with-electrical" to 10767L, "equipment-problem-with-engine" to 10768L,
+            "equipment-problem-with-exterior-or-body" to 10769L, "equipment-problem-with-fare-collection" to 10770L,
+            "equipment-problem-with-fuel-or-exhaust" to 10771L, "equipment-problem-with-horn" to 10772L,
+            "equipment-problem-with-interior" to 10773L, "equipment-problem-with-liftkneeling" to 10774L,
+            "equipment-problem-with-lights" to 10775L, "equipment-problem-with-lubrication" to 10776L,
+            "equipment-problem-with-radio-or-communication" to 10777L, "equipment-problem-with-signs" to 10778L,
+            "equipment-problem-with-steering" to 10779L, "equipment-problem-with-tires" to 10780L,
+            "equipment-problem-with-transmission" to 10781L, "equipment-problem-with-unknown-alarm" to 10782L,
+            "equipment-problem-with-wipers" to 10783L, "fare-dispute-expired-pass" to 10784L,
+            "fare-dispute-expired-transfer" to 10785L, "fare-dispute-expired-upgrade" to 10786L,
+            "fare-dispute-other" to 10787L, "fare-dispute-refuses-to-pay" to 10788L,
+            "lift-passenger-cycle-completed" to 10789L, "lift-passenger-ready-to-alight" to 10790L,
+            "lift-passenger-ready-to-board" to 10791L, "lost-article" to 10792L, "objects-thrown" to 10793L,
+            "passenger-accident-alighting" to 10794L, "passenger-accident-boarding" to 10795L,
+            "passenger-accident-fallen-on-board" to 10796L, "passenger-load" to 10797L,
+            "passenger-accident-other" to 10798L, "passenger-sick-or-injured" to 10799L, "right-of-way" to 10800L,
+            "theft" to 10801L, "theft-of-service" to 10802L, "waiting-to-get-relief-for-schedule-break" to 10803L,
+            "waiting-to-get-relief-after-run-is-finished" to 10804L, "waiting-to-provide-relief" to 10805L)
+    private val TravelerGroupAffected_NAMES = mapOf("through-traffic" to 9473L, "holiday-traffic" to 9474L,
+            "residents" to 9475L, "visitors" to 9476L, "long-distance-traffic" to 9477L, "local-traffic" to 9478L,
+            "regional-traffic" to 9479L, "arrivals" to 9480L, "departures" to 9481L, "airline-travelers" to 9482L,
+            "commuter-airline-travelers" to 9483L, "domestic-airline-travelers" to 9484L,
+            "international-airline-travelers" to 9485L, "pedestrians" to 9486L, "bicyclists" to 9487L)
+    private val Units_NAMES =
+            mapOf("square-feet" to 8705L, "square-meters" to 8706L, "acres" to 8707L, "hectares" to 8708L,
+            "inches" to 8709L, "feet" to 8710L, "mile" to 8711L, "miles" to 8712L, "nautical-miles" to 8713L,
+            "millimeters" to 8714L, "meters" to 8715L, "kilometer" to 8716L, "kilometers" to 8717L,
+            "feet-per-second" to 8718L, "meters-per-second" to 8719L, "mPH" to 8720L, "kPH" to 8721L, "knots" to 8722L,
+            "elevation" to 8766L, "aM" to 8723L, "pM" to 8724L, "holiday" to 8726L, "seconds" to 8727L,
+            "minutes" to 8728L, "hours" to 8729L, "days" to 8730L, "weeks" to 8731L, "months" to 8732L,
+            "other-times" to 8767L, "nSunday" to 8758L, "nMonday" to 8759L, "nTuesday" to 8760L, "nWednesday" to 8761L,
+            "nThursday" to 8762L, "nFriday" to 8763L, "nSaturday" to 8764L, "weekdays" to 8765L, "weekends" to 8725L,
+            "degrees-Angle" to 8733L, "degrees-Celsius" to 8734L, "degrees-Fahrenheit" to 8735L, "grams" to 8736L,
+            "kilograms" to 8737L, "ounces" to 8738L, "pounds" to 8739L, "tons" to 8740L, "fluid-ounces" to 8741L,
+            "gallons" to 8742L, "milliliters" to 8743L, "liters" to 8744L, "kilograms-per-lane-mile" to 8745L,
+            "tons-per-lane-mile" to 8746L, "dollar" to 8747L, "percent" to 8748L, "grade" to 8757L,
+            "time-delimiter" to 8749L, "dollars" to 8750L, "flight-number" to 8751L, "person-people" to 8752L,
+            "response-plan" to 8753L, "placard-type" to 8754L, "placard-number" to 8755L, "fM" to 8756L)
+    private val UnusualDriving_NAMES = mapOf("vehicle-traveling-wrong-way" to 1793L, "reckless-driver" to 1794L,
+            "prohibited-vehicle-on-roadway" to 1795L, "emergency-vehicles-on-roadway" to 1796L,
+            "high-speed-emergency-vehicles" to 1797L, "high-speed-chase" to 1798L,
+            "dangerous-vehicle-warning-cleared" to 1918L, "emergency-vehicle-warning-cleared" to 1919L)
+    private val ValidManeuvers_NAMES = ValidManeuvers_NAMES_PART()
+    private fun ValidManeuvers_NAMES_PART() = mapOf("prohibit-None-Allowed-LU-LT-L45-S-R45-RT-RU" to 11264L,
+            "prohibit-RU-Allowed-LU-LT-L45-S-R45-RT" to 11265L, "prohibit-RT-Allowed-LU-LT-L45-S-R45-RU" to 11266L,
+            "prohibit-RT-RU-Allowed-LU-LT-L45-S-R45" to 11267L, "prohibit-R45-Allowed-LU-LT-L45-S-RT-RU" to 11268L,
+            "prohibit-R45-RU-Allowed-LU-LT-L45-S-RT" to 11269L, "prohibit-R45-RT-Allowed-LU-LT-L45-S-RU" to 11270L,
+            "prohibit-R45-RT-RU-Allowed-LU-LT-L45-S" to 11271L, "prohibit-S-Allowed-LU-LT-L45-R45-RT-RU" to 11272L,
+            "prohibit-S-RU-Allowed-LU-LT-L45-R45-RT" to 11273L, "prohibit-S-RT-Allowed-LU-LT-L45-R45-RU" to 11274L,
+            "prohibit-S-RT-RU-Allowed-LU-LT-L45-R45" to 11275L, "prohibit-S-R45-Allowed-LU-LT-L45-RT-RU" to 11276L,
+            "prohibit-S-R45-RU-Allowed-LU-LT-L45-RT" to 11277L, "prohibit-S-R45-RT-Allowed-LU-LT-L45-RU" to 11278L,
+            "prohibit-S-R45-RT-RU-Allowed-LU-LT-L45" to 11279L, "prohibit-L45-Allowed-LU-LT-S-R45-RT-RU" to 11280L,
+            "prohibit-L45-RU-Allowed-LU-LT-S-R45-RT" to 11281L, "prohibit-L45-RT-Allowed-LU-LT-S-R45-RU" to 11282L,
+            "prohibit-L45-RT-RU-Allowed-LU-LT-S-R45" to 11283L, "prohibit-L45-R45-Allowed-LU-LT-S-RT-RU" to 11284L,
+            "prohibit-L45-R45-RU-Allowed-LU-LT-S-RT" to 11285L, "prohibit-L45-R45-RT-Allowed-LU-LT-S-RU" to 11286L,
+            "prohibit-L45-R45-RT-RU-Allowed-LU-LT-S" to 11287L, "prohibit-L45-S-Allowed-LU-LT-R45-RT-RU" to 11288L,
+            "prohibit-L45-S-RU-Allowed-LU-LT-R45-RT" to 11289L, "prohibit-L45-S-RT-Allowed-LU-LT-R45-RU" to 11290L,
+            "prohibit-L45-S-RT-RU-Allowed-LU-LT-R45" to 11291L, "prohibit-L45-S-R45-Allowed-LU-LT-RT-RU" to 11292L,
+            "prohibit-L45-S-R45-RU-Allowed-LU-LT-RT" to 11293L, "prohibit-L45-S-R45-RT-Allowed-LU-LT-RU" to 11294L,
+            "prohibit-L45-S-R45-RT-RU-Allowed-LU-LT" to 11295L, "prohibit-LT-Allowed-LU-L45-S-R45-RT-RU" to 11296L,
+            "prohibit-LT-RU-Allowed-LU-L45-S-R45-RT" to 11297L, "prohibit-LT-RT-Allowed-LU-L45-S-R45-RU" to 11298L,
+            "prohibit-LT-RT-RU-Allowed-LU-L45-S-R45" to 11299L, "prohibit-LT-R45-Allowed-LU-L45-S-RT-RU" to 11300L,
+            "prohibit-LT-R45-RU-Allowed-LU-L45-S-RT" to 11301L, "prohibit-LT-R45-RT-Allowed-LU-L45-S-RU" to 11302L,
+            "prohibit-LT-R45-RT-RU-Allowed-LU-L45-S" to 11303L, "prohibit-LT-S-Allowed-LU-L45-R45-RT-RU" to 11304L,
+            "prohibit-LT-S-RU-Allowed-LU-L45-R45-RT" to 11305L, "prohibit-LT-S-RT-Allowed-LU-L45-R45-RU" to 11306L,
+            "prohibit-LT-S-RT-RU-Allowed-LU-L45-R45" to 11307L, "prohibit-LT-S-R45-Allowed-LU-L45-RT-RU" to 11308L,
+            "prohibit-LT-S-R45-RU-Allowed-LU-L45-RT" to 11309L, "prohibit-LT-S-R45-RT-Allowed-LU-L45-RU" to 11310L,
+            "prohibit-LT-S-R45-RT-RU-Allowed-LU-L45" to 11311L, "prohibit-LT-L45-Allowed-LU-S-R45-RT-RU" to 11312L,
+            "prohibit-LT-L45-RU-Allowed-LU-S-R45-RT" to 11313L, "prohibit-LT-L45-RT-Allowed-LU-S-R45-RU" to 11314L,
+            "prohibit-LT-L45-RT-RU-Allowed-LU-S-R45" to 11315L, "prohibit-LT-L45-R45-Allowed-LU-S-RT-RU" to 11316L,
+            "prohibit-LT-L45-R45-RU-Allowed-LU-S-RT" to 11317L, "prohibit-LT-L45-R45-RT-Allowed-LU-S-RU" to 11318L,
+            "prohibit-LT-L45-R45-RT-RU-Allowed-LU-S" to 11319L, "prohibit-LT-L45-S-Allowed-LU-R45-RT-RU" to 11320L,
+            "prohibit-LT-L45-S-RU-Allowed-LU-R45-RT" to 11321L, "prohibit-LT-L45-S-RT-Allowed-LU-R45-RU" to 11322L,
+            "prohibit-LT-L45-S-RT-RU-Allowed-LU-R45" to 11323L, "prohibit-LT-L45-S-R45-Allowed-LU-RT-RU" to 11324L,
+            "prohibit-LT-L45-S-R45-RU-Allowed-LU-RT" to 11325L, "prohibit-LT-L45-S-R45-RT-Allowed-LU-RU" to 11326L,
+            "prohibit-LT-L45-S-R45-RT-RU-Allowed-LU" to 11327L, "prohibit-LU-Allowed-LT-L45-S-R45-RT-RU" to 11328L,
+            "prohibit-LU-RU-Allowed-LT-L45-S-R45-RT" to 11329L, "prohibit-LU-RT-Allowed-LT-L45-S-R45-RU" to 11330L,
+            "prohibit-LU-RT-RU-Allowed-LT-L45-S-R45" to 11331L, "prohibit-LU-R45-Allowed-LT-L45-S-RT-RU" to 11332L,
+            "prohibit-LU-R45-RU-Allowed-LT-L45-S-RT" to 11333L, "prohibit-LU-R45-RT-Allowed-LT-L45-S-RU" to 11334L,
+            "prohibit-LU-R45-RT-RU-Allowed-LT-L45-S" to 11335L, "prohibit-LU-S-Allowed-LT-L45-R45-RT-RU" to 11336L,
+            "prohibit-LU-S-RU-Allowed-LT-L45-R45-RT" to 11337L, "prohibit-LU-S-RT-Allowed-LT-L45-R45-RU" to 11338L,
+            "prohibit-LU-S-RT-RU-Allowed-LT-L45-R45" to 11339L, "prohibit-LU-S-R45-Allowed-LT-L45-RT-RU" to 11340L,
+            "prohibit-LU-S-R45-RU-Allowed-LT-L45-RT" to 11341L, "prohibit-LU-S-R45-RT-Allowed-LT-L45-RU" to 11342L,
+            "prohibit-LU-S-R45-RT-RU-Allowed-LT-L45" to 11343L, "prohibit-LU-L45-Allowed-LT-S-R45-RT-RU" to 11344L,
+            "prohibit-LU-L45-RU-Allowed-LT-S-R45-RT" to 11345L, "prohibit-LU-L45-RT-Allowed-LT-S-R45-RU" to 11346L,
+            "prohibit-LU-L45-RT-RU-Allowed-LT-S-R45" to 11347L, "prohibit-LU-L45-R45-Allowed-LT-S-RT-RU" to 11348L,
+            "prohibit-LU-L45-R45-RU-Allowed-LT-S-RT" to 11349L, "prohibit-LU-L45-R45-RT-Allowed-LT-S-RU" to 11350L,
+            "prohibit-LU-L45-R45-RT-RU-Allowed-LT-S" to 11351L, "prohibit-LU-L45-S-Allowed-LT-R45-RT-RU" to 11352L,
+            "prohibit-LU-L45-S-RU-Allowed-LT-R45-RT" to 11353L, "prohibit-LU-L45-S-RT-Allowed-LT-R45-RU" to 11354L,
+            "prohibit-LU-L45-S-RT-RU-Allowed-LT-R45" to 11355L, "prohibit-LU-L45-S-R45-Allowed-LT-RT-RU" to 11356L,
+            "prohibit-LU-L45-S-R45-RU-Allowed-LT-RT" to 11357L, "prohibit-LU-L45-S-R45-RT-Allowed-LT-RU" to 11358L,
+            "prohibit-LU-L45-S-R45-RT-RU-Allowed-LT" to 11359L, "prohibit-LU-LT-Allowed-L45-S-R45-RT-RU" to 11360L,
+            "prohibit-LU-LT-RU-Allowed-L45-S-R45-RT" to 11361L, "prohibit-LU-LT-RT-Allowed-L45-S-R45-RU" to 11362L,
+            "prohibit-LU-LT-RT-RU-Allowed-L45-S-R45" to 11363L, "prohibit-LU-LT-R45-Allowed-L45-S-RT-RU" to 11364L,
+            "prohibit-LU-LT-R45-RU-Allowed-L45-S-RT" to 11365L, "prohibit-LU-LT-R45-RT-Allowed-L45-S-RU" to 11366L,
+            "prohibit-LU-LT-R45-RT-RU-Allowed-L45-S" to 11367L, "prohibit-LU-LT-S-Allowed-L45-R45-RT-RU" to 11368L,
+            "prohibit-LU-LT-S-RU-Allowed-L45-R45-RT" to 11369L, "prohibit-LU-LT-S-RT-Allowed-L45-R45-RU" to 11370L,
+            "prohibit-LU-LT-S-RT-RU-Allowed-L45-R45" to 11371L, "prohibit-LU-LT-S-R45-Allowed-L45-RT-RU" to 11372L,
+            "prohibit-LU-LT-S-R45-RU-Allowed-L45-RT" to 11373L, "prohibit-LU-LT-S-R45-RT-Allowed-L45-RU" to 11374L,
+            "prohibit-LU-LT-S-R45-RT-RU-Allowed-L45" to 11375L, "prohibit-LU-LT-L45-Allowed-S-R45-RT-RU" to 11376L,
+            "prohibit-LU-LT-L45-RU-Allowed-S-R45-RT" to 11377L, "prohibit-LU-LT-L45-RT-Allowed-S-R45-RU" to 11378L,
+            "prohibit-LU-LT-L45-RT-RU-Allowed-S-R45" to 11379L, "prohibit-LU-LT-L45-R45-Allowed-S-RT-RU" to 11380L,
+            "prohibit-LU-LT-L45-R45-RU-Allowed-S-RT" to 11381L, "prohibit-LU-LT-L45-R45-RT-Allowed-S-RU" to 11382L,
+            "prohibit-LU-LT-L45-R45-RT-RU-Allowed-S" to 11383L, "prohibit-LU-LT-L45-S-Allowed-R45-RT-RU" to 11384L,
+            "prohibit-LU-LT-L45-S-RU-Allowed-R45-RT" to 11385L, "prohibit-LU-LT-L45-S-RT-Allowed-R45-RU" to 11386L,
+            "prohibit-LU-LT-L45-S-RT-RU-Allowed-R45" to 11387L, "prohibit-LU-LT-L45-S-R45-Allowed-RT-RU" to 11388L,
+            "prohibit-LU-LT-L45-S-R45-RU-Allowed-RT" to 11389L, "prohibit-LU-LT-L45-S-R45-RT-Allowed-RU" to 11390L,
+            "prohibit-LU-LT-L45-S-R45-RT-RU-Allowed-None" to 11391L)
+    private val VehicleGroupAffected_NAMES =
+            mapOf("all-vehicles" to 9217L, "bicycles" to 9218L, "motorcycles" to 9219L, "cars" to 9220L,
+            "light-vehicles" to 9221L, "cars-and-light-vehicles" to 9222L, "cars-with-trailers" to 9223L,
+            "cars-with-recreational-trailers" to 9224L, "vehicles-with-trailers" to 9225L, "heavy-vehicles" to 9226L,
+            "trucks" to 9227L, "buses" to 9228L, "articulated-buses" to 9229L, "school-buses" to 9230L,
+            "vehicles-with-semi-trailers" to 9231L, "vehicles-with-double-trailers" to 9232L,
+            "high-profile-vehicles" to 9233L, "wide-vehicles" to 9234L, "long-vehicles" to 9235L,
+            "hazardous-loads" to 9236L, "exceptional-loads" to 9237L, "abnormal-loads" to 9238L, "convoys" to 9239L,
+            "maintenance-vehicles" to 9240L, "delivery-vehicles" to 9241L,
+            "vehicles-with-even-numbered-license-plates" to 9242L, "vehicles-with-odd-numbered-license-plates" to 9243L,
+            "vehicles-with-parking-permits" to 9244L, "vehicles-with-catalytic-converters" to 9245L,
+            "vehicles-without-catalytic-converters" to 9246L, "gas-powered-vehicles" to 9247L,
+            "diesel-powered-vehicles" to 9248L, "lPG-vehicles" to 9249L, "military-convoys" to 9250L,
+            "military-vehicles" to 9251L, "electric-powered-vehicles" to 9252L, "hybrid-powered-vehicles" to 9253L,
+            "inherently-low-emission-vehicles" to 9254L, "commercial-vehicles" to 9255L, "runaway-vehicles" to 9256L,
+            "vehicles-with-lugs" to 9257L, "motor-driven-cycles" to 9258L, "recreational-vehicles" to 9259L,
+            "non-motorized-vehicles" to 9260L, "traffic" to 9261L)
+    private val VisibilityAndAirQuality_NAMES = mapOf("dense-fog" to 5377L, "fog" to 5378L, "patchy-fog" to 5379L,
+            "freezing-fog" to 5380L, "ice-fog" to 5405L, "mist" to 5381L, "haze" to 5382L,
+            "visibility-reduced" to 5383L, "visibility-blocked" to 5404L, "white-out" to 5384L, "blowing-snow" to 5385L,
+            "smoke-hazard" to 5386L, "spray-hazard" to 5387L, "low-sun-glare" to 5388L, "snow-glare" to 5389L,
+            "blowing-dust" to 5390L, "blowing-sand" to 5391L, "dust-storms" to 5392L, "sandstorms" to 5393L,
+            "air-quality-good" to 5394L, "air-quality-fair" to 5395L, "air-quality-poor" to 5396L,
+            "air-quality-very-poor" to 5397L, "severe-exhaust-pollution" to 5398L, "smog-alert" to 5399L,
+            "pollen-count-high" to 5400L, "pollen-count-medium" to 5401L, "pollen-count-low" to 5402L,
+            "swarms-of-insects" to 5403L, "fog-clearing" to 5499L, "visibility-improved" to 5500L,
+            "fog-forecast-withdrawn" to 5501L, "pollution-alert-ended" to 5502L, "air-quality-improved" to 5503L)
+    private val WarningAdvice_NAMES =
+            mapOf("risk" to 6913L, "watch" to 6914L, "warning" to 6915L, "alert" to 6916L, "danger" to 6917L,
+            "danger-of-explosion" to 6918L, "danger-of-fire" to 6919L, "extra-police-patrols-in-operation" to 6920L,
+            "look-out-for-vehicles-stopped-under-bridges" to 6921L, "increased-risk-of-accident" to 6922L,
+            "rescue-and-recovery-work-in-progress-at-sceneREMOVED" to 6923L, "police-at-scene" to 6924L,
+            "emergency-vehicles-at-scene" to 6925L, "traffic-being-directed-around-accident-area" to 6926L,
+            "police-directing-traffic" to 6927L, "rescue-workers-directing-traffic" to 6928L,
+            "repairs-in-progress" to 6929L, "pilot-car-in-operation" to 6930L, "look-out-for-flagger" to 6931L,
+            "look-out-for-workers" to 6952L, "police-checks-in-operation" to 6932L, "truck-check-point" to 6937L,
+            "lockdown" to 6935L, "security-check-point" to 6936L, "single-occupancy-vehicle-check-point" to 6938L,
+            "mandatory-speed-limit-in-force" to 6933L, "speed-limit-in-force-for-heavy-vehicles" to 6934L,
+            "behind-you" to 6950L, "ride-with-traffic" to 6953L, "prepare-to-evacuate-area" to 6954L, "avoid" to 6955L,
+            "look" to 6939L, "photo-enforced" to 6940L, "traffic-signs" to 6951L, "traffic-laws" to 6941L,
+            "use-low-gear" to 6942L, "bridge-ices-before-road" to 6943L, "speed-checked-by-radar" to 6944L,
+            "speed-checked-by-aircraft" to 6945L, "fines" to 6946L, "fines-higher" to 6947L, "fines-doubled" to 6948L,
+            "fines-tripled" to 6949L, "evacuation-canceled" to 7033L, "warning-canceled" to 7034L,
+            "watch-canceled" to 7035L, "alert-canceled" to 7036L, "ended" to 7037L, "cleared" to 7038L,
+            "canceled" to 7039L)
+    private val WeatherConditions_NAMES = mapOf("overcast" to 4609L, "cloudy" to 4610L, "mostly-cloudy" to 4611L,
+            "partly-cloudy" to 4612L, "partly-sunny" to 4613L, "mostly-sunny" to 4614L, "sunny" to 4615L,
+            "fair-skies" to 4616L, "clear-skies" to 4617L, "mostly-clear" to 4618L, "mostly-dry" to 4619L,
+            "dry" to 4620L, "uV-index-very-high" to 4621L, "uV-index-high" to 4622L, "uV-index-moderate" to 4623L,
+            "uV-index-low" to 4624L, "uV-index-very-low" to 4625L, "barometric-pressure" to 4626L,
+            "ozone-alert" to 4627L, "lighting-unknown" to 4628L, "artificial-exterior-light" to 4629L,
+            "artificial-interior-light" to 4630L, "darkness" to 4631L, "dusk" to 4632L, "dawn" to 4633L,
+            "moonlight" to 4634L, "daylight" to 4635L, "weather-forecast-withdrawn" to 4735L)
+    private val Winds_NAMES = mapOf("tornado" to 5121L, "hurricane" to 5122L, "hurricane-force-winds" to 5123L,
+            "tropical-storm" to 5124L, "gale-force-winds" to 5125L, "storm-force-winds" to 5126L,
+            "strong-winds" to 5127L, "moderate-winds" to 5128L, "light-winds" to 5129L, "calm" to 5130L,
+            "gusty-winds" to 5131L, "crosswinds" to 5132L, "windy" to 5133L, "strong-winds-have-eased" to 5246L,
+            "strong-wind-forecast-withdrawn" to 5247L)
+    private val WinterDrivingIndex_NAMES = mapOf("driving-conditions-good" to 6401L, "driving-conditions-fair" to 6402L,
+            "difficult-driving-conditions" to 6403L, "very-difficult-driving-conditions" to 6404L,
+            "hazardous-driving-conditions" to 6405L, "extremely-hazardous-driving-conditions" to 6406L)
+    private val WinterDrivingRestrictions_NAMES = mapOf("winter-equipment-recommended" to 6145L,
+            "winter-equipment-required" to 6146L, "snow-chains-recommended" to 6147L, "snow-chains-required" to 6148L,
+            "snow-chains-prohibited" to 6149L, "studded-tires-prohibited" to 6150L, "snow-tires-recommended" to 6151L,
+            "snow-tires-required" to 6152L, "four-wheel-drive-recommended" to 6153L,
+            "four-wheel-drive-required" to 6154L, "snow-tires-or-chains-recommended" to 6155L,
+            "snow-tires-or-chains-required" to 6156L, "winter-driving-requirements-lifted" to 6271L)
 
     fun decodeAccidentsAndIncidents(xml: XmlElement): AccidentsAndIncidents {
-        return AccidentsAndIncidents(XerRuntime.long(xml, "AccidentsAndIncidents"))
+        return AccidentsAndIncidents(XerRuntime.long(xml, AccidentsAndIncidents_NAMES, "AccidentsAndIncidents"))
     }
 
     fun encodeAccidentsAndIncidents(value: AccidentsAndIncidents, name: String): XmlElement {
@@ -37,7 +1546,7 @@ object XerCodec {
     }
 
     fun decodeAlternateRoute(xml: XmlElement): AlternateRoute {
-        return AlternateRoute(XerRuntime.long(xml, "AlternateRoute"))
+        return AlternateRoute(XerRuntime.long(xml, AlternateRoute_NAMES, "AlternateRoute"))
     }
 
     fun encodeAlternateRoute(value: AlternateRoute, name: String): XmlElement {
@@ -45,7 +1554,7 @@ object XerCodec {
     }
 
     fun decodeAssetStatus(xml: XmlElement): AssetStatus {
-        return AssetStatus(XerRuntime.long(xml, "AssetStatus"))
+        return AssetStatus(XerRuntime.long(xml, AssetStatus_NAMES, "AssetStatus"))
     }
 
     fun encodeAssetStatus(value: AssetStatus, name: String): XmlElement {
@@ -53,7 +1562,7 @@ object XerCodec {
     }
 
     fun decodeClosures(xml: XmlElement): Closures {
-        return Closures(XerRuntime.long(xml, "Closures"))
+        return Closures(XerRuntime.long(xml, Closures_NAMES, "Closures"))
     }
 
     fun encodeClosures(value: Closures, name: String): XmlElement {
@@ -61,7 +1570,7 @@ object XerCodec {
     }
 
     fun decodeDelayStatusCancellation(xml: XmlElement): DelayStatusCancellation {
-        return DelayStatusCancellation(XerRuntime.long(xml, "DelayStatusCancellation"))
+        return DelayStatusCancellation(XerRuntime.long(xml, DelayStatusCancellation_NAMES, "DelayStatusCancellation"))
     }
 
     fun encodeDelayStatusCancellation(value: DelayStatusCancellation, name: String): XmlElement {
@@ -69,7 +1578,7 @@ object XerCodec {
     }
 
     fun decodeDeviceStatus(xml: XmlElement): DeviceStatus {
-        return DeviceStatus(XerRuntime.long(xml, "DeviceStatus"))
+        return DeviceStatus(XerRuntime.long(xml, DeviceStatus_NAMES, "DeviceStatus"))
     }
 
     fun encodeDeviceStatus(value: DeviceStatus, name: String): XmlElement {
@@ -77,7 +1586,7 @@ object XerCodec {
     }
 
     fun decodeDisasters(xml: XmlElement): Disasters {
-        return Disasters(XerRuntime.long(xml, "Disasters"))
+        return Disasters(XerRuntime.long(xml, Disasters_NAMES, "Disasters"))
     }
 
     fun encodeDisasters(value: Disasters, name: String): XmlElement {
@@ -85,7 +1594,7 @@ object XerCodec {
     }
 
     fun decodeDisturbances(xml: XmlElement): Disturbances {
-        return Disturbances(XerRuntime.long(xml, "Disturbances"))
+        return Disturbances(XerRuntime.long(xml, Disturbances_NAMES, "Disturbances"))
     }
 
     fun encodeDisturbances(value: Disturbances, name: String): XmlElement {
@@ -93,7 +1602,7 @@ object XerCodec {
     }
 
     fun decodeGenericLocations(xml: XmlElement): GenericLocations {
-        return GenericLocations(XerRuntime.long(xml, "GenericLocations"))
+        return GenericLocations(XerRuntime.long(xml, GenericLocations_NAMES, "GenericLocations"))
     }
 
     fun encodeGenericLocations(value: GenericLocations, name: String): XmlElement {
@@ -101,7 +1610,8 @@ object XerCodec {
     }
 
     fun decodeIncidentResponseEquipment(xml: XmlElement): IncidentResponseEquipment {
-        return IncidentResponseEquipment(XerRuntime.long(xml, "IncidentResponseEquipment"))
+        return IncidentResponseEquipment(
+                XerRuntime.long(xml, IncidentResponseEquipment_NAMES, "IncidentResponseEquipment"))
     }
 
     fun encodeIncidentResponseEquipment(value: IncidentResponseEquipment, name: String): XmlElement {
@@ -109,7 +1619,7 @@ object XerCodec {
     }
 
     fun decodeIncidentResponseStatus(xml: XmlElement): IncidentResponseStatus {
-        return IncidentResponseStatus(XerRuntime.long(xml, "IncidentResponseStatus"))
+        return IncidentResponseStatus(XerRuntime.long(xml, IncidentResponseStatus_NAMES, "IncidentResponseStatus"))
     }
 
     fun encodeIncidentResponseStatus(value: IncidentResponseStatus, name: String): XmlElement {
@@ -117,7 +1627,7 @@ object XerCodec {
     }
 
     fun decodeSystemInformation(xml: XmlElement): SystemInformation {
-        return SystemInformation(XerRuntime.long(xml, "SystemInformation"))
+        return SystemInformation(XerRuntime.long(xml, SystemInformation_NAMES, "SystemInformation"))
     }
 
     fun encodeSystemInformation(value: SystemInformation, name: String): XmlElement {
@@ -125,7 +1635,8 @@ object XerCodec {
     }
 
     fun decodeAdviceInstructionsMandatory(xml: XmlElement): AdviceInstructionsMandatory {
-        return AdviceInstructionsMandatory(XerRuntime.long(xml, "AdviceInstructionsMandatory"))
+        return AdviceInstructionsMandatory(
+                XerRuntime.long(xml, AdviceInstructionsMandatory_NAMES, "AdviceInstructionsMandatory"))
     }
 
     fun encodeAdviceInstructionsMandatory(value: AdviceInstructionsMandatory, name: String): XmlElement {
@@ -133,7 +1644,8 @@ object XerCodec {
     }
 
     fun decodeAdviceInstructionsRecommendations(xml: XmlElement): AdviceInstructionsRecommendations {
-        return AdviceInstructionsRecommendations(XerRuntime.long(xml, "AdviceInstructionsRecommendations"))
+        return AdviceInstructionsRecommendations(
+                XerRuntime.long(xml, AdviceInstructionsRecommendations_NAMES, "AdviceInstructionsRecommendations"))
     }
 
     fun encodeAdviceInstructionsRecommendations(value: AdviceInstructionsRecommendations, name: String): XmlElement {
@@ -149,7 +1661,7 @@ object XerCodec {
     }
 
     fun decodeITISgroups(xml: XmlElement): ITISgroups {
-        return ITISgroups(XerRuntime.long(xml, "ITISgroups"))
+        return ITISgroups(XerRuntime.long(xml, ITISgroups_NAMES, "ITISgroups"))
     }
 
     fun encodeITISgroups(value: ITISgroups, name: String): XmlElement {
@@ -157,7 +1669,7 @@ object XerCodec {
     }
 
     fun decodeITIScodes(xml: XmlElement): ITIScodes {
-        return ITIScodes(XerRuntime.long(xml, "ITIScodes"))
+        return ITIScodes(XerRuntime.long(xml, ITIScodes_NAMES, "ITIScodes"))
     }
 
     fun encodeITIScodes(value: ITIScodes, name: String): XmlElement {
@@ -165,7 +1677,7 @@ object XerCodec {
     }
 
     fun decodeLaneRoadway(xml: XmlElement): LaneRoadway {
-        return LaneRoadway(XerRuntime.long(xml, "LaneRoadway"))
+        return LaneRoadway(XerRuntime.long(xml, LaneRoadway_NAMES, "LaneRoadway"))
     }
 
     fun encodeLaneRoadway(value: LaneRoadway, name: String): XmlElement {
@@ -173,7 +1685,7 @@ object XerCodec {
     }
 
     fun decodeLargeNumbers(xml: XmlElement): LargeNumbers {
-        return LargeNumbers(XerRuntime.long(xml, "LargeNumbers"))
+        return LargeNumbers(XerRuntime.long(xml, LargeNumbers_NAMES, "LargeNumbers"))
     }
 
     fun encodeLargeNumbers(value: LargeNumbers, name: String): XmlElement {
@@ -181,7 +1693,7 @@ object XerCodec {
     }
 
     fun decodeMobileSituation(xml: XmlElement): MobileSituation {
-        return MobileSituation(XerRuntime.long(xml, "MobileSituation"))
+        return MobileSituation(XerRuntime.long(xml, MobileSituation_NAMES, "MobileSituation"))
     }
 
     fun encodeMobileSituation(value: MobileSituation, name: String): XmlElement {
@@ -189,7 +1701,7 @@ object XerCodec {
     }
 
     fun decodeMUTCDLocations(xml: XmlElement): MUTCDLocations {
-        return MUTCDLocations(XerRuntime.long(xml, "MUTCDLocations"))
+        return MUTCDLocations(XerRuntime.long(xml, MUTCDLocations_NAMES, "MUTCDLocations"))
     }
 
     fun encodeMUTCDLocations(value: MUTCDLocations, name: String): XmlElement {
@@ -197,7 +1709,7 @@ object XerCodec {
     }
 
     fun decodeNamedObjects(xml: XmlElement): NamedObjects {
-        return NamedObjects(XerRuntime.long(xml, "NamedObjects"))
+        return NamedObjects(XerRuntime.long(xml, NamedObjects_NAMES, "NamedObjects"))
     }
 
     fun encodeNamedObjects(value: NamedObjects, name: String): XmlElement {
@@ -205,7 +1717,7 @@ object XerCodec {
     }
 
     fun decodeObjects(xml: XmlElement): Objects {
-        return Objects(XerRuntime.long(xml, "Objects"))
+        return Objects(XerRuntime.long(xml, Objects_NAMES, "Objects"))
     }
 
     fun encodeObjects(value: Objects, name: String): XmlElement {
@@ -213,7 +1725,7 @@ object XerCodec {
     }
 
     fun decodeObstruction(xml: XmlElement): Obstruction {
-        return Obstruction(XerRuntime.long(xml, "Obstruction"))
+        return Obstruction(XerRuntime.long(xml, Obstruction_NAMES, "Obstruction"))
     }
 
     fun encodeObstruction(value: Obstruction, name: String): XmlElement {
@@ -221,7 +1733,7 @@ object XerCodec {
     }
 
     fun decodeParkingInformation(xml: XmlElement): ParkingInformation {
-        return ParkingInformation(XerRuntime.long(xml, "ParkingInformation"))
+        return ParkingInformation(XerRuntime.long(xml, ParkingInformation_NAMES, "ParkingInformation"))
     }
 
     fun encodeParkingInformation(value: ParkingInformation, name: String): XmlElement {
@@ -229,7 +1741,7 @@ object XerCodec {
     }
 
     fun decodePavementConditions(xml: XmlElement): PavementConditions {
-        return PavementConditions(XerRuntime.long(xml, "PavementConditions"))
+        return PavementConditions(XerRuntime.long(xml, PavementConditions_NAMES, "PavementConditions"))
     }
 
     fun encodePavementConditions(value: PavementConditions, name: String): XmlElement {
@@ -237,7 +1749,7 @@ object XerCodec {
     }
 
     fun decodePrecipitation(xml: XmlElement): Precipitation {
-        return Precipitation(XerRuntime.long(xml, "Precipitation"))
+        return Precipitation(XerRuntime.long(xml, Precipitation_NAMES, "Precipitation"))
     }
 
     fun encodePrecipitation(value: Precipitation, name: String): XmlElement {
@@ -245,7 +1757,7 @@ object XerCodec {
     }
 
     fun decodeQualifiers(xml: XmlElement): Qualifiers {
-        return Qualifiers(XerRuntime.long(xml, "Qualifiers"))
+        return Qualifiers(XerRuntime.long(xml, Qualifiers_NAMES, "Qualifiers"))
     }
 
     fun encodeQualifiers(value: Qualifiers, name: String): XmlElement {
@@ -253,7 +1765,8 @@ object XerCodec {
     }
 
     fun decodeRecreationalObjectsAndActivities(xml: XmlElement): RecreationalObjectsAndActivities {
-        return RecreationalObjectsAndActivities(XerRuntime.long(xml, "RecreationalObjectsAndActivities"))
+        return RecreationalObjectsAndActivities(
+                XerRuntime.long(xml, RecreationalObjectsAndActivities_NAMES, "RecreationalObjectsAndActivities"))
     }
 
     fun encodeRecreationalObjectsAndActivities(value: RecreationalObjectsAndActivities, name: String): XmlElement {
@@ -261,7 +1774,8 @@ object XerCodec {
     }
 
     fun decodeRegulatoryAndWarningSigns(xml: XmlElement): RegulatoryAndWarningSigns {
-        return RegulatoryAndWarningSigns(XerRuntime.long(xml, "RegulatoryAndWarningSigns"))
+        return RegulatoryAndWarningSigns(
+                XerRuntime.long(xml, RegulatoryAndWarningSigns_NAMES, "RegulatoryAndWarningSigns"))
     }
 
     fun encodeRegulatoryAndWarningSigns(value: RegulatoryAndWarningSigns, name: String): XmlElement {
@@ -269,7 +1783,7 @@ object XerCodec {
     }
 
     fun decodeResponderGroupAffected(xml: XmlElement): ResponderGroupAffected {
-        return ResponderGroupAffected(XerRuntime.long(xml, "ResponderGroupAffected"))
+        return ResponderGroupAffected(XerRuntime.long(xml, ResponderGroupAffected_NAMES, "ResponderGroupAffected"))
     }
 
     fun encodeResponderGroupAffected(value: ResponderGroupAffected, name: String): XmlElement {
@@ -277,7 +1791,7 @@ object XerCodec {
     }
 
     fun decodeRestrictionClass(xml: XmlElement): RestrictionClass {
-        return RestrictionClass(XerRuntime.long(xml, "RestrictionClass"))
+        return RestrictionClass(XerRuntime.long(xml, RestrictionClass_NAMES, "RestrictionClass"))
     }
 
     fun encodeRestrictionClass(value: RestrictionClass, name: String): XmlElement {
@@ -285,7 +1799,7 @@ object XerCodec {
     }
 
     fun decodeRoadsideAssets(xml: XmlElement): RoadsideAssets {
-        return RoadsideAssets(XerRuntime.long(xml, "RoadsideAssets"))
+        return RoadsideAssets(XerRuntime.long(xml, RoadsideAssets_NAMES, "RoadsideAssets"))
     }
 
     fun encodeRoadsideAssets(value: RoadsideAssets, name: String): XmlElement {
@@ -293,7 +1807,7 @@ object XerCodec {
     }
 
     fun decodeRoadwork(xml: XmlElement): Roadwork {
-        return Roadwork(XerRuntime.long(xml, "Roadwork"))
+        return Roadwork(XerRuntime.long(xml, Roadwork_NAMES, "Roadwork"))
     }
 
     fun encodeRoadwork(value: Roadwork, name: String): XmlElement {
@@ -301,7 +1815,7 @@ object XerCodec {
     }
 
     fun decodeSmallNumbers(xml: XmlElement): SmallNumbers {
-        return SmallNumbers(XerRuntime.long(xml, "SmallNumbers"))
+        return SmallNumbers(XerRuntime.long(xml, SmallNumbers_NAMES, "SmallNumbers"))
     }
 
     fun encodeSmallNumbers(value: SmallNumbers, name: String): XmlElement {
@@ -309,7 +1823,7 @@ object XerCodec {
     }
 
     fun decodeSpecialEvents(xml: XmlElement): SpecialEvents {
-        return SpecialEvents(XerRuntime.long(xml, "SpecialEvents"))
+        return SpecialEvents(XerRuntime.long(xml, SpecialEvents_NAMES, "SpecialEvents"))
     }
 
     fun encodeSpecialEvents(value: SpecialEvents, name: String): XmlElement {
@@ -317,7 +1831,7 @@ object XerCodec {
     }
 
     fun decodeSportingEvents(xml: XmlElement): SportingEvents {
-        return SportingEvents(XerRuntime.long(xml, "SportingEvents"))
+        return SportingEvents(XerRuntime.long(xml, SportingEvents_NAMES, "SportingEvents"))
     }
 
     fun encodeSportingEvents(value: SportingEvents, name: String): XmlElement {
@@ -325,7 +1839,7 @@ object XerCodec {
     }
 
     fun decodeStatesAndTerritories(xml: XmlElement): StatesAndTerritories {
-        return StatesAndTerritories(XerRuntime.long(xml, "StatesAndTerritories"))
+        return StatesAndTerritories(XerRuntime.long(xml, StatesAndTerritories_NAMES, "StatesAndTerritories"))
     }
 
     fun encodeStatesAndTerritories(value: StatesAndTerritories, name: String): XmlElement {
@@ -333,7 +1847,7 @@ object XerCodec {
     }
 
     fun decodeStreetSuffixes(xml: XmlElement): StreetSuffixes {
-        return StreetSuffixes(XerRuntime.long(xml, "StreetSuffixes"))
+        return StreetSuffixes(XerRuntime.long(xml, StreetSuffixes_NAMES, "StreetSuffixes"))
     }
 
     fun encodeStreetSuffixes(value: StreetSuffixes, name: String): XmlElement {
@@ -341,7 +1855,7 @@ object XerCodec {
     }
 
     fun decodeStructures(xml: XmlElement): Structures {
-        return Structures(XerRuntime.long(xml, "Structures"))
+        return Structures(XerRuntime.long(xml, Structures_NAMES, "Structures"))
     }
 
     fun encodeStructures(value: Structures, name: String): XmlElement {
@@ -349,7 +1863,7 @@ object XerCodec {
     }
 
     fun decodeSuggestionAdvice(xml: XmlElement): SuggestionAdvice {
-        return SuggestionAdvice(XerRuntime.long(xml, "SuggestionAdvice"))
+        return SuggestionAdvice(XerRuntime.long(xml, SuggestionAdvice_NAMES, "SuggestionAdvice"))
     }
 
     fun encodeSuggestionAdvice(value: SuggestionAdvice, name: String): XmlElement {
@@ -357,7 +1871,7 @@ object XerCodec {
     }
 
     fun decodeTemperature(xml: XmlElement): Temperature {
-        return Temperature(XerRuntime.long(xml, "Temperature"))
+        return Temperature(XerRuntime.long(xml, Temperature_NAMES, "Temperature"))
     }
 
     fun encodeTemperature(value: Temperature, name: String): XmlElement {
@@ -365,7 +1879,7 @@ object XerCodec {
     }
 
     fun decodeTrafficConditions(xml: XmlElement): TrafficConditions {
-        return TrafficConditions(XerRuntime.long(xml, "TrafficConditions"))
+        return TrafficConditions(XerRuntime.long(xml, TrafficConditions_NAMES, "TrafficConditions"))
     }
 
     fun encodeTrafficConditions(value: TrafficConditions, name: String): XmlElement {
@@ -373,7 +1887,7 @@ object XerCodec {
     }
 
     fun decodeTransitMode(xml: XmlElement): TransitMode {
-        return TransitMode(XerRuntime.long(xml, "TransitMode"))
+        return TransitMode(XerRuntime.long(xml, TransitMode_NAMES, "TransitMode"))
     }
 
     fun encodeTransitMode(value: TransitMode, name: String): XmlElement {
@@ -381,7 +1895,7 @@ object XerCodec {
     }
 
     fun decodeTransitOperations(xml: XmlElement): TransitOperations {
-        return TransitOperations(XerRuntime.long(xml, "TransitOperations"))
+        return TransitOperations(XerRuntime.long(xml, TransitOperations_NAMES, "TransitOperations"))
     }
 
     fun encodeTransitOperations(value: TransitOperations, name: String): XmlElement {
@@ -389,7 +1903,7 @@ object XerCodec {
     }
 
     fun decodeTravelerGroupAffected(xml: XmlElement): TravelerGroupAffected {
-        return TravelerGroupAffected(XerRuntime.long(xml, "TravelerGroupAffected"))
+        return TravelerGroupAffected(XerRuntime.long(xml, TravelerGroupAffected_NAMES, "TravelerGroupAffected"))
     }
 
     fun encodeTravelerGroupAffected(value: TravelerGroupAffected, name: String): XmlElement {
@@ -397,7 +1911,7 @@ object XerCodec {
     }
 
     fun decodeUnits(xml: XmlElement): Units {
-        return Units(XerRuntime.long(xml, "Units"))
+        return Units(XerRuntime.long(xml, Units_NAMES, "Units"))
     }
 
     fun encodeUnits(value: Units, name: String): XmlElement {
@@ -405,7 +1919,7 @@ object XerCodec {
     }
 
     fun decodeUnusualDriving(xml: XmlElement): UnusualDriving {
-        return UnusualDriving(XerRuntime.long(xml, "UnusualDriving"))
+        return UnusualDriving(XerRuntime.long(xml, UnusualDriving_NAMES, "UnusualDriving"))
     }
 
     fun encodeUnusualDriving(value: UnusualDriving, name: String): XmlElement {
@@ -413,7 +1927,7 @@ object XerCodec {
     }
 
     fun decodeValidManeuvers(xml: XmlElement): ValidManeuvers {
-        return ValidManeuvers(XerRuntime.long(xml, "ValidManeuvers"))
+        return ValidManeuvers(XerRuntime.long(xml, ValidManeuvers_NAMES, "ValidManeuvers"))
     }
 
     fun encodeValidManeuvers(value: ValidManeuvers, name: String): XmlElement {
@@ -421,7 +1935,7 @@ object XerCodec {
     }
 
     fun decodeVehicleGroupAffected(xml: XmlElement): VehicleGroupAffected {
-        return VehicleGroupAffected(XerRuntime.long(xml, "VehicleGroupAffected"))
+        return VehicleGroupAffected(XerRuntime.long(xml, VehicleGroupAffected_NAMES, "VehicleGroupAffected"))
     }
 
     fun encodeVehicleGroupAffected(value: VehicleGroupAffected, name: String): XmlElement {
@@ -429,7 +1943,7 @@ object XerCodec {
     }
 
     fun decodeVisibilityAndAirQuality(xml: XmlElement): VisibilityAndAirQuality {
-        return VisibilityAndAirQuality(XerRuntime.long(xml, "VisibilityAndAirQuality"))
+        return VisibilityAndAirQuality(XerRuntime.long(xml, VisibilityAndAirQuality_NAMES, "VisibilityAndAirQuality"))
     }
 
     fun encodeVisibilityAndAirQuality(value: VisibilityAndAirQuality, name: String): XmlElement {
@@ -437,7 +1951,7 @@ object XerCodec {
     }
 
     fun decodeWarningAdvice(xml: XmlElement): WarningAdvice {
-        return WarningAdvice(XerRuntime.long(xml, "WarningAdvice"))
+        return WarningAdvice(XerRuntime.long(xml, WarningAdvice_NAMES, "WarningAdvice"))
     }
 
     fun encodeWarningAdvice(value: WarningAdvice, name: String): XmlElement {
@@ -445,7 +1959,7 @@ object XerCodec {
     }
 
     fun decodeWeatherConditions(xml: XmlElement): WeatherConditions {
-        return WeatherConditions(XerRuntime.long(xml, "WeatherConditions"))
+        return WeatherConditions(XerRuntime.long(xml, WeatherConditions_NAMES, "WeatherConditions"))
     }
 
     fun encodeWeatherConditions(value: WeatherConditions, name: String): XmlElement {
@@ -453,7 +1967,7 @@ object XerCodec {
     }
 
     fun decodeWinds(xml: XmlElement): Winds {
-        return Winds(XerRuntime.long(xml, "Winds"))
+        return Winds(XerRuntime.long(xml, Winds_NAMES, "Winds"))
     }
 
     fun encodeWinds(value: Winds, name: String): XmlElement {
@@ -461,7 +1975,7 @@ object XerCodec {
     }
 
     fun decodeWinterDrivingIndex(xml: XmlElement): WinterDrivingIndex {
-        return WinterDrivingIndex(XerRuntime.long(xml, "WinterDrivingIndex"))
+        return WinterDrivingIndex(XerRuntime.long(xml, WinterDrivingIndex_NAMES, "WinterDrivingIndex"))
     }
 
     fun encodeWinterDrivingIndex(value: WinterDrivingIndex, name: String): XmlElement {
@@ -469,7 +1983,8 @@ object XerCodec {
     }
 
     fun decodeWinterDrivingRestrictions(xml: XmlElement): WinterDrivingRestrictions {
-        return WinterDrivingRestrictions(XerRuntime.long(xml, "WinterDrivingRestrictions"))
+        return WinterDrivingRestrictions(
+                XerRuntime.long(xml, WinterDrivingRestrictions_NAMES, "WinterDrivingRestrictions"))
     }
 
     fun encodeWinterDrivingRestrictions(value: WinterDrivingRestrictions, name: String): XmlElement {
@@ -481,93 +1996,111 @@ object XerCodec {
         val member = XerRuntime.single(xml, "ITISEventType")
         val name = member.name
         if (name == "trafficConditions") {
-            value = ITISEventType.TrafficConditions(TrafficConditions(XerRuntime.long(member, "TrafficConditions")))
+            value = ITISEventType.TrafficConditions(
+                    TrafficConditions(XerRuntime.long(member, TrafficConditions_NAMES, "TrafficConditions")))
         } else if (name == "accidentsAndIncidents") {
-            value = ITISEventType.AccidentsAndIncidents(
-                    AccidentsAndIncidents(XerRuntime.long(member, "AccidentsAndIncidents")))
+            value = ITISEventType.AccidentsAndIncidents(AccidentsAndIncidents(
+                    XerRuntime.long(member, AccidentsAndIncidents_NAMES, "AccidentsAndIncidents")))
         } else if (name == "closures") {
-            value = ITISEventType.Closures(Closures(XerRuntime.long(member, "Closures")))
+            value = ITISEventType.Closures(Closures(XerRuntime.long(member, Closures_NAMES, "Closures")))
         } else if (name == "roadwork") {
-            value = ITISEventType.Roadwork(Roadwork(XerRuntime.long(member, "Roadwork")))
+            value = ITISEventType.Roadwork(Roadwork(XerRuntime.long(member, Roadwork_NAMES, "Roadwork")))
         } else if (name == "obstruction") {
-            value = ITISEventType.Obstruction(Obstruction(XerRuntime.long(member, "Obstruction")))
+            value = ITISEventType.Obstruction(Obstruction(XerRuntime.long(member, Obstruction_NAMES, "Obstruction")))
         } else if (name == "delayStatusCancellation") {
-            value = ITISEventType.DelayStatusCancellation(
-                    DelayStatusCancellation(XerRuntime.long(member, "DelayStatusCancellation")))
+            value = ITISEventType.DelayStatusCancellation(DelayStatusCancellation(
+                    XerRuntime.long(member, DelayStatusCancellation_NAMES, "DelayStatusCancellation")))
         } else if (name == "unusualDriving") {
-            value = ITISEventType.UnusualDriving(UnusualDriving(XerRuntime.long(member, "UnusualDriving")))
+            value = ITISEventType.UnusualDriving(
+                    UnusualDriving(XerRuntime.long(member, UnusualDriving_NAMES, "UnusualDriving")))
         } else if (name == "mobileSituation") {
-            value = ITISEventType.MobileSituation(MobileSituation(XerRuntime.long(member, "MobileSituation")))
+            value = ITISEventType.MobileSituation(
+                    MobileSituation(XerRuntime.long(member, MobileSituation_NAMES, "MobileSituation")))
         } else if (name == "deviceStatus") {
-            value = ITISEventType.DeviceStatus(DeviceStatus(XerRuntime.long(member, "DeviceStatus")))
+            value = ITISEventType.DeviceStatus(
+                    DeviceStatus(XerRuntime.long(member, DeviceStatus_NAMES, "DeviceStatus")))
         } else if (name == "restrictionClass") {
-            value = ITISEventType.RestrictionClass(RestrictionClass(XerRuntime.long(member, "RestrictionClass")))
+            value = ITISEventType.RestrictionClass(
+                    RestrictionClass(XerRuntime.long(member, RestrictionClass_NAMES, "RestrictionClass")))
         } else if (name == "incidentResponseStatus") {
-            value = ITISEventType.IncidentResponseStatus(
-                    IncidentResponseStatus(XerRuntime.long(member, "IncidentResponseStatus")))
+            value = ITISEventType.IncidentResponseStatus(IncidentResponseStatus(
+                    XerRuntime.long(member, IncidentResponseStatus_NAMES, "IncidentResponseStatus")))
         } else if (name == "disasters") {
-            value = ITISEventType.Disasters(Disasters(XerRuntime.long(member, "Disasters")))
+            value = ITISEventType.Disasters(Disasters(XerRuntime.long(member, Disasters_NAMES, "Disasters")))
         } else if (name == "disturbances") {
-            value = ITISEventType.Disturbances(Disturbances(XerRuntime.long(member, "Disturbances")))
+            value = ITISEventType.Disturbances(
+                    Disturbances(XerRuntime.long(member, Disturbances_NAMES, "Disturbances")))
         } else if (name == "sportingEvents") {
-            value = ITISEventType.SportingEvents(SportingEvents(XerRuntime.long(member, "SportingEvents")))
+            value = ITISEventType.SportingEvents(
+                    SportingEvents(XerRuntime.long(member, SportingEvents_NAMES, "SportingEvents")))
         } else if (name == "specialEvents") {
-            value = ITISEventType.SpecialEvents(SpecialEvents(XerRuntime.long(member, "SpecialEvents")))
+            value = ITISEventType.SpecialEvents(
+                    SpecialEvents(XerRuntime.long(member, SpecialEvents_NAMES, "SpecialEvents")))
         } else if (name == "parkingInformation") {
-            value = ITISEventType.ParkingInformation(ParkingInformation(XerRuntime.long(member, "ParkingInformation")))
+            value = ITISEventType.ParkingInformation(
+                    ParkingInformation(XerRuntime.long(member, ParkingInformation_NAMES, "ParkingInformation")))
         } else if (name == "systemInformation") {
-            value = ITISEventType.SystemInformation(SystemInformation(XerRuntime.long(member, "SystemInformation")))
+            value = ITISEventType.SystemInformation(
+                    SystemInformation(XerRuntime.long(member, SystemInformation_NAMES, "SystemInformation")))
         } else if (name == "weatherConditions") {
-            value = ITISEventType.WeatherConditions(WeatherConditions(XerRuntime.long(member, "WeatherConditions")))
+            value = ITISEventType.WeatherConditions(
+                    WeatherConditions(XerRuntime.long(member, WeatherConditions_NAMES, "WeatherConditions")))
         } else if (name == "precipitation") {
-            value = ITISEventType.Precipitation(Precipitation(XerRuntime.long(member, "Precipitation")))
+            value = ITISEventType.Precipitation(
+                    Precipitation(XerRuntime.long(member, Precipitation_NAMES, "Precipitation")))
         } else if (name == "winds") {
-            value = ITISEventType.Winds(Winds(XerRuntime.long(member, "Winds")))
+            value = ITISEventType.Winds(Winds(XerRuntime.long(member, Winds_NAMES, "Winds")))
         } else if (name == "visibilityAndAirQuality") {
-            value = ITISEventType.VisibilityAndAirQuality(
-                    VisibilityAndAirQuality(XerRuntime.long(member, "VisibilityAndAirQuality")))
+            value = ITISEventType.VisibilityAndAirQuality(VisibilityAndAirQuality(
+                    XerRuntime.long(member, VisibilityAndAirQuality_NAMES, "VisibilityAndAirQuality")))
         } else if (name == "temperature") {
-            value = ITISEventType.Temperature(Temperature(XerRuntime.long(member, "Temperature")))
+            value = ITISEventType.Temperature(Temperature(XerRuntime.long(member, Temperature_NAMES, "Temperature")))
         } else if (name == "pavementConditions") {
-            value = ITISEventType.PavementConditions(PavementConditions(XerRuntime.long(member, "PavementConditions")))
+            value = ITISEventType.PavementConditions(
+                    PavementConditions(XerRuntime.long(member, PavementConditions_NAMES, "PavementConditions")))
         } else if (name == "winterDrivingRestrictions") {
-            value = ITISEventType.WinterDrivingRestrictions(
-                    WinterDrivingRestrictions(XerRuntime.long(member, "WinterDrivingRestrictions")))
+            value = ITISEventType.WinterDrivingRestrictions(WinterDrivingRestrictions(
+                    XerRuntime.long(member, WinterDrivingRestrictions_NAMES, "WinterDrivingRestrictions")))
         } else if (name == "winterDrivingIndex") {
-            value = ITISEventType.WinterDrivingIndex(WinterDrivingIndex(XerRuntime.long(member, "WinterDrivingIndex")))
+            value = ITISEventType.WinterDrivingIndex(
+                    WinterDrivingIndex(XerRuntime.long(member, WinterDrivingIndex_NAMES, "WinterDrivingIndex")))
         } else if (name == "suggestionAdvice") {
-            value = ITISEventType.SuggestionAdvice(SuggestionAdvice(XerRuntime.long(member, "SuggestionAdvice")))
+            value = ITISEventType.SuggestionAdvice(
+                    SuggestionAdvice(XerRuntime.long(member, SuggestionAdvice_NAMES, "SuggestionAdvice")))
         } else if (name == "warningAdvice") {
-            value = ITISEventType.WarningAdvice(WarningAdvice(XerRuntime.long(member, "WarningAdvice")))
+            value = ITISEventType.WarningAdvice(
+                    WarningAdvice(XerRuntime.long(member, WarningAdvice_NAMES, "WarningAdvice")))
         } else if (name == "adviceInstructionsRecommendations") {
-            value = ITISEventType.AdviceInstructionsRecommendations(
-                    AdviceInstructionsRecommendations(XerRuntime.long(member, "AdviceInstructionsRecommendations")))
+            value = ITISEventType.AdviceInstructionsRecommendations(AdviceInstructionsRecommendations(XerRuntime.long(
+                    member, AdviceInstructionsRecommendations_NAMES, "AdviceInstructionsRecommendations")))
         } else if (name == "adviceInstructionsMandatory") {
-            value = ITISEventType.AdviceInstructionsMandatory(
-                    AdviceInstructionsMandatory(XerRuntime.long(member, "AdviceInstructionsMandatory")))
+            value = ITISEventType.AdviceInstructionsMandatory(AdviceInstructionsMandatory(
+                    XerRuntime.long(member, AdviceInstructionsMandatory_NAMES, "AdviceInstructionsMandatory")))
         } else if (name == "laneRoadway") {
-            value = ITISEventType.LaneRoadway(LaneRoadway(XerRuntime.long(member, "LaneRoadway")))
+            value = ITISEventType.LaneRoadway(LaneRoadway(XerRuntime.long(member, LaneRoadway_NAMES, "LaneRoadway")))
         } else if (name == "alternateRoute") {
-            value = ITISEventType.AlternateRoute(AlternateRoute(XerRuntime.long(member, "AlternateRoute")))
+            value = ITISEventType.AlternateRoute(
+                    AlternateRoute(XerRuntime.long(member, AlternateRoute_NAMES, "AlternateRoute")))
         } else if (name == "transitMode") {
-            value = ITISEventType.TransitMode(TransitMode(XerRuntime.long(member, "TransitMode")))
+            value = ITISEventType.TransitMode(TransitMode(XerRuntime.long(member, TransitMode_NAMES, "TransitMode")))
         } else if (name == "vehicleGroupAffected") {
             value = ITISEventType.VehicleGroupAffected(
-                    VehicleGroupAffected(XerRuntime.long(member, "VehicleGroupAffected")))
+                    VehicleGroupAffected(XerRuntime.long(member, VehicleGroupAffected_NAMES, "VehicleGroupAffected")))
         } else if (name == "travelerGroupAffected") {
-            value = ITISEventType.TravelerGroupAffected(
-                    TravelerGroupAffected(XerRuntime.long(member, "TravelerGroupAffected")))
+            value = ITISEventType.TravelerGroupAffected(TravelerGroupAffected(
+                    XerRuntime.long(member, TravelerGroupAffected_NAMES, "TravelerGroupAffected")))
         } else if (name == "responderGroupAffected") {
-            value = ITISEventType.ResponderGroupAffected(
-                    ResponderGroupAffected(XerRuntime.long(member, "ResponderGroupAffected")))
+            value = ITISEventType.ResponderGroupAffected(ResponderGroupAffected(
+                    XerRuntime.long(member, ResponderGroupAffected_NAMES, "ResponderGroupAffected")))
         } else if (name == "incidentResponseEquipment") {
-            value = ITISEventType.IncidentResponseEquipment(
-                    IncidentResponseEquipment(XerRuntime.long(member, "IncidentResponseEquipment")))
+            value = ITISEventType.IncidentResponseEquipment(IncidentResponseEquipment(
+                    XerRuntime.long(member, IncidentResponseEquipment_NAMES, "IncidentResponseEquipment")))
         } else if (name == "transitOperations") {
-            value = ITISEventType.TransitOperations(TransitOperations(XerRuntime.long(member, "TransitOperations")))
+            value = ITISEventType.TransitOperations(
+                    TransitOperations(XerRuntime.long(member, TransitOperations_NAMES, "TransitOperations")))
         } else if (name == "regulatorySigns") {
-            value = ITISEventType.RegulatorySigns(
-                    RegulatoryAndWarningSigns(XerRuntime.long(member, "RegulatoryAndWarningSigns")))
+            value = ITISEventType.RegulatorySigns(RegulatoryAndWarningSigns(
+                    XerRuntime.long(member, RegulatoryAndWarningSigns_NAMES, "RegulatoryAndWarningSigns")))
         } else {
             XerRuntime.unknownAlternative(xml, name, "ITISEventType")
         }
@@ -731,7 +2264,8 @@ object XerCodec {
         val member = XerRuntime.single(xml, "ITIScodesAndText.SequenceItem.ChoiceItem")
         val name = member.name
         if (name == "itis") {
-            value = ITIScodesAndText.SequenceItem.ChoiceItem.Itis(ITIScodes(XerRuntime.long(member, "ITIScodes")))
+            value = ITIScodesAndText.SequenceItem.ChoiceItem.Itis(
+                    ITIScodes(XerRuntime.long(member, ITIScodes_NAMES, "ITIScodes")))
         } else if (name == "text") {
             value = ITIScodesAndText.SequenceItem.ChoiceItem.Text(ITIStext(XerRuntime.string(member, "ITIStext")))
         } else {

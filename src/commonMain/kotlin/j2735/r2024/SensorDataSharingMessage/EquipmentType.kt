@@ -37,7 +37,10 @@ enum class EquipmentType(
     UNKNOWN("unknown", 0),
     RSU("rsu", 1),
     OBU("obu", 2),
-    VRU("vru", 3);
+    VRU("vru", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "EquipmentType"
     override fun asn1Valid(strict: Boolean): Boolean = true

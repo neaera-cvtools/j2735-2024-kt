@@ -43,7 +43,7 @@ object UperCodec {
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.FIVEORLESSAXLEMULTITRAILER,
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.SIXAXLEMULTITRAILER,
             j2735.r2024.TollAdvertisementMessage.VehicleTypes.SEVENORMOREAXLEMULTITRAILER)
-    private val VehicleTypes_ADDITIONS = emptyList<j2735.r2024.TollAdvertisementMessage.VehicleTypes>()
+    private val VehicleTypes_ADDITIONS = listOf(j2735.r2024.TollAdvertisementMessage.VehicleTypes._UNKNOWN)
     private val VehicleTypes_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val BOUNDS_2 = Bounds(1L, 999L, true)
     private val BOUNDS_3 = Bounds(1L, 63L, false)
@@ -200,7 +200,8 @@ object UperCodec {
         j2735.r2024.TollUsageMessage.UperCodec.encodeVehicleId(bits, vehicleID)
         if (vehicleType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[vehicleType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleTypes_NUMBERS[UperRuntime.known(vehicleType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleTypes_NUMBERS[vehicleType.ordinal].toLong(), 4)

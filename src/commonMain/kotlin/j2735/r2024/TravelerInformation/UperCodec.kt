@@ -69,7 +69,7 @@ object UperCodec {
             NodeAttributeLL.ROUNDEDCAPSTYLEB, NodeAttributeLL.MERGEPOINT, NodeAttributeLL.DIVERGEPOINT,
             NodeAttributeLL.DOWNSTREAMSTOPLINE, NodeAttributeLL.DOWNSTREAMSTARTNODE, NodeAttributeLL.CLOSEDTOTRAFFIC,
             NodeAttributeLL.SAFEISLAND, NodeAttributeLL.CURBPRESENTATSTEPOFF, NodeAttributeLL.HYDRANTPRESENT)
-    private val NodeAttributeLL_ADDITIONS = emptyList<NodeAttributeLL>()
+    private val NodeAttributeLL_ADDITIONS = listOf(NodeAttributeLL._UNKNOWN)
     private val BOUNDS_18 = Bounds(1L, 8L, false)
     private val NodeAttributeLL_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)
     private val BOUNDS_19 = Bounds(-512L, 511L, false)
@@ -78,7 +78,7 @@ object UperCodec {
     private val BOUNDS_22 = Bounds(1L, 64L, false)
     private val MUTCDCode_ROOT = listOf(MUTCDCode.NONE, MUTCDCode.REGULATORY, MUTCDCode.WARNING, MUTCDCode.MAINTENANCE,
             MUTCDCode.MOTORISTSERVICE, MUTCDCode.GUIDE, MUTCDCode.REC)
-    private val MUTCDCode_ADDITIONS = emptyList<MUTCDCode>()
+    private val MUTCDCode_ADDITIONS = listOf(MUTCDCode._UNKNOWN)
     private val MUTCDCode_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
     private val BOUNDS_23 = Bounds(2L, 2L, false)
     private val SegmentAttributeLL_ROOT =
@@ -98,12 +98,12 @@ object UperCodec {
             SegmentAttributeLL.PARALLELPARKING, SegmentAttributeLL.HEADINPARKING, SegmentAttributeLL.FREEPARKING,
             SegmentAttributeLL.TIMERESTRICTIONSONPARKING, SegmentAttributeLL.COSTTOPARK,
             SegmentAttributeLL.MIDBLOCKCURBPRESENT, SegmentAttributeLL.UNEVENPAVEMENTPRESENT)
-    private val SegmentAttributeLL_ADDITIONS = emptyList<SegmentAttributeLL>()
+    private val SegmentAttributeLL_ADDITIONS = listOf(SegmentAttributeLL._UNKNOWN)
     private val SegmentAttributeLL_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37)
     private val TravelerInfoType_ROOT = listOf(TravelerInfoType.UNKNOWN, TravelerInfoType.ADVISORY,
             TravelerInfoType.ROADSIGNAGE, TravelerInfoType.COMMERCIALSIGNAGE)
-    private val TravelerInfoType_ADDITIONS = emptyList<TravelerInfoType>()
+    private val TravelerInfoType_ADDITIONS = listOf(TravelerInfoType._UNKNOWN)
     private val BOUNDS_24 = Bounds(0L, 31L, false)
     private val BOUNDS_25 = Bounds(0L, 32000L, false)
     private val BOUNDS_26 = Bounds(0L, 7L, false)
@@ -880,7 +880,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeLL_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        NodeAttributeLL_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(NodeAttributeLL_NUMBERS[item.ordinal].toLong(), 4)
@@ -1362,7 +1363,8 @@ object UperCodec {
         if (mutcdCodePresent) {
             if (mutcdCode.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, MUTCDCode_NUMBERS[mutcdCode.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        MUTCDCode_NUMBERS[UperRuntime.known(mutcdCode).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(MUTCDCode_NUMBERS[mutcdCode.ordinal].toLong(), 3)
@@ -1391,7 +1393,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeLL_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        SegmentAttributeLL_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(SegmentAttributeLL_NUMBERS[item.ordinal].toLong(), 6)
@@ -1564,7 +1567,8 @@ object UperCodec {
         UperRuntime.appendInteger(bits, doNotUse1.value, BOUNDS_24, "SSPindex")
         if (frameType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, DirectionOfUse_NUMBERS[frameType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    DirectionOfUse_NUMBERS[UperRuntime.known(frameType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(DirectionOfUse_NUMBERS[frameType.ordinal].toLong(), 2)
@@ -1867,7 +1871,8 @@ object UperCodec {
     fun encodeMUTCDCode(bits: BitBuffer, value: MUTCDCode) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, MUTCDCode_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    MUTCDCode_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(MUTCDCode_NUMBERS[value.ordinal].toLong(), 3)
@@ -1883,7 +1888,8 @@ object UperCodec {
     fun encodeNodeAttributeLL(bits: BitBuffer, value: NodeAttributeLL) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, NodeAttributeLL_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    NodeAttributeLL_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(NodeAttributeLL_NUMBERS[value.ordinal].toLong(), 4)
@@ -1947,7 +1953,8 @@ object UperCodec {
     fun encodeSegmentAttributeLL(bits: BitBuffer, value: SegmentAttributeLL) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, SegmentAttributeLL_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    SegmentAttributeLL_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(SegmentAttributeLL_NUMBERS[value.ordinal].toLong(), 6)
@@ -1971,7 +1978,8 @@ object UperCodec {
     fun encodeTravelerInfoType(bits: BitBuffer, value: TravelerInfoType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, DirectionOfUse_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    DirectionOfUse_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(DirectionOfUse_NUMBERS[value.ordinal].toLong(), 2)

@@ -37,7 +37,10 @@ enum class RptWiperStatus(
     OFF("off", 0),
     LOW("low", 1),
     MEDIUM("medium", 2),
-    HIGH("high", 3);
+    HIGH("high", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "RptWiperStatus"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -47,7 +47,10 @@ enum class RestrictionAppliesTo(
     WHEELCHAIRUSERS("wheelchairUsers", 10),
     VISUALDISABILITIES("visualDisabilities", 11),
     AUDIODISABILITIES("audioDisabilities", 12),
-    OTHERUNKNOWNDISABILITIES("otherUnknownDisabilities", 13);
+    OTHERUNKNOWNDISABILITIES("otherUnknownDisabilities", 13),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "RestrictionAppliesTo"
     override fun asn1Valid(strict: Boolean): Boolean = true

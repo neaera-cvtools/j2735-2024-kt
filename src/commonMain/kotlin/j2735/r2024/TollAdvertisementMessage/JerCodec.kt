@@ -466,7 +466,7 @@ object JerCodec {
         val specialCharges = value.specialCharges
         val specialChargesPresent = specialCharges != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["vehType"] = JsonPrimitive(vehType.asn1Name)
+        members["vehType"] = JsonPrimitive(JerRuntime.known(vehType).asn1Name)
         members["charges"] = j2735.r2024.EfcDataDictionary.JerCodec.encodePaymentFee(charges)
         if (specialChargesPresent) {
             members["specialCharges"] = encodeSpecialCharges(specialCharges)
@@ -479,7 +479,7 @@ object JerCodec {
     }
 
     fun encodeVehicleTypes(value: VehicleTypes): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSpecialCharges(json: JsonElement): SpecialCharges {
@@ -803,7 +803,7 @@ object JerCodec {
         val weightCharge = value.weightCharge
         val members = LinkedHashMap<String, JsonElement>()
         members["weightLimit"] = JsonPrimitive(weightLimit)
-        members["weightLimitUnits"] = JsonPrimitive(weightLimitUnits.asn1Name)
+        members["weightLimitUnits"] = JsonPrimitive(JerRuntime.known(weightLimitUnits).asn1Name)
         members["weightCharge"] = j2735.r2024.EfcDataDictionary.JerCodec.encodePaymentFee(weightCharge)
         return JsonObject(members)
     }
@@ -816,7 +816,7 @@ object JerCodec {
 
     fun encodeTotalWeightCharges_EnumeratedWeightLimitUnits(
             value: TotalWeightCharges.EnumeratedWeightLimitUnits): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodePerAxleWeightCharges(json: JsonElement): PerAxleWeightCharges {
@@ -844,7 +844,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["totalWeightLimit"] = JsonPrimitive(totalWeightLimit)
         members["maxLadenWeightOnAxle"] = JsonPrimitive(maxLadenWeightOnAxle)
-        members["weightLimitUnits"] = JsonPrimitive(weightLimitUnits.asn1Name)
+        members["weightLimitUnits"] = JsonPrimitive(JerRuntime.known(weightLimitUnits).asn1Name)
         members["axleWeightCharge"] = j2735.r2024.EfcDataDictionary.JerCodec.encodePaymentFee(axleWeightCharge)
         return JsonObject(members)
     }
@@ -857,7 +857,7 @@ object JerCodec {
 
     fun encodePerAxleWeightCharges_EnumeratedWeightLimitUnits(
             value: PerAxleWeightCharges.EnumeratedWeightLimitUnits): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAxlesChargesTable(json: JsonElement): AxlesChargesTable {

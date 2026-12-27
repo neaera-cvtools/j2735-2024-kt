@@ -47,20 +47,20 @@ object UperCodec {
             VehicleTypes.FOURORLESSAXLESINGLETRAILER, VehicleTypes.FIVEAXLETRACTORSEMITRAILER,
             VehicleTypes.SIXORMOREAXLESINGLETRAILER, VehicleTypes.FIVEORLESSAXLEMULTITRAILER,
             VehicleTypes.SIXAXLEMULTITRAILER, VehicleTypes.SEVENORMOREAXLEMULTITRAILER)
-    private val VehicleTypes_ADDITIONS = emptyList<VehicleTypes>()
+    private val VehicleTypes_ADDITIONS = listOf(VehicleTypes._UNKNOWN)
     private val VehicleTypes_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
     private val TotalWeightCharges_EnumeratedWeightLimitUnits_ROOT =
             listOf(TotalWeightCharges.EnumeratedWeightLimitUnits.POUNDS,
             TotalWeightCharges.EnumeratedWeightLimitUnits.KILOGRAMS)
     private val TotalWeightCharges_EnumeratedWeightLimitUnits_ADDITIONS =
-            emptyList<TotalWeightCharges.EnumeratedWeightLimitUnits>()
+            listOf(TotalWeightCharges.EnumeratedWeightLimitUnits._UNKNOWN)
     private val BOUNDS_13 = Bounds(0L, 16777215L, false)
     private val TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS = intArrayOf(0, 1)
     private val PerAxleWeightCharges_EnumeratedWeightLimitUnits_ROOT =
             listOf(PerAxleWeightCharges.EnumeratedWeightLimitUnits.POUNDS,
             PerAxleWeightCharges.EnumeratedWeightLimitUnits.KILOGRAMS)
     private val PerAxleWeightCharges_EnumeratedWeightLimitUnits_ADDITIONS =
-            emptyList<PerAxleWeightCharges.EnumeratedWeightLimitUnits>()
+            listOf(PerAxleWeightCharges.EnumeratedWeightLimitUnits._UNKNOWN)
     private val BOUNDS_14 = Bounds(0L, 65535L, false)
     private val BOUNDS_15 = Bounds(2L, 10L, true)
     private val BOUNDS_16 = Bounds(0L, 32767L, false)
@@ -654,7 +654,8 @@ object UperCodec {
         bits.append(if (specialChargesPresent) 1L else 0L, 1)
         if (vehType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[vehType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleTypes_NUMBERS[UperRuntime.known(vehType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleTypes_NUMBERS[vehType.ordinal].toLong(), 4)
@@ -674,7 +675,8 @@ object UperCodec {
     fun encodeVehicleTypes(bits: BitBuffer, value: VehicleTypes) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleTypes_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleTypes_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleTypes_NUMBERS[value.ordinal].toLong(), 4)
@@ -1087,8 +1089,8 @@ object UperCodec {
         UperRuntime.appendInteger(bits, weightLimit, BOUNDS_13, "TotalWeightCharges.IntegerWeightLimit")
         if (weightLimitUnits.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                    UperRuntime.known(weightLimitUnits).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits.ordinal].toLong(), 1)
@@ -1109,7 +1111,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value.ordinal].toLong())
+                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value.ordinal].toLong(), 1)
@@ -1152,8 +1154,8 @@ object UperCodec {
                 "PerAxleWeightCharges.IntegerMaxLadenWeightOnAxle")
         if (weightLimitUnits.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[
+                    UperRuntime.known(weightLimitUnits).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[weightLimitUnits.ordinal].toLong(), 1)
@@ -1174,7 +1176,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value.ordinal].toLong())
+                    TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TotalWeightCharges_EnumeratedWeightLimitUnits_NUMBERS[value.ordinal].toLong(), 1)

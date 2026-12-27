@@ -83,7 +83,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["msgCnt"] = JsonPrimitive(msgCnt.value)
         members["sourceID"] = JsonPrimitive(sourceID.value.toHex())
-        members["equipmentType"] = JsonPrimitive(equipmentType.asn1Name)
+        members["equipmentType"] = JsonPrimitive(JerRuntime.known(equipmentType).asn1Name)
         members["sDSMTimeStamp"] = j2735.r2024.Common.JerCodec.encodeDDateTime(sDSMTimeStamp)
         members["refPos"] = j2735.r2024.Common.JerCodec.encodePosition3D(refPos)
         members["refPosXYConf"] = j2735.r2024.Common.JerCodec.encodePositionalAccuracy(refPosXYConf)
@@ -99,7 +99,7 @@ object JerCodec {
     }
 
     fun encodeEquipmentType(value: EquipmentType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeDetectedObjectList(json: JsonElement): DetectedObjectList {
@@ -266,7 +266,7 @@ object JerCodec {
         val accCfdZPresent = accCfdZ != null
         val accCfdYawPresent = accCfdYaw != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["objType"] = JsonPrimitive(objType.asn1Name)
+        members["objType"] = JsonPrimitive(JerRuntime.known(objType).asn1Name)
         members["objTypeCfd"] = JsonPrimitive(objTypeCfd.value)
         members["objectID"] = JsonPrimitive(objectID.value)
         members["measurementTime"] = JsonPrimitive(measurementTime.value)
@@ -450,13 +450,13 @@ object JerCodec {
         val radiusPresent = radius != null
         val members = LinkedHashMap<String, JsonElement>()
         if (basicTypePresent) {
-            members["basicType"] = JsonPrimitive(basicType.asn1Name)
+            members["basicType"] = JsonPrimitive(JerRuntime.known(basicType).asn1Name)
         }
         if (propulsionPresent) {
             members["propulsion"] = j2735.r2024.PersonalSafetyMessage.JerCodec.encodePropelledInformation(propulsion)
         }
         if (attachmentPresent) {
-            members["attachment"] = JsonPrimitive(attachment.asn1Name)
+            members["attachment"] = JsonPrimitive(JerRuntime.known(attachment).asn1Name)
         }
         if (radiusPresent) {
             members["radius"] = JsonPrimitive(radius.value)
@@ -487,7 +487,7 @@ object JerCodec {
     }
 
     fun encodeObjectType(value: ObjectType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeObjectID(json: JsonElement): ObjectID {

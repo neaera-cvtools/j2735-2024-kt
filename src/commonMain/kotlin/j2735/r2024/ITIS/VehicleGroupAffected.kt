@@ -68,7 +68,10 @@ enum class VehicleGroupAffected(
     DIESEL_POWERED_VEHICLES("diesel-powered-vehicles", 9248),
     LPG_VEHICLES("lPG-vehicles", 9249),
     MILITARY_CONVOYS("military-convoys", 9250),
-    MILITARY_VEHICLES("military-vehicles", 9251);
+    MILITARY_VEHICLES("military-vehicles", 9251),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "VehicleGroupAffected"
     override fun asn1Valid(strict: Boolean): Boolean = true

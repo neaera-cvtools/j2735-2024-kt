@@ -31,7 +31,7 @@ object UperCodec {
 
     private val RTCMRevision_ROOT =
             listOf(RTCMRevision.UNKNOWN, RTCMRevision.RTCMREV2, RTCMRevision.RTCMREV3, RTCMRevision.RESERVED)
-    private val RTCMRevision_ADDITIONS = emptyList<RTCMRevision>()
+    private val RTCMRevision_ADDITIONS = listOf(RTCMRevision._UNKNOWN)
     private val BOUNDS = Bounds(0L, 127L, false)
     private val RTCMRevision_NUMBERS = intArrayOf(0, 1, 2, 3)
     private val BOUNDS_2 = Bounds(0L, 527040L, false)
@@ -103,7 +103,8 @@ object UperCodec {
         UperRuntime.appendInteger(bits, msgCnt.value, BOUNDS, "MsgCount")
         if (rev.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RTCMRevision_NUMBERS[rev.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RTCMRevision_NUMBERS[UperRuntime.known(rev).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RTCMRevision_NUMBERS[rev.ordinal].toLong(), 2)
@@ -150,7 +151,8 @@ object UperCodec {
     fun encodeRTCMRevision(bits: BitBuffer, value: RTCMRevision) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, RTCMRevision_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    RTCMRevision_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(RTCMRevision_NUMBERS[value.ordinal].toLong(), 2)

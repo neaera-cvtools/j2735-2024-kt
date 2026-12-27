@@ -29,6 +29,12 @@ object XerCodec {
 
     private val DistanceUnits_ITEMS = DistanceUnits.entries
     private val DirectionOfUse_ITEMS = DirectionOfUse.entries
+    private val HeadingSlice_NAMES = mapOf("from000-0to022-5degrees" to 0, "from022-5to045-0degrees" to 1,
+            "from045-0to067-5degrees" to 2, "from067-5to090-0degrees" to 3, "from090-0to112-5degrees" to 4,
+            "from112-5to135-0degrees" to 5, "from135-0to157-5degrees" to 6, "from157-5to180-0degrees" to 7,
+            "from180-0to202-5degrees" to 8, "from202-5to225-0degrees" to 9, "from225-0to247-5degrees" to 10,
+            "from247-5to270-0degrees" to 11, "from270-0to292-5degrees" to 12, "from292-5to315-0degrees" to 13,
+            "from315-0to337-5degrees" to 14, "from337-5to360-0degrees" to 15)
     private val Extent_ITEMS = j2735.r2024.Common.Extent.entries
     private val NodeAttributeLL_ITEMS = NodeAttributeLL.entries
     private val MUTCDCode_ITEMS = MUTCDCode.entries
@@ -168,7 +174,8 @@ object XerCodec {
         var direction: j2735.r2024.Common.HeadingSlice? = null
         val directionXml = members["direction"]
         if (directionXml != null) {
-            direction = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(directionXml, 16, "HeadingSlice"))
+            direction = j2735.r2024.Common.HeadingSlice(
+                    XerRuntime.bitString(directionXml, HeadingSlice_NAMES, 16, "HeadingSlice"))
         }
         var description: GeographicalPath.ChoiceDescription? = null
         val descriptionXml = members["description"]
@@ -289,7 +296,8 @@ object XerCodec {
     fun decodeGeometricProjection(xml: XmlElement): GeometricProjection {
         val members = XerRuntime.members(xml, "GeometricProjection")
         val directionXml = XerRuntime.required(members, "direction", xml, "GeometricProjection")
-        val direction = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(directionXml, 16, "HeadingSlice"))
+        val direction = j2735.r2024.Common.HeadingSlice(
+                XerRuntime.bitString(directionXml, HeadingSlice_NAMES, 16, "HeadingSlice"))
         var extent: j2735.r2024.Common.Extent? = null
         val extentXml = members["extent"]
         if (extentXml != null) {
@@ -1066,7 +1074,8 @@ object XerCodec {
         val positionXml = XerRuntime.required(members, "position", xml, "RoadSignID")
         val position = j2735.r2024.Common.XerCodec.decodePosition3D(positionXml)
         val viewAngleXml = XerRuntime.required(members, "viewAngle", xml, "RoadSignID")
-        val viewAngle = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(viewAngleXml, 16, "HeadingSlice"))
+        val viewAngle = j2735.r2024.Common.HeadingSlice(
+                XerRuntime.bitString(viewAngleXml, HeadingSlice_NAMES, 16, "HeadingSlice"))
         var mutcdCode: MUTCDCode? = null
         val mutcdCodeXml = members["mutcdCode"]
         if (mutcdCodeXml != null) {
@@ -1380,7 +1389,8 @@ object XerCodec {
     fun decodeValidRegion(xml: XmlElement): ValidRegion {
         val members = XerRuntime.members(xml, "ValidRegion")
         val directionXml = XerRuntime.required(members, "direction", xml, "ValidRegion")
-        val direction = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(directionXml, 16, "HeadingSlice"))
+        val direction = j2735.r2024.Common.HeadingSlice(
+                XerRuntime.bitString(directionXml, HeadingSlice_NAMES, 16, "HeadingSlice"))
         var extent: j2735.r2024.Common.Extent? = null
         val extentXml = members["extent"]
         if (extentXml != null) {

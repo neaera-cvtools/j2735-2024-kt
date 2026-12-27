@@ -40,7 +40,10 @@ enum class Attachment(
     CART("cart", 3),
     WHEELCHAIR("wheelchair", 4),
     OTHERWALKASSISTATTACHMENTS("otherWalkAssistAttachments", 5),
-    PET("pet", 6);
+    PET("pet", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "Attachment"
     override fun asn1Valid(strict: Boolean): Boolean = true

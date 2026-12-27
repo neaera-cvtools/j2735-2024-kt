@@ -133,7 +133,7 @@ object JerCodec {
         members["request"] = JsonPrimitive(request.value)
         members["sequenceNumber"] = JsonPrimitive(sequenceNumber.value)
         if (rolePresent) {
-            members["role"] = JsonPrimitive(role.asn1Name)
+            members["role"] = JsonPrimitive(JerRuntime.known(role).asn1Name)
         }
         if (typeDataPresent) {
             members["typeData"] = j2735.r2024.Common.JerCodec.encodeRequestorType(typeData)
@@ -246,7 +246,7 @@ object JerCodec {
         if (durationPresent) {
             members["duration"] = JsonPrimitive(duration.value)
         }
-        members["status"] = JsonPrimitive(status.asn1Name)
+        members["status"] = JsonPrimitive(JerRuntime.known(status).asn1Name)
         if (regionalPresent) {
             members["regional"] = encodeSignalStatusPackage_SequenceOfRegional(regional)
         }

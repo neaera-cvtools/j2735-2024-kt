@@ -41,7 +41,10 @@ enum class ReasonCode(
     ERRONEOUSBEHAVIORDETECTED("erroneousBehaviorDetected", 4),
     MISBEHAVIORATTACKDETECTED("misbehaviorAttackDetected", 5),
     RVMANEUVERCANCELLATIONREQUESTISSUED("rVManeuverCancellationRequestIssued", 6),
-    SESSIONIDCONFLICTED("sessionIDConflicted", 7);
+    SESSIONIDCONFLICTED("sessionIDConflicted", 7),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ReasonCode"
     override fun asn1Valid(strict: Boolean): Boolean = true

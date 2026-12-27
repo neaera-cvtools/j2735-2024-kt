@@ -37,7 +37,10 @@ enum class ManeuverExecutionStatus(
     STARTED("started", 0),
     INPROGRESS("inProgress", 1),
     COMPLETED("completed", 2),
-    TERMINATED("terminated", 3);
+    TERMINATED("terminated", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "ManeuverExecutionStatus"
     override fun asn1Valid(strict: Boolean): Boolean = true

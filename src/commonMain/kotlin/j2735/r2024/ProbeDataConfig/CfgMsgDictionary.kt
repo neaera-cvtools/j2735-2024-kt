@@ -36,7 +36,10 @@ enum class CfgMsgDictionary(
 ) : Asn1Enumerated, Asn1Checked {
     SAE("sae", 1),
     ETSI("etsi", 2),
-    ISO("iso", 3);
+    ISO("iso", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "CfgMsgDictionary"
     override fun asn1Valid(strict: Boolean): Boolean = true

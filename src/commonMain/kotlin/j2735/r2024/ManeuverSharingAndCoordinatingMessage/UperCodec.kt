@@ -32,14 +32,14 @@ object UperCodec {
     private val MSCMType_ROOT = listOf(MSCMType.MANEUVERINTENT, MSCMType.MANEUVERREQUEST, MSCMType.MANEUVERRESPONSE,
             MSCMType.MANEUVERRESERVATION, MSCMType.HVMANEUVERCANCELLATION, MSCMType.RVMANEUVERCANCELLATIONREQUEST,
             MSCMType.EMERGENCYMANEUVERRESERVATION, MSCMType.MANEUVEREXECUTIONSTATUS)
-    private val MSCMType_ADDITIONS = emptyList<MSCMType>()
+    private val MSCMType_ADDITIONS = listOf(MSCMType._UNKNOWN)
     private val ReasonCode_ROOT = listOf(ReasonCode.UNKNOWN, ReasonCode.UNABLETOCONFORM, ReasonCode.UNWANTED,
             ReasonCode.UNABLETOUNDERSTAND, ReasonCode.ERRONEOUSBEHAVIORDETECTED, ReasonCode.MISBEHAVIORATTACKDETECTED,
             ReasonCode.RVMANEUVERCANCELLATIONREQUESTISSUED, ReasonCode.SESSIONIDCONFLICTED)
-    private val ReasonCode_ADDITIONS = emptyList<ReasonCode>()
+    private val ReasonCode_ADDITIONS = listOf(ReasonCode._UNKNOWN)
     private val ManeuverExecutionStatus_ROOT = listOf(ManeuverExecutionStatus.STARTED,
             ManeuverExecutionStatus.INPROGRESS, ManeuverExecutionStatus.COMPLETED, ManeuverExecutionStatus.TERMINATED)
-    private val ManeuverExecutionStatus_ADDITIONS = emptyList<ManeuverExecutionStatus>()
+    private val ManeuverExecutionStatus_ADDITIONS = listOf(ManeuverExecutionStatus._UNKNOWN)
     private val MSCMType_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7)
     private val BOUNDS = Bounds(4L, 4L, false)
     private val BOUNDS_2 = Bounds(0L, 255L, false)
@@ -49,11 +49,11 @@ object UperCodec {
     private val BOUNDS_5 = Bounds(0L, 28800L, false)
     private val BOUNDS_6 = Bounds(-32767L, 32767L, false)
     private val TRRType_ROOT = listOf(TRRType.TRRTYPE1, TRRType.TRRTYPE2, TRRType.TRRTYPE3)
-    private val TRRType_ADDITIONS = emptyList<TRRType>()
+    private val TRRType_ADDITIONS = listOf(TRRType._UNKNOWN)
     private val TRRType_NUMBERS = intArrayOf(0, 1, 2)
     private val LaneOffset_ROOT = listOf(LaneOffset.CURRENTLANE, LaneOffset.FIRSTLEFTLANE, LaneOffset.FIRSTRIGHTLANE,
             LaneOffset.SECONDLEFTLANE, LaneOffset.SECONDRIGHTLANE, LaneOffset.THIRDLEFTLANE, LaneOffset.THIRDRIGHTLANE)
-    private val LaneOffset_ADDITIONS = emptyList<LaneOffset>()
+    private val LaneOffset_ADDITIONS = listOf(LaneOffset._UNKNOWN)
     private val BOUNDS_7 = Bounds(0L, 4095L, false)
     private val LaneOffset_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6)
     private val BOUNDS_8 = Bounds(null, null, false)
@@ -172,7 +172,8 @@ object UperCodec {
         }
         if (mSCMType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[mSCMType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    MSCMType_NUMBERS[UperRuntime.known(mSCMType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(MSCMType_NUMBERS[mSCMType.ordinal].toLong(), 3)
@@ -193,7 +194,8 @@ object UperCodec {
         if (reasonCodePresent) {
             if (reasonCode.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[reasonCode.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        MSCMType_NUMBERS[UperRuntime.known(reasonCode).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(MSCMType_NUMBERS[reasonCode.ordinal].toLong(), 3)
@@ -203,7 +205,7 @@ object UperCodec {
             if (maneuverExecutionStatus.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        ManeuverExecutionStatus_NUMBERS[maneuverExecutionStatus.ordinal].toLong())
+                        ManeuverExecutionStatus_NUMBERS[UperRuntime.known(maneuverExecutionStatus).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ManeuverExecutionStatus_NUMBERS[maneuverExecutionStatus.ordinal].toLong(), 2)
@@ -219,7 +221,8 @@ object UperCodec {
     fun encodeMSCMType(bits: BitBuffer, value: MSCMType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    MSCMType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(MSCMType_NUMBERS[value.ordinal].toLong(), 3)
@@ -498,7 +501,8 @@ object UperCodec {
         bits.append(0L, 1)
         if (tRRType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[tRRType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    TRRType_NUMBERS[UperRuntime.known(tRRType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TRRType_NUMBERS[tRRType.ordinal].toLong(), 2)
@@ -514,7 +518,7 @@ object UperCodec {
     fun encodeTRRType(bits: BitBuffer, value: TRRType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, TRRType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(TRRType_NUMBERS[value.ordinal].toLong(), 2)
@@ -614,7 +618,8 @@ object UperCodec {
         encodePositionOffsetXYZ(bits, frontSidePosition)
         if (laneOffset.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[laneOffset.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LaneOffset_NUMBERS[UperRuntime.known(laneOffset).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LaneOffset_NUMBERS[laneOffset.ordinal].toLong(), 3)
@@ -685,7 +690,8 @@ object UperCodec {
         }
         if (laneOffset.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[laneOffset.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LaneOffset_NUMBERS[UperRuntime.known(laneOffset).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LaneOffset_NUMBERS[laneOffset.ordinal].toLong(), 3)
@@ -732,7 +738,8 @@ object UperCodec {
     fun encodeLaneOffset(bits: BitBuffer, value: LaneOffset) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LaneOffset_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LaneOffset_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LaneOffset_NUMBERS[value.ordinal].toLong(), 3)
@@ -785,7 +792,8 @@ object UperCodec {
     fun encodeReasonCode(bits: BitBuffer, value: ReasonCode) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, MSCMType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    MSCMType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(MSCMType_NUMBERS[value.ordinal].toLong(), 3)
@@ -801,7 +809,8 @@ object UperCodec {
     fun encodeManeuverExecutionStatus(bits: BitBuffer, value: ManeuverExecutionStatus) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ManeuverExecutionStatus_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ManeuverExecutionStatus_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ManeuverExecutionStatus_NUMBERS[value.ordinal].toLong(), 2)

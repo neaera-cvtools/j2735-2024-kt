@@ -29,6 +29,21 @@ object XerCodec {
 
     private val DynamicInfoContainer_EnumeratedPriority_ITEMS = DynamicInfoContainer.EnumeratedPriority.entries
     private val ResponderGroupAffected_ITEMS = j2735.r2024.ITIS.ResponderGroupAffected.entries
+    private val ITISgroups_NAMES = mapOf("trafficConditions" to 1L, "accidentsAndIncidents" to 2L, "closures" to 3L,
+            "roadwork" to 4L, "obstruction" to 5L, "delayStatusCancellation" to 6L, "unusualDriving" to 7L,
+            "mobileSituation" to 8L, "deviceStatus" to 9L, "restrictionClass" to 10L, "incidentResponseStatus" to 11L,
+            "disasters" to 12L, "disturbances" to 13L, "sportingEvents" to 14L, "specialEvents" to 15L,
+            "parkingInformation" to 16L, "systemInformation" to 17L, "weatherConditions" to 18L, "precipitation" to 19L,
+            "winds" to 20L, "visibilityAndAirQuality" to 21L, "temperature" to 22L, "pavementConditions" to 23L,
+            "winterDrivingRestrictions" to 24L, "winterDrivingIndex" to 25L, "suggestionAdvice" to 26L,
+            "warningAdvice" to 27L, "adviceInstructionsRecommendations" to 28L, "adviceInstructionsMandatory" to 29L,
+            "qualifiers" to 30L, "genericLocations" to 31L, "laneRoadway" to 32L, "alternateRoute" to 33L,
+            "units" to 34L, "transitMode" to 35L, "vehicleGroupAffected" to 36L, "travelerGroupAffected" to 37L,
+            "responderGroupAffected" to 38L, "incidentResponseEquipment" to 39L, "assetStatus" to 40L,
+            "roadsideAssets" to 41L, "transitOperations" to 42L, "objects" to 43L, "validManeuvers" to 44L,
+            "largeNumbers" to 45L, "namedObjects" to 46L, "recreationalObjectsAndActivities" to 47L,
+            "regulatoryAndWarningSigns" to 48L, "smallNumbers" to 49L, "states" to 50L, "structures" to 51L,
+            "streetSuffixes" to 52L, "mUTCDLocations" to 53L)
     private val VehicleGroupAffected_ITEMS = j2735.r2024.ITIS.VehicleGroupAffected.entries
     private val ReferencePointType_ITEMS = ReferencePointType.entries
 
@@ -707,7 +722,7 @@ object XerCodec {
             eventRecurrence = decodeEventInfo_SequenceOfEventRecurrence(eventRecurrenceXml)
         }
         val causeCodeXml = XerRuntime.required(members, "causeCode", xml, "EventInfo")
-        val causeCode = j2735.r2024.J2540ITIS.ITISgroups(XerRuntime.long(causeCodeXml, "ITISgroups"))
+        val causeCode = j2735.r2024.J2540ITIS.ITISgroups(XerRuntime.long(causeCodeXml, ITISgroups_NAMES, "ITISgroups"))
         var subCauseCode: j2735.r2024.ITIS.ITIScodes? = null
         val subCauseCodeXml = members["subCauseCode"]
         if (subCauseCodeXml != null) {

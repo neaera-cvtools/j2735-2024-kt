@@ -36,7 +36,7 @@ object UperCodec {
             LongitudinalControlState.ACC, LongitudinalControlState.CACCONE, LongitudinalControlState.CACCMULTIPLE,
             LongitudinalControlState.SENSORAUTO, LongitudinalControlState.FUSEDAUTO,
             LongitudinalControlState.MANUALOVER)
-    private val LongitudinalControlState_ADDITIONS = emptyList<LongitudinalControlState>()
+    private val LongitudinalControlState_ADDITIONS = listOf(LongitudinalControlState._UNKNOWN)
     private val LongitudinalControlState_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8)
     private val BOUNDS_3 = Bounds(4L, 4L, false)
     private val BOUNDS_4 = Bounds(-2000L, 2001L, false)
@@ -179,7 +179,7 @@ object UperCodec {
         if (longCntrlState.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    LongitudinalControlState_NUMBERS[longCntrlState.ordinal].toLong())
+                    LongitudinalControlState_NUMBERS[UperRuntime.known(longCntrlState).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LongitudinalControlState_NUMBERS[longCntrlState.ordinal].toLong(), 4)
@@ -381,7 +381,7 @@ object UperCodec {
         if (longCntrlState.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    LongitudinalControlState_NUMBERS[longCntrlState.ordinal].toLong())
+                    LongitudinalControlState_NUMBERS[UperRuntime.known(longCntrlState).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LongitudinalControlState_NUMBERS[longCntrlState.ordinal].toLong(), 4)
@@ -448,7 +448,8 @@ object UperCodec {
     fun encodeLongitudinalControlState(bits: BitBuffer, value: LongitudinalControlState) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, LongitudinalControlState_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    LongitudinalControlState_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(LongitudinalControlState_NUMBERS[value.ordinal].toLong(), 4)

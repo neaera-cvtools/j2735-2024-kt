@@ -37,7 +37,10 @@ enum class AnimalPropelledType(
     UNAVAILABLE("unavailable", 0),
     OTHERTYPES("otherTypes", 1),
     ANIMALMOUNTED("animalMounted", 2),
-    ANIMALDRAWNCARRIAGE("animalDrawnCarriage", 3);
+    ANIMALDRAWNCARRIAGE("animalDrawnCarriage", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "AnimalPropelledType"
     override fun asn1Valid(strict: Boolean): Boolean = true

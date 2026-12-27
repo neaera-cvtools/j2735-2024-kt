@@ -48,7 +48,10 @@ enum class NTCIPPrecipitationSensorPrecipSituation(
     RAINHEAVY("rainHeavy", 12),
     FROZENPRECIPITATIONSLIGHT("frozenPrecipitationSlight", 13),
     FROZENPRECIPITATIONMODERATE("frozenPrecipitationModerate", 14),
-    FROZENPRECIPITATIONHEAVY("frozenPrecipitationHeavy", 15);
+    FROZENPRECIPITATIONHEAVY("frozenPrecipitationHeavy", 15),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NTCIPPrecipitationSensorPrecipSituation"
     override fun asn1Valid(strict: Boolean): Boolean = true

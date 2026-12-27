@@ -45,7 +45,7 @@ object UperCodec {
             j2735.r2024.Common.BasicVehicleRole.SLOWMOVING, j2735.r2024.Common.BasicVehicleRole.STOPNGO,
             j2735.r2024.Common.BasicVehicleRole.CYCLIST, j2735.r2024.Common.BasicVehicleRole.PEDESTRIAN,
             j2735.r2024.Common.BasicVehicleRole.NONMOTORIZED, j2735.r2024.Common.BasicVehicleRole.MILITARY)
-    private val BasicVehicleRole_ADDITIONS = emptyList<j2735.r2024.Common.BasicVehicleRole>()
+    private val BasicVehicleRole_ADDITIONS = listOf(j2735.r2024.Common.BasicVehicleRole._UNKNOWN)
     private val BOUNDS_5 = Bounds(0L, 255L, false)
     private val BasicVehicleRole_NUMBERS =
             intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22)
@@ -58,7 +58,8 @@ object UperCodec {
             j2735.r2024.Common.PrioritizationResponseStatus.REJECTED,
             j2735.r2024.Common.PrioritizationResponseStatus.MAXPRESENCE,
             j2735.r2024.Common.PrioritizationResponseStatus.RESERVICELOCKED)
-    private val PrioritizationResponseStatus_ADDITIONS = emptyList<j2735.r2024.Common.PrioritizationResponseStatus>()
+    private val PrioritizationResponseStatus_ADDITIONS =
+            listOf(j2735.r2024.Common.PrioritizationResponseStatus._UNKNOWN)
     private val PrioritizationResponseStatus_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7)
 
     fun decodeSignalStatusMessage(bits: BitBuffer): SignalStatusMessage {
@@ -189,7 +190,8 @@ object UperCodec {
         if (rolePresent) {
             if (role.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, BasicVehicleRole_NUMBERS[role.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        BasicVehicleRole_NUMBERS[UperRuntime.known(role).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(BasicVehicleRole_NUMBERS[role.ordinal].toLong(), 5)
@@ -332,7 +334,7 @@ object UperCodec {
         if (status.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    PrioritizationResponseStatus_NUMBERS[status.ordinal].toLong())
+                    PrioritizationResponseStatus_NUMBERS[UperRuntime.known(status).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(PrioritizationResponseStatus_NUMBERS[status.ordinal].toLong(), 3)

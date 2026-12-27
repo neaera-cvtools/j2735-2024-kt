@@ -41,7 +41,10 @@ enum class MSCMType(
     HVMANEUVERCANCELLATION("hVManeuverCancellation", 4),
     RVMANEUVERCANCELLATIONREQUEST("rVManeuverCancellationRequest", 5),
     EMERGENCYMANEUVERRESERVATION("emergencyManeuverReservation", 6),
-    MANEUVEREXECUTIONSTATUS("maneuverExecutionStatus", 7);
+    MANEUVEREXECUTIONSTATUS("maneuverExecutionStatus", 7),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "MSCMType"
     override fun asn1Valid(strict: Boolean): Boolean = true

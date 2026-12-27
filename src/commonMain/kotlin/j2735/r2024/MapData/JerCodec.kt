@@ -106,7 +106,7 @@ object JerCodec {
         }
         members["msgIssueRevision"] = JsonPrimitive(msgIssueRevision.value)
         if (layerTypePresent) {
-            members["layerType"] = JsonPrimitive(layerType.asn1Name)
+            members["layerType"] = JsonPrimitive(JerRuntime.known(layerType).asn1Name)
         }
         if (layerIDPresent) {
             members["layerID"] = JsonPrimitive(layerID.value)
@@ -751,7 +751,7 @@ object JerCodec {
         val json2: JsonElement
         when (value) {
             is RestrictionUserType.BasicType -> {
-                json2 = JsonObject(mapOf("basicType" to JsonPrimitive(value.value.asn1Name)))
+                json2 = JsonObject(mapOf("basicType" to JsonPrimitive(JerRuntime.known(value.value).asn1Name)))
             }
             is RestrictionUserType.Regional -> {
                 json2 = JsonObject(mapOf("regional" to encodeRestrictionUserType_SequenceOfRegional(value.value)))
@@ -994,7 +994,7 @@ object JerCodec {
     }
 
     fun encodeLayerType(value: LayerType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeRestrictionAppliesTo(json: JsonElement): RestrictionAppliesTo {
@@ -1002,7 +1002,7 @@ object JerCodec {
     }
 
     fun encodeRestrictionAppliesTo(value: RestrictionAppliesTo): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeMapData_RegionalExtension(json: JsonElement): MapData_RegionalExtension {

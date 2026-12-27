@@ -36,7 +36,10 @@ enum class TRRType(
 ) : Asn1Enumerated, Asn1Checked {
     TRRTYPE1("tRRType1", 0),
     TRRTYPE2("tRRType2", 1),
-    TRRTYPE3("tRRType3", 2);
+    TRRTYPE3("tRRType3", 2),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "TRRType"
     override fun asn1Valid(strict: Boolean): Boolean = true

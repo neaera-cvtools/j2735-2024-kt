@@ -41,7 +41,10 @@ enum class LayerType(
     CURVEDATA("curveData", 4),
     ROADWAYSECTIONDATA("roadwaySectionData", 5),
     PARKINGAREADATA("parkingAreaData", 6),
-    SHAREDLANEDATA("sharedLaneData", 7);
+    SHAREDLANEDATA("sharedLaneData", 7),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "LayerType"
     override fun asn1Valid(strict: Boolean): Boolean = true

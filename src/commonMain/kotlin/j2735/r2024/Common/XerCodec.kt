@@ -27,6 +27,8 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val BrakeAppliedStatus_NAMES =
+            mapOf("unavailable" to 0, "leftFront" to 1, "leftRear" to 2, "rightFront" to 3, "rightRear" to 4)
     private val TractionControlStatus_ITEMS = TractionControlStatus.entries
     private val AntiLockBrakeStatus_ITEMS = AntiLockBrakeStatus.entries
     private val StabilityControlStatus_ITEMS = StabilityControlStatus.entries
@@ -39,8 +41,14 @@ object XerCodec {
     private val ResponseType_ITEMS = ResponseType.entries
     private val TimeConfidence_ITEMS = TimeConfidence.entries
     private val NodeAttributeXY_ITEMS = NodeAttributeXY.entries
+    private val GNSSstatus_NAMES = mapOf("unavailable" to 0, "isHealthy" to 1, "isMonitored" to 2,
+            "baseStationType" to 3, "aPDOPofUnder5" to 4, "inViewOfUnder5" to 5, "localCorrectionsPresent" to 6,
+            "networkCorrectionsPresent" to 7)
     private val PositionConfidence_ITEMS = PositionConfidence.entries
     private val ElevationConfidence_ITEMS = ElevationConfidence.entries
+    private val PrivilegedEventFlags_NAMES =
+            mapOf("peUnavailable" to 0, "peEmergencyResponse" to 1, "peEmergencyLightsActive" to 2,
+            "peEmergencySoundActive" to 3, "peNonEmergencyLightsActive" to 4, "peNonEmergencySoundActive" to 5)
     private val SpeedLimitType_ITEMS = SpeedLimitType.entries
     private val BasicVehicleRole_ITEMS = BasicVehicleRole.entries
     private val RequestSubRole_ITEMS = RequestSubRole.entries
@@ -53,6 +61,14 @@ object XerCodec {
     private val VehicleGroupAffected_ITEMS = j2735.r2024.ITIS.VehicleGroupAffected.entries
     private val IncidentResponseEquipment_ITEMS = j2735.r2024.ITIS.IncidentResponseEquipment.entries
     private val ResponderGroupAffected_ITEMS = j2735.r2024.ITIS.ResponderGroupAffected.entries
+    private val VehicleEventFlags_NAMES =
+            mapOf("eventHazardLights" to 0, "eventStopLineViolation" to 1, "eventABSactivated" to 2,
+            "eventTractionControlLoss" to 3, "eventStabilityControlactivated" to 4, "eventHazardousMaterials" to 5,
+            "eventReserved1" to 6, "eventHardBraking" to 7, "eventLightsChanged" to 8, "eventWipersChanged" to 9,
+            "eventFlatTire" to 10, "eventDisabledVehicle" to 11, "eventAirBagDeployment" to 12, "eventJackKnife" to 13)
+    private val ExteriorLights_NAMES = mapOf("lowBeamHeadlightsOn" to 0, "highBeamHeadlightsOn" to 1,
+            "leftTurnSignalOn" to 2, "rightTurnSignalOn" to 3, "hazardSignalOn" to 4, "automaticLightControlOn" to 5,
+            "daytimeRunningLightsOn" to 6, "fogLightOn" to 7, "parkingLightsOn" to 8)
     private val WiperStatus_ITEMS = WiperStatus.entries
     private val Extent_ITEMS = Extent.entries
     private val RoadSurfaceCondition_ITEMS = RoadSurfaceCondition.entries
@@ -64,9 +80,19 @@ object XerCodec {
     private val RockType_ITEMS = RockType.entries
     private val IceType_ITEMS = IceType.entries
     private val SnowType_ITEMS = SnowType.entries
+    private val HeadingSlice_NAMES = mapOf("from000-0to022-5degrees" to 0, "from022-5to045-0degrees" to 1,
+            "from045-0to067-5degrees" to 2, "from067-5to090-0degrees" to 3, "from090-0to112-5degrees" to 4,
+            "from112-5to135-0degrees" to 5, "from135-0to157-5degrees" to 6, "from157-5to180-0degrees" to 7,
+            "from180-0to202-5degrees" to 8, "from202-5to225-0degrees" to 9, "from225-0to247-5degrees" to 10,
+            "from247-5to270-0degrees" to 11, "from270-0to292-5degrees" to 12, "from292-5to315-0degrees" to 13,
+            "from315-0to337-5degrees" to 14, "from337-5to360-0degrees" to 15)
     private val LocationQuality_ITEMS = LocationQuality.entries
     private val LocationTech_ITEMS = LocationTech.entries
     private val PrioritizationResponseStatus_ITEMS = PrioritizationResponseStatus.entries
+    private val TransitStatus_NAMES =
+            mapOf("none" to 0, "anADAuse" to 1, "aBikeLoad" to 2, "doorOpen" to 3, "occM" to 4, "occL" to 5)
+    private val VerticalAccelerationThreshold_NAMES =
+            mapOf("notEquipped" to 0, "leftFront" to 1, "leftRear" to 2, "rightFront" to 3, "rightRear" to 4)
 
     fun decodeAccelerationSet4Way(xml: XmlElement): AccelerationSet4Way {
         val members = XerRuntime.members(xml, "AccelerationSet4Way")
@@ -119,7 +145,8 @@ object XerCodec {
     fun decodeBrakeSystemStatus(xml: XmlElement): BrakeSystemStatus {
         val members = XerRuntime.members(xml, "BrakeSystemStatus")
         val wheelBrakesXml = XerRuntime.required(members, "wheelBrakes", xml, "BrakeSystemStatus")
-        val wheelBrakes = BrakeAppliedStatus(XerRuntime.bitString(wheelBrakesXml, 5, "BrakeAppliedStatus"))
+        val wheelBrakes = BrakeAppliedStatus(
+                XerRuntime.bitString(wheelBrakesXml, BrakeAppliedStatus_NAMES, 5, "BrakeAppliedStatus"))
         val tractionXml = XerRuntime.required(members, "traction", xml, "BrakeSystemStatus")
         val traction = XerRuntime.enumerated(tractionXml, TractionControlStatus_ITEMS, "TractionControlStatus")
         val absXml = XerRuntime.required(members, "abs", xml, "BrakeSystemStatus")
@@ -1296,7 +1323,7 @@ object XerCodec {
         var currGNSSstatus: GNSSstatus? = null
         val currGNSSstatusXml = members["currGNSSstatus"]
         if (currGNSSstatusXml != null) {
-            currGNSSstatus = GNSSstatus(XerRuntime.bitString(currGNSSstatusXml, 8, "GNSSstatus"))
+            currGNSSstatus = GNSSstatus(XerRuntime.bitString(currGNSSstatusXml, GNSSstatus_NAMES, 8, "GNSSstatus"))
         }
         val crumbDataXml = XerRuntime.required(members, "crumbData", xml, "PathHistory")
         val crumbData = decodePathHistoryPointList(crumbDataXml)
@@ -1510,7 +1537,8 @@ object XerCodec {
         val doNotUseXml = XerRuntime.required(members, "doNotUse", xml, "PrivilegedEvents")
         val doNotUse = SSPindex(XerRuntime.long(doNotUseXml, "SSPindex"))
         val eventXml = XerRuntime.required(members, "event", xml, "PrivilegedEvents")
-        val event = PrivilegedEventFlags(XerRuntime.bitString(eventXml, 16, "PrivilegedEventFlags"))
+        val event = PrivilegedEventFlags(
+                XerRuntime.bitString(eventXml, PrivilegedEventFlags_NAMES, 16, "PrivilegedEventFlags"))
         return PrivilegedEvents(doNotUse = doNotUse, event = event)
     }
 
@@ -1633,7 +1661,7 @@ object XerCodec {
     fun decodeRTCMheader(xml: XmlElement): RTCMheader {
         val members = XerRuntime.members(xml, "RTCMheader")
         val statusXml = XerRuntime.required(members, "status", xml, "RTCMheader")
-        val status = GNSSstatus(XerRuntime.bitString(statusXml, 8, "GNSSstatus"))
+        val status = GNSSstatus(XerRuntime.bitString(statusXml, GNSSstatus_NAMES, 8, "GNSSstatus"))
         val offsetSetXml = XerRuntime.required(members, "offsetSet", xml, "RTCMheader")
         val offsetSet = decodeAntennaOffsetSet(offsetSetXml)
         return RTCMheader(status = status, offsetSet = offsetSet)
@@ -2136,7 +2164,8 @@ object XerCodec {
         var events: VehicleEventFlags? = null
         val eventsXml = members["events"]
         if (eventsXml != null) {
-            events = VehicleEventFlags(XerRuntime.bitString(eventsXml, 13, "VehicleEventFlags"))
+            events =
+                    VehicleEventFlags(XerRuntime.bitString(eventsXml, VehicleEventFlags_NAMES, 13, "VehicleEventFlags"))
         }
         var pathHistory: PathHistory? = null
         val pathHistoryXml = members["pathHistory"]
@@ -2151,7 +2180,7 @@ object XerCodec {
         var lights: ExteriorLights? = null
         val lightsXml = members["lights"]
         if (lightsXml != null) {
-            lights = ExteriorLights(XerRuntime.bitString(lightsXml, 9, "ExteriorLights"))
+            lights = ExteriorLights(XerRuntime.bitString(lightsXml, ExteriorLights_NAMES, 9, "ExteriorLights"))
         }
         return VehicleSafetyExtensions(events = events, pathHistory = pathHistory, pathPrediction = pathPrediction,
                 lights = lights)
@@ -2369,7 +2398,7 @@ object XerCodec {
     }
 
     fun decodeBrakeAppliedStatus(xml: XmlElement): BrakeAppliedStatus {
-        return BrakeAppliedStatus(XerRuntime.bitString(xml, 5, "BrakeAppliedStatus"))
+        return BrakeAppliedStatus(XerRuntime.bitString(xml, BrakeAppliedStatus_NAMES, 5, "BrakeAppliedStatus"))
     }
 
     fun encodeBrakeAppliedStatus(value: BrakeAppliedStatus, name: String): XmlElement {
@@ -2553,7 +2582,7 @@ object XerCodec {
     }
 
     fun decodeExteriorLights(xml: XmlElement): ExteriorLights {
-        return ExteriorLights(XerRuntime.bitString(xml, 9, "ExteriorLights"))
+        return ExteriorLights(XerRuntime.bitString(xml, ExteriorLights_NAMES, 9, "ExteriorLights"))
     }
 
     fun encodeExteriorLights(value: ExteriorLights, name: String): XmlElement {
@@ -2919,7 +2948,7 @@ object XerCodec {
     }
 
     fun decodeGNSSstatus(xml: XmlElement): GNSSstatus {
-        return GNSSstatus(XerRuntime.bitString(xml, 8, "GNSSstatus"))
+        return GNSSstatus(XerRuntime.bitString(xml, GNSSstatus_NAMES, 8, "GNSSstatus"))
     }
 
     fun encodeGNSSstatus(value: GNSSstatus, name: String): XmlElement {
@@ -2951,7 +2980,7 @@ object XerCodec {
     }
 
     fun decodeHeadingSlice(xml: XmlElement): HeadingSlice {
-        return HeadingSlice(XerRuntime.bitString(xml, 16, "HeadingSlice"))
+        return HeadingSlice(XerRuntime.bitString(xml, HeadingSlice_NAMES, 16, "HeadingSlice"))
     }
 
     fun encodeHeadingSlice(value: HeadingSlice, name: String): XmlElement {
@@ -3199,7 +3228,7 @@ object XerCodec {
     }
 
     fun decodePrivilegedEventFlags(xml: XmlElement): PrivilegedEventFlags {
-        return PrivilegedEventFlags(XerRuntime.bitString(xml, 16, "PrivilegedEventFlags"))
+        return PrivilegedEventFlags(XerRuntime.bitString(xml, PrivilegedEventFlags_NAMES, 16, "PrivilegedEventFlags"))
     }
 
     fun encodePrivilegedEventFlags(value: PrivilegedEventFlags, name: String): XmlElement {
@@ -3502,7 +3531,7 @@ object XerCodec {
     }
 
     fun decodeTransitStatus(xml: XmlElement): TransitStatus {
-        return TransitStatus(XerRuntime.bitString(xml, 6, "TransitStatus"))
+        return TransitStatus(XerRuntime.bitString(xml, TransitStatus_NAMES, 6, "TransitStatus"))
     }
 
     fun encodeTransitStatus(value: TransitStatus, name: String): XmlElement {
@@ -3526,7 +3555,7 @@ object XerCodec {
     }
 
     fun decodeVehicleEventFlags(xml: XmlElement): VehicleEventFlags {
-        return VehicleEventFlags(XerRuntime.bitString(xml, 13, "VehicleEventFlags"))
+        return VehicleEventFlags(XerRuntime.bitString(xml, VehicleEventFlags_NAMES, 13, "VehicleEventFlags"))
     }
 
     fun encodeVehicleEventFlags(value: VehicleEventFlags, name: String): XmlElement {
@@ -3582,7 +3611,8 @@ object XerCodec {
     }
 
     fun decodeVerticalAccelerationThreshold(xml: XmlElement): VerticalAccelerationThreshold {
-        return VerticalAccelerationThreshold(XerRuntime.bitString(xml, 5, "VerticalAccelerationThreshold"))
+        return VerticalAccelerationThreshold(
+                XerRuntime.bitString(xml, VerticalAccelerationThreshold_NAMES, 5, "VerticalAccelerationThreshold"))
     }
 
     fun encodeVerticalAccelerationThreshold(value: VerticalAccelerationThreshold, name: String): XmlElement {

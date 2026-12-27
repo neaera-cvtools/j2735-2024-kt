@@ -119,7 +119,7 @@ object JerCodec {
         if (hVPosXYConfPresent) {
             members["hVPosXYConf"] = j2735.r2024.Common.JerCodec.encodePositionalAccuracy(hVPosXYConf)
         }
-        members["mSCMType"] = JsonPrimitive(mSCMType.asn1Name)
+        members["mSCMType"] = JsonPrimitive(JerRuntime.known(mSCMType).asn1Name)
         members["sourceID"] = JsonPrimitive(sourceID.value.toHex())
         if (destinationIDsPresent) {
             members["destinationIDs"] = encodeTemporaryIDList(destinationIDs)
@@ -134,10 +134,10 @@ object JerCodec {
             members["responseFlag"] = JsonPrimitive(responseFlag.value)
         }
         if (reasonCodePresent) {
-            members["reasonCode"] = JsonPrimitive(reasonCode.asn1Name)
+            members["reasonCode"] = JsonPrimitive(JerRuntime.known(reasonCode).asn1Name)
         }
         if (maneuverExecutionStatusPresent) {
-            members["maneuverExecutionStatus"] = JsonPrimitive(maneuverExecutionStatus.asn1Name)
+            members["maneuverExecutionStatus"] = JsonPrimitive(JerRuntime.known(maneuverExecutionStatus).asn1Name)
         }
         return JsonObject(members)
     }
@@ -147,7 +147,7 @@ object JerCodec {
     }
 
     fun encodeMSCMType(value: MSCMType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeTemporaryIDList(json: JsonElement): TemporaryIDList {
@@ -378,7 +378,7 @@ object JerCodec {
         val tRRType = value.tRRType
         val tRRLocation = value.tRRLocation
         val members = LinkedHashMap<String, JsonElement>()
-        members["tRRType"] = JsonPrimitive(tRRType.asn1Name)
+        members["tRRType"] = JsonPrimitive(JerRuntime.known(tRRType).asn1Name)
         members["tRRLocation"] = encodeTRRLocation(tRRLocation)
         return JsonObject(members)
     }
@@ -388,7 +388,7 @@ object JerCodec {
     }
 
     fun encodeTRRType(value: TRRType): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeTRRLocation(json: JsonElement): TRRLocation {
@@ -450,7 +450,7 @@ object JerCodec {
         val members = LinkedHashMap<String, JsonElement>()
         members["tRRLength"] = JsonPrimitive(tRRLength.value)
         members["frontSidePosition"] = encodePositionOffsetXYZ(frontSidePosition)
-        members["laneOffset"] = JsonPrimitive(laneOffset.asn1Name)
+        members["laneOffset"] = JsonPrimitive(JerRuntime.known(laneOffset).asn1Name)
         if (tRRMovementPresent) {
             members["tRRMovement"] = JsonPrimitive(tRRMovement.value)
         }
@@ -502,7 +502,7 @@ object JerCodec {
         if (tRRLengthPresent) {
             members["tRRLength"] = JsonPrimitive(tRRLength.value)
         }
-        members["laneOffset"] = JsonPrimitive(laneOffset.asn1Name)
+        members["laneOffset"] = JsonPrimitive(JerRuntime.known(laneOffset).asn1Name)
         return JsonObject(members)
     }
 
@@ -535,7 +535,7 @@ object JerCodec {
     }
 
     fun encodeLaneOffset(value: LaneOffset): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeSurroundingVehicleInfo(json: JsonElement): SurroundingVehicleInfo {
@@ -577,7 +577,7 @@ object JerCodec {
     }
 
     fun encodeReasonCode(value: ReasonCode): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeManeuverExecutionStatus(json: JsonElement): ManeuverExecutionStatus {
@@ -585,6 +585,6 @@ object JerCodec {
     }
 
     fun encodeManeuverExecutionStatus(value: ManeuverExecutionStatus): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 }

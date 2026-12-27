@@ -28,6 +28,24 @@ import asn1kmp.runtime.XmlElement
 object XerCodec {
 
     private val VehicleTypes_ITEMS = VehicleTypes.entries
+    private val EngineCharacteristics_NAMES =
+            mapOf("noEntry" to 0L, "noEngine" to 1L, "petrolUnleaded" to 2L, "petrolLeaded" to 3L, "diesel" to 4L,
+            "lpg" to 5L, "battery" to 6L, "solar" to 7L, "hybrid" to 8L, "hydrogen" to 9L, "multiFuel" to 10L,
+            "bivalentPetrolLpg" to 11L, "bivalentPetrolCng" to 12L, "combinedPetrolElectric" to 13L, "cng" to 14L,
+            "lng" to 15L, "combinedDieselElectric" to 16L, "combinedHydrogenElectric" to 17L,
+            "bivalentHydrogenPetrol" to 18L, "bivalentHydrogenPetrolElectricEngine" to 19L, "fuelCellHydrogen" to 20L,
+            "fuelCellPetrol" to 21L, "fuelCellMethanol" to 22L, "fuelCellEthanol" to 23L, "fuelCellDiesel" to 24L,
+            "combinedMultiFuelElectricEngine" to 25L, "combinedCngElectricEngine" to 26L,
+            "combinedLngElectricEngine" to 27L, "petrolEthanol" to 28L, "combinedLpgElectricEngine" to 29L,
+            "hybridPetrolExternalBattery" to 30L, "hybridDieselExternalBattery" to 31L,
+            "hybridLpgExternalBattery" to 32L, "hybridHydrogenExternalBattery" to 33L,
+            "hybridMultiFuelExternalBattery" to 34L, "hybridCngExternalBattery" to 35L,
+            "hybridLngExternalBattery" to 36L, "hybridBivalentHydrogenPetrolExternalBattery" to 37L,
+            "hydrogenCng" to 38L, "hydrogenLng" to 39L, "hybridHydrogenCngExternalBattery" to 40L,
+            "hybridHydrogenLngExternalBattery" to 41L, "ethanol" to 42L, "hybridFuelCellHydrogen" to 43L,
+            "hybridFuelCellHydrogenExternalBattery" to 44L, "dualFuelLngDiesel" to 45L, "electricExternal" to 46L,
+            "biogas" to 47L, "bioDiesel" to 48L, "bioPetrol" to 49L, "bivalentPetrolBiogas" to 50L,
+            "combinedBiogasElectricEngine" to 51L, "dualFuelCngDiesel" to 52L, "other" to 255L)
     private val TotalWeightCharges_EnumeratedWeightLimitUnits_ITEMS =
             TotalWeightCharges.EnumeratedWeightLimitUnits.entries
     private val PerAxleWeightCharges_EnumeratedWeightLimitUnits_ITEMS =
@@ -519,7 +537,7 @@ object XerCodec {
         val engineCharacteristicsXml = members["engineCharacteristics"]
         if (engineCharacteristicsXml != null) {
             engineCharacteristics = j2735.r2024.EfcDataDictionary.EngineCharacteristics(
-                    XerRuntime.long(engineCharacteristicsXml, "EngineCharacteristics"))
+                    XerRuntime.long(engineCharacteristicsXml, EngineCharacteristics_NAMES, "EngineCharacteristics"))
         }
         return SpecialCharges(hov2Charge = hov2Charge, hov3Charge = hov3Charge, hov4Charge = hov4Charge,
                 hov5PlusCharge = hov5PlusCharge, cleanAirCharge = cleanAirCharge, operatorDefined = operatorDefined,

@@ -61,7 +61,7 @@ object UperCodec {
             GenericLocations.SHOULDER, GenericLocations.CROSSOVER, GenericLocations.CROSS_ROAD,
             GenericLocations.SIDE_ROAD, GenericLocations.BUS_STOP, GenericLocations.INTERSECTION,
             GenericLocations.ROADSIDE_PARK)
-    private val GenericLocations_ADDITIONS = emptyList<GenericLocations>()
+    private val GenericLocations_ADDITIONS = listOf(GenericLocations._UNKNOWN)
     private val GenericLocations_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 88, 72, 87, 89, 6, 7, 8, 86, 9, 94, 10, 11, 12,
             13, 14, 73, 74, 90, 91, 92, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
             25, 26, 27, 71, 28, 29, 30, 31, 69, 32, 33, 34, 35, 36, 37, 38, 70, 39, 40, 41, 42, 43, 44, 45, 46, 47, 95,
@@ -103,7 +103,7 @@ object UperCodec {
             IncidentResponseEquipment.SUPERVISOR_VEHICLE, IncidentResponseEquipment.SNOW_BLOWER,
             IncidentResponseEquipment.ROTARY_SNOW_BLOWER, IncidentResponseEquipment.ROAD_GRADER,
             IncidentResponseEquipment.STEAM_TRUCK, IncidentResponseEquipment.FLATBED_TOW)
-    private val IncidentResponseEquipment_ADDITIONS = emptyList<IncidentResponseEquipment>()
+    private val IncidentResponseEquipment_ADDITIONS = listOf(IncidentResponseEquipment._UNKNOWN)
     private val IncidentResponseEquipment_NUMBERS =
             intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
             27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 71, 50, 52,
@@ -119,7 +119,7 @@ object UperCodec {
             ResponderGroupAffected.LIGHT_TOW_UNIT, ResponderGroupAffected.HEAVY_TOW_UNIT,
             ResponderGroupAffected.FREEWAY_SERVICE_PATROLS, ResponderGroupAffected.TRANSPORTATION_RESPONSE_UNITS,
             ResponderGroupAffected.PRIVATE_CONTRACTOR_RESPONSE_UNITS)
-    private val ResponderGroupAffected_ADDITIONS = emptyList<ResponderGroupAffected>()
+    private val ResponderGroupAffected_ADDITIONS = listOf(ResponderGroupAffected._UNKNOWN)
     private val ResponderGroupAffected_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
     private val VehicleGroupAffected_ROOT = listOf(VehicleGroupAffected.ALL_VEHICLES, VehicleGroupAffected.BICYCLES,
             VehicleGroupAffected.MOTORCYCLES, VehicleGroupAffected.CARS, VehicleGroupAffected.LIGHT_VEHICLES,
@@ -138,7 +138,7 @@ object UperCodec {
             VehicleGroupAffected.VEHICLES_WITHOUT_CATALYTIC_CONVERTERS, VehicleGroupAffected.GAS_POWERED_VEHICLES,
             VehicleGroupAffected.DIESEL_POWERED_VEHICLES, VehicleGroupAffected.LPG_VEHICLES,
             VehicleGroupAffected.MILITARY_CONVOYS, VehicleGroupAffected.MILITARY_VEHICLES)
-    private val VehicleGroupAffected_ADDITIONS = emptyList<VehicleGroupAffected>()
+    private val VehicleGroupAffected_ADDITIONS = listOf(VehicleGroupAffected._UNKNOWN)
     private val VehicleGroupAffected_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34)
     private val BOUNDS_2 = Bounds(1L, 100L, false)
@@ -153,7 +153,8 @@ object UperCodec {
     fun encodeGenericLocations(bits: BitBuffer, value: GenericLocations) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, GenericLocations_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    GenericLocations_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(GenericLocations_NUMBERS[value.ordinal].toLong(), 7)
@@ -169,7 +170,8 @@ object UperCodec {
     fun encodeIncidentResponseEquipment(bits: BitBuffer, value: IncidentResponseEquipment) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, IncidentResponseEquipment_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    IncidentResponseEquipment_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(IncidentResponseEquipment_NUMBERS[value.ordinal].toLong(), 7)
@@ -193,7 +195,8 @@ object UperCodec {
     fun encodeResponderGroupAffected(bits: BitBuffer, value: ResponderGroupAffected) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ResponderGroupAffected_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ResponderGroupAffected_NUMBERS[value.ordinal].toLong(), 4)
@@ -209,7 +212,8 @@ object UperCodec {
     fun encodeVehicleGroupAffected(bits: BitBuffer, value: VehicleGroupAffected) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    VehicleGroupAffected_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(VehicleGroupAffected_NUMBERS[value.ordinal].toLong(), 6)

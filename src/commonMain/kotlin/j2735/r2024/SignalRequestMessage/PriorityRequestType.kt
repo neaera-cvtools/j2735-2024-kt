@@ -37,7 +37,10 @@ enum class PriorityRequestType(
     PRIORITYREQUESTTYPERESERVED("priorityRequestTypeReserved", 0),
     PRIORITYREQUEST("priorityRequest", 1),
     PRIORITYREQUESTUPDATE("priorityRequestUpdate", 2),
-    PRIORITYCANCELLATION("priorityCancellation", 3);
+    PRIORITYCANCELLATION("priorityCancellation", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "PriorityRequestType"
     override fun asn1Valid(strict: Boolean): Boolean = true

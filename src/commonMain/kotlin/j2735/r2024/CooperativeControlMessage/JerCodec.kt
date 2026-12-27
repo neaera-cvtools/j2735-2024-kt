@@ -130,7 +130,7 @@ object JerCodec {
         val seperationDistPresent = seperationDist != null
         val frontCutInPresent = frontCutIn != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["longCntrlState"] = JsonPrimitive(longCntrlState.asn1Name)
+        members["longCntrlState"] = JsonPrimitive(JerRuntime.known(longCntrlState).asn1Name)
         if (targetIdPresent) {
             members["targetId"] = JsonPrimitive(targetId.value.toHex())
         }
@@ -285,7 +285,7 @@ object JerCodec {
         val maneuverIDPresent = maneuverID != null
         val frontCutInPresent = frontCutIn != null
         val members = LinkedHashMap<String, JsonElement>()
-        members["longCntrlState"] = JsonPrimitive(longCntrlState.asn1Name)
+        members["longCntrlState"] = JsonPrimitive(JerRuntime.known(longCntrlState).asn1Name)
         if (targetIdPresent) {
             members["targetId"] = JsonPrimitive(targetId.value.toHex())
         }
@@ -345,7 +345,7 @@ object JerCodec {
     }
 
     fun encodeLongitudinalControlState(value: LongitudinalControlState): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeAccelTimeConstant(json: JsonElement): AccelTimeConstant {

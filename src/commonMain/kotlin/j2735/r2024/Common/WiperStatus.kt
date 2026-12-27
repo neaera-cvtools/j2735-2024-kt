@@ -40,7 +40,10 @@ enum class WiperStatus(
     LOW("low", 3),
     HIGH("high", 4),
     WASHERINUSE("washerInUse", 5),
-    AUTOMATICPRESENT("automaticPresent", 6);
+    AUTOMATICPRESENT("automaticPresent", 6),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "WiperStatus"
     override fun asn1Valid(strict: Boolean): Boolean = true

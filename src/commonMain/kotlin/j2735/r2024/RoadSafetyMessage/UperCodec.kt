@@ -55,7 +55,7 @@ object UperCodec {
             j2735.r2024.ITIS.ResponderGroupAffected.FREEWAY_SERVICE_PATROLS,
             j2735.r2024.ITIS.ResponderGroupAffected.TRANSPORTATION_RESPONSE_UNITS,
             j2735.r2024.ITIS.ResponderGroupAffected.PRIVATE_CONTRACTOR_RESPONSE_UNITS)
-    private val ResponderGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.ResponderGroupAffected>()
+    private val ResponderGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.ResponderGroupAffected._UNKNOWN)
     private val BOUNDS_7 = Bounds(1L, 5L, false)
     private val ResponderGroupAffected_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)
     private val BOUNDS_8 = Bounds(1L, 10L, true)
@@ -99,7 +99,7 @@ object UperCodec {
             j2735.r2024.ITIS.VehicleGroupAffected.DIESEL_POWERED_VEHICLES,
             j2735.r2024.ITIS.VehicleGroupAffected.LPG_VEHICLES, j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_CONVOYS,
             j2735.r2024.ITIS.VehicleGroupAffected.MILITARY_VEHICLES)
-    private val VehicleGroupAffected_ADDITIONS = emptyList<j2735.r2024.ITIS.VehicleGroupAffected>()
+    private val VehicleGroupAffected_ADDITIONS = listOf(j2735.r2024.ITIS.VehicleGroupAffected._UNKNOWN)
     private val VehicleGroupAffected_NUMBERS = intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
             18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34)
     private val BOUNDS_21 = Bounds(1L, 32L, false)
@@ -109,7 +109,7 @@ object UperCodec {
     private val BOUNDS_25 = Bounds(0L, 1000L, false)
     private val BOUNDS_26 = Bounds(2L, 63L, true)
     private val ReferencePointType_ROOT = listOf(ReferencePointType.STARTOFEVENT, ReferencePointType.ARBITRARY)
-    private val ReferencePointType_ADDITIONS = emptyList<ReferencePointType>()
+    private val ReferencePointType_ADDITIONS = listOf(ReferencePointType._UNKNOWN)
     private val ReferencePointType_NUMBERS = intArrayOf(0, 1)
     private val BOUNDS_27 = Bounds(1L, 63L, false)
     private val BOUNDS_28 = Bounds(0L, 15L, false)
@@ -466,7 +466,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, ResponderGroupAffected_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        ResponderGroupAffected_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ResponderGroupAffected_NUMBERS[item.ordinal].toLong(), 4)
@@ -1098,7 +1099,8 @@ object UperCodec {
         for (item in value.items) {
             if (item.isExtension) {
                 bits.append(1L, 1)
-                UperRuntime.appendNormallySmallWholeNumber(bits, VehicleGroupAffected_NUMBERS[item.ordinal].toLong())
+                UperRuntime.appendNormallySmallWholeNumber(bits,
+                        VehicleGroupAffected_NUMBERS[UperRuntime.known(item).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(VehicleGroupAffected_NUMBERS[item.ordinal].toLong(), 6)
@@ -1502,7 +1504,7 @@ object UperCodec {
             if (referencePointType.isExtension) {
                 bits.append(1L, 1)
                 UperRuntime.appendNormallySmallWholeNumber(bits,
-                        ReferencePointType_NUMBERS[referencePointType.ordinal].toLong())
+                        ReferencePointType_NUMBERS[UperRuntime.known(referencePointType).ordinal].toLong())
             } else {
                 bits.append(0L, 1)
                 bits.append(ReferencePointType_NUMBERS[referencePointType.ordinal].toLong(), 1)
@@ -1681,7 +1683,8 @@ object UperCodec {
     fun encodeReferencePointType(bits: BitBuffer, value: ReferencePointType) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, ReferencePointType_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits,
+                    ReferencePointType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ReferencePointType_NUMBERS[value.ordinal].toLong(), 1)

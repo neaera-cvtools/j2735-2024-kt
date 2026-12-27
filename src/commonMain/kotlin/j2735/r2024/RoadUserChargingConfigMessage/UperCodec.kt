@@ -35,14 +35,14 @@ object UperCodec {
     private val ChargingConfig_EnumeratedReportSched_ROOT =
             listOf(ChargingConfig.EnumeratedReportSched.HOURLY, ChargingConfig.EnumeratedReportSched.WEEKLY,
             ChargingConfig.EnumeratedReportSched.MONTHLY, ChargingConfig.EnumeratedReportSched.QUARTERLY)
-    private val ChargingConfig_EnumeratedReportSched_ADDITIONS = emptyList<ChargingConfig.EnumeratedReportSched>()
+    private val ChargingConfig_EnumeratedReportSched_ADDITIONS = listOf(ChargingConfig.EnumeratedReportSched._UNKNOWN)
     private val ChargingConfig_EnumeratedReportSched_NUMBERS = intArrayOf(0, 1, 2, 3)
     private val ConfigInfo_EnumeratedConfigurationFeeType_ROOT =
             listOf(ConfigInfo.EnumeratedConfigurationFeeType.EXCLUDED,
             ConfigInfo.EnumeratedConfigurationFeeType.REPLACESOTHERCHARGES,
             ConfigInfo.EnumeratedConfigurationFeeType.ADDEDTOOTHERCHARGES)
     private val ConfigInfo_EnumeratedConfigurationFeeType_ADDITIONS =
-            emptyList<ConfigInfo.EnumeratedConfigurationFeeType>()
+            listOf(ConfigInfo.EnumeratedConfigurationFeeType._UNKNOWN)
     private val BOUNDS_3 = Bounds(0L, 64L, true)
     private val ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS = intArrayOf(0, 1, 2)
     private val BOUNDS_4 = Bounds(10L, 10L, false)
@@ -61,9 +61,9 @@ object UperCodec {
     private val BOUNDS_7 = Bounds(1L, 5L, true)
     private val Driven_ROOT =
             listOf(Driven.PERMIN, Driven.PERHOUR, Driven.PERDAY, Driven.PERDISTMILE, Driven.PERDISTKILO)
-    private val Driven_ADDITIONS = emptyList<Driven>()
+    private val Driven_ADDITIONS = listOf(Driven._UNKNOWN)
     private val Parked_ROOT = listOf(Parked.PERMIN, Parked.PERHOUR, Parked.PERDAY)
-    private val Parked_ADDITIONS = emptyList<Parked>()
+    private val Parked_ADDITIONS = listOf(Parked._UNKNOWN)
     private val Driven_NUMBERS = intArrayOf(0, 1, 2, 3, 4)
 
     fun decodeRoadUserChargingConfigMessage(bits: BitBuffer): RoadUserChargingConfigMessage {
@@ -207,7 +207,7 @@ object UperCodec {
         if (reportSched.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ChargingConfig_EnumeratedReportSched_NUMBERS[reportSched.ordinal].toLong())
+                    ChargingConfig_EnumeratedReportSched_NUMBERS[UperRuntime.known(reportSched).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ChargingConfig_EnumeratedReportSched_NUMBERS[reportSched.ordinal].toLong(), 2)
@@ -232,7 +232,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ChargingConfig_EnumeratedReportSched_NUMBERS[value.ordinal].toLong())
+                    ChargingConfig_EnumeratedReportSched_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ChargingConfig_EnumeratedReportSched_NUMBERS[value.ordinal].toLong(), 2)
@@ -305,8 +305,8 @@ object UperCodec {
         j2735.r2024.Common.UperCodec.encodeDDateTime(bits, expirationDate)
         if (configurationFeeType.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[configurationFeeType.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[
+                    UperRuntime.known(configurationFeeType).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[configurationFeeType.ordinal].toLong(), 2)
@@ -325,7 +325,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.ordinal].toLong())
+                    ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.ordinal].toLong(), 2)
@@ -744,7 +744,8 @@ object UperCodec {
                 bits.append(0L, 1)
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
-                    UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[value.value.ordinal].toLong())
+                    UperRuntime.appendNormallySmallWholeNumber(bits,
+                            Driven_NUMBERS[UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(Driven_NUMBERS[value.value.ordinal].toLong(), 3)
@@ -755,8 +756,8 @@ object UperCodec {
                 bits.append(1L, 1)
                 if (value.value.isExtension) {
                     bits.append(1L, 1)
-                    UperRuntime.appendNormallySmallWholeNumber(bits,
-                            ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.value.ordinal].toLong())
+                    UperRuntime.appendNormallySmallWholeNumber(bits, ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[
+                            UperRuntime.known(value.value).ordinal].toLong())
                 } else {
                     bits.append(0L, 1)
                     bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.value.ordinal].toLong(), 2)
@@ -775,7 +776,7 @@ object UperCodec {
     fun encodeDriven(bits: BitBuffer, value: Driven) {
         if (value.isExtension) {
             bits.append(1L, 1)
-            UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[value.ordinal].toLong())
+            UperRuntime.appendNormallySmallWholeNumber(bits, Driven_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(Driven_NUMBERS[value.ordinal].toLong(), 3)
@@ -791,7 +792,7 @@ object UperCodec {
         if (value.isExtension) {
             bits.append(1L, 1)
             UperRuntime.appendNormallySmallWholeNumber(bits,
-                    ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.ordinal].toLong())
+                    ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[UperRuntime.known(value).ordinal].toLong())
         } else {
             bits.append(0L, 1)
             bits.append(ConfigInfo_EnumeratedConfigurationFeeType_NUMBERS[value.ordinal].toLong(), 2)

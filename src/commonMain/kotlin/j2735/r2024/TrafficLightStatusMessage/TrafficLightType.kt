@@ -41,7 +41,10 @@ enum class TrafficLightType(
     BICYCLE("bicycle", 4),
     RIGHT_TURN("right-turn", 5),
     BUS("bus", 6),
-    U_TURN("u-turn", 7);
+    U_TURN("u-turn", 7),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "TrafficLightType"
     override fun asn1Valid(strict: Boolean): Boolean = true

@@ -27,6 +27,8 @@ import asn1kmp.runtime.XmlElement
 
 object XerCodec {
 
+    private val TransitVehicleStatus_NAMES = mapOf("loading" to 0, "anADAuse" to 1, "aBikeLoad" to 2, "doorOpen" to 3,
+            "charging" to 4, "atStopLine" to 5)
     private val TransitVehicleOccupancy_ITEMS = TransitVehicleOccupancy.entries
     private val PriorityRequestType_ITEMS = PriorityRequestType.entries
 
@@ -133,7 +135,8 @@ object XerCodec {
         var transitStatus: TransitVehicleStatus? = null
         val transitStatusXml = members["transitStatus"]
         if (transitStatusXml != null) {
-            transitStatus = TransitVehicleStatus(XerRuntime.bitString(transitStatusXml, 8, "TransitVehicleStatus"))
+            transitStatus = TransitVehicleStatus(
+                    XerRuntime.bitString(transitStatusXml, TransitVehicleStatus_NAMES, 8, "TransitVehicleStatus"))
         }
         var transitOccupancy: TransitVehicleOccupancy? = null
         val transitOccupancyXml = members["transitOccupancy"]
@@ -430,7 +433,7 @@ object XerCodec {
     }
 
     fun decodeTransitVehicleStatus(xml: XmlElement): TransitVehicleStatus {
-        return TransitVehicleStatus(XerRuntime.bitString(xml, 8, "TransitVehicleStatus"))
+        return TransitVehicleStatus(XerRuntime.bitString(xml, TransitVehicleStatus_NAMES, 8, "TransitVehicleStatus"))
     }
 
     fun encodeTransitVehicleStatus(value: TransitVehicleStatus, name: String): XmlElement {

@@ -37,7 +37,10 @@ enum class NumberOfParticipantsInCluster(
     UNAVAILABLE("unavailable", 0),
     SMALL("small", 1),
     MEDIUM("medium", 2),
-    LARGE("large", 3);
+    LARGE("large", 3),
+
+    /** An item that a later version added.  It can't be written. */
+    _UNKNOWN("", -2147483648L, true);
 
     override val asn1TypeName: String get() = "NumberOfParticipantsInCluster"
     override fun asn1Valid(strict: Boolean): Boolean = true

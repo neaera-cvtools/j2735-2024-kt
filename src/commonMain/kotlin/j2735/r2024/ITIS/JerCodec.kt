@@ -40,7 +40,7 @@ object JerCodec {
     }
 
     fun encodeGenericLocations(value: GenericLocations): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeIncidentResponseEquipment(json: JsonElement): IncidentResponseEquipment {
@@ -48,7 +48,7 @@ object JerCodec {
     }
 
     fun encodeIncidentResponseEquipment(value: IncidentResponseEquipment): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeITIStext(json: JsonElement): ITIStext {
@@ -64,7 +64,7 @@ object JerCodec {
     }
 
     fun encodeResponderGroupAffected(value: ResponderGroupAffected): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeVehicleGroupAffected(json: JsonElement): VehicleGroupAffected {
@@ -72,7 +72,7 @@ object JerCodec {
     }
 
     fun encodeVehicleGroupAffected(value: VehicleGroupAffected): JsonElement {
-        return JsonPrimitive(value.asn1Name)
+        return JsonPrimitive(JerRuntime.known(value).asn1Name)
     }
 
     fun decodeITIScodesAndText(json: JsonElement): ITIScodesAndText {

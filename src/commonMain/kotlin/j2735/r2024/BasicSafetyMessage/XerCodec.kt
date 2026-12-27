@@ -28,7 +28,15 @@ import asn1kmp.runtime.XmlElement
 object XerCodec {
 
     private val GenericLocations_ITEMS = j2735.r2024.ITIS.GenericLocations.entries
+    private val HeadingSlice_NAMES = mapOf("from000-0to022-5degrees" to 0, "from022-5to045-0degrees" to 1,
+            "from045-0to067-5degrees" to 2, "from067-5to090-0degrees" to 3, "from090-0to112-5degrees" to 4,
+            "from112-5to135-0degrees" to 5, "from135-0to157-5degrees" to 6, "from157-5to180-0degrees" to 7,
+            "from180-0to202-5degrees" to 8, "from202-5to225-0degrees" to 9, "from225-0to247-5degrees" to 10,
+            "from247-5to270-0degrees" to 11, "from270-0to292-5degrees" to 12, "from292-5to315-0degrees" to 13,
+            "from315-0to337-5degrees" to 14, "from337-5to360-0degrees" to 15)
     private val Extent_ITEMS = j2735.r2024.Common.Extent.entries
+    private val VerticalAccelerationThreshold_NAMES =
+            mapOf("notEquipped" to 0, "leftFront" to 1, "leftRear" to 2, "rightFront" to 3, "rightRear" to 4)
     private val RptVehicleClass_ITEMS = j2735.r2024.ProbeDataReport.RptVehicleClass.entries
     private val EssPrecipYesNo_ITEMS = j2735.r2024.NTCIP.EssPrecipYesNo.entries
     private val EssPrecipSituation_ITEMS = j2735.r2024.NTCIP.EssPrecipSituation.entries
@@ -150,7 +158,8 @@ object XerCodec {
         var heading: j2735.r2024.Common.HeadingSlice? = null
         val headingXml = members["heading"]
         if (headingXml != null) {
-            heading = j2735.r2024.Common.HeadingSlice(XerRuntime.bitString(headingXml, 16, "HeadingSlice"))
+            heading = j2735.r2024.Common.HeadingSlice(
+                    XerRuntime.bitString(headingXml, HeadingSlice_NAMES, 16, "HeadingSlice"))
         }
         var extent: j2735.r2024.Common.Extent? = null
         val extentXml = members["extent"]
@@ -253,8 +262,8 @@ object XerCodec {
         var vertEvent: j2735.r2024.Common.VerticalAccelerationThreshold? = null
         val vertEventXml = members["vertEvent"]
         if (vertEventXml != null) {
-            vertEvent = j2735.r2024.Common.VerticalAccelerationThreshold(
-                    XerRuntime.bitString(vertEventXml, 5, "VerticalAccelerationThreshold"))
+            vertEvent = j2735.r2024.Common.VerticalAccelerationThreshold(XerRuntime.bitString(vertEventXml,
+                    VerticalAccelerationThreshold_NAMES, 5, "VerticalAccelerationThreshold"))
         }
         return ObstacleDetection(obDist = obDist, obDirect = obDirect, description = description,
                 locationDetails = locationDetails, dateTime = dateTime, vertEvent = vertEvent)
